@@ -281,7 +281,7 @@ Own settings, named local presets, previous configuration and network policy rem
 
 ## Changelog
 
-### 1.3.0
+### 1.3.0 · 2026-12-04
 
 - **New:** Random content redirects are disabled by default on WordPress 7.2. A saved choice is preserved; turn off the SE restriction to allow the core feature.
 - **New:** Optional content overview widget with selectable, ordered content types, published counts and direct list links.

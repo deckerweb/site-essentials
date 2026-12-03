@@ -281,7 +281,7 @@ Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzw
 
 ## Änderungsverlauf
 
-### 1.3.0
+### 1.3.0 · 2026-12-04
 
 - **Neu:** Zufällige Inhaltsweiterleitungen sind unter WordPress 7.2 standardmäßig deaktiviert. Gespeicherte Auswahlen bleiben erhalten; zum Zulassen der Core-Funktion die SE-Sperre ausschalten.
 - **Neu:** Optionales Inhaltsübersichts-Widget mit auswählbaren, sortierbaren Inhaltstypen, Anzahl veröffentlichter Inhalte und direkten Listenlinks.
