@@ -43,3 +43,7 @@ Nur veröffentlichte Seiten ohne Passwort mit gespeichertem Text sind geeignet. 
 Die mitgelieferte Wartungsanzeige ergänzt die verfügbaren Links automatisch. Auf einer eigenen Wartungsseite die in der Option angegebenen öffentlichen Links selbst einfügen. Sie verwenden bewusst die native `page_id`-Adresse, damit alternative Beitragsziele sie nicht umschreiben. Die Option wirkt nur im Wartungsmodus von Site Essentials, bleibt lokal und ist von Presets und Konfigurationsexporten ausgeschlossen. Hosting-/CDN-Seitencaches leeren oder umgehen und ohne Administrator-Anmeldung testen.
 
 [Website-Zustand](Website-Zustand) · [Website-Prüfungen](Website-Pruefungen) · [FAQ](FAQ-de)
+
+## Vorschau und Website-Layout
+
+Administratoren umgehen den Wartungsmodus normalerweise und sehen die vollständige Website. Über **Gespeicherte Wartungsseite ansehen** beziehungsweise die Vorschau der gespeicherten Ausnahme lässt sich die reduzierte Besucheransicht prüfen. Die mitgelieferte Ansicht behält beim Wechsel zu Datenschutz/Impressum und zurück den Vorschaumodus bei. Mitgelieferter Hinweis und reduzierte Rechtsseiten laden keine Theme-Head-/Footer-Hooks; eigene Wartungsseiten behalten ihre bisherigen Inhalts-Hooks.

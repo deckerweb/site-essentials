@@ -3,3 +3,6 @@ html{min-height:100%;background:#f4f6f7}body.se-maintenance{margin:0;color:#2027
 @media(prefers-color-scheme:dark){html{background:#151a1d}body.se-maintenance{color:#eff3f5}.se-maintenance-content{background:#20282d;border-color:#3b474e}.se-maintenance-content a{color:#9cd5e5}}.se-maintenance-site{font-size:.875em;opacity:.8}
 
 .se-maintenance-legal-nav{display:flex;flex-wrap:wrap;gap:.5em 1.5em;margin-top:2em;padding-top:1em;border-top:1px solid currentColor}.se-maintenance-legal-content{max-width:76ch}.se-maintenance-legal-content table{display:block;max-width:100%;overflow:auto}.se-maintenance-legal-content pre{white-space:pre-wrap}
+
+/* Keep the standalone notice and legal text independent of theme defaults. */
+body.se-maintenance{background:transparent;min-height:100vh;display:flow-root}.se-maintenance-content h1,.se-maintenance-content h2,.se-maintenance-content h3,.se-maintenance-content h4,.se-maintenance-content h5,.se-maintenance-content h6{color:inherit;font-family:inherit;line-height:1.3}

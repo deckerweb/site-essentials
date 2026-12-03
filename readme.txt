@@ -178,6 +178,7 @@ Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 * Fixed: Settings controls remain stable while saving and regain their previous availability after an error.
 * Fixed: System information includes the shared documentation and changelog footer.
 * Fixed: Reset confirmations accurately describe the Site Essentials defaults.
+* Fixed: Administrator maintenance previews keep the reduced legal-page view when following privacy, imprint and return links.
 
 = 1.2.0 =
 * New: Optional Site Health source labels, selected test exclusions and transparent omissions from copied diagnostic reports.

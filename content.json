@@ -216,7 +216,8 @@
         "Saving and validation errors keep the current settings section open; validation errors preserve unsaved inputs.",
         "Settings controls remain stable while saving and regain their previous availability after an error.",
         "System information includes the shared documentation and changelog footer.",
-        "Reset confirmations accurately describe the Site Essentials defaults."
+        "Reset confirmations accurately describe the Site Essentials defaults.",
+        "Administrator maintenance previews keep the reduced legal-page view when following privacy, imprint and return links."
       ],
       "misc": []
     },

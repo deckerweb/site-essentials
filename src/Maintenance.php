@@ -76,7 +76,7 @@ final class Maintenance {
   // Authenticated content editors retain ordinary previews, not unrestricted anonymous bypass URLs.
   if ( ! $preview && is_preview() && current_user_can( 'edit_post', get_queried_object_id() ) ) { return; }
   if ( self::state()['legal'] && is_singular( 'page' ) && ! is_preview() && ! is_feed() && ! is_embed() ) {
-   foreach ( MaintenanceLegal::pages() as $legal_page ) { if ( $legal_page['page']->ID === get_queried_object_id() ) { MaintenanceLegal::render( $legal_page ); } }
+   foreach ( MaintenanceLegal::pages() as $legal_page ) { if ( $legal_page['page']->ID === get_queried_object_id() ) { MaintenanceLegal::render( $legal_page, (bool) $preview ); } }
   }
   self::prevent_cache();
   status_header( $preview ? 200 : 503 ); nocache_headers();
@@ -92,16 +92,17 @@ final class Maintenance {
    $GLOBALS['post'] = $page; setup_postdata( $page );
    $content = apply_filters( 'the_content', $page->post_content );
   }
-  wp_enqueue_style( 'wp-block-library' );
+  if ( $page ) { wp_enqueue_style( 'wp-block-library' ); }
   wp_enqueue_style( 'se-maintenance', plugins_url( 'assets/maintenance.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION );
   // Native head/footer hooks support authored blocks and shortcodes, not theme template chrome.
   echo '<!doctype html><html '; language_attributes(); echo '><head><meta charset="' . esc_attr( get_option( 'blog_charset' ) ) . '"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $page ? get_the_title( $page ) : __( 'Maintenance', 'site-essentials' ) ) . '</title>';
-  wp_head(); echo '</head><body class="se-maintenance"><main id="main" class="se-maintenance-content">';
+  if ( $page ) { wp_head(); } else { wp_print_styles( 'se-maintenance' ); }
+  echo '</head><body class="se-maintenance"><main id="main" class="se-maintenance-content">';
   if ( $page ) { echo $content; } // Native authored page output, same trust model as the_content.
   else { echo '<h1>' . esc_html__( 'Brief maintenance', 'site-essentials' ) . '</h1><p>' . esc_html__( 'This website is temporarily unavailable. Please try again shortly.', 'site-essentials' ) . '</p>'; }
   if ( ! $page ) { echo '<p class="se-maintenance-site">' . esc_html( get_bloginfo( 'name' ) ) . '</p>'; }
-  if ( ! $page && self::state()['legal'] ) { MaintenanceLegal::links(); }
-  echo '</main>'; wp_footer(); echo '</body></html>'; wp_reset_postdata(); exit;
+  if ( ! $page && self::state()['legal'] ) { MaintenanceLegal::links( (bool) $preview ); }
+  echo '</main>'; if ( $page ) { wp_footer(); } echo '</body></html>'; wp_reset_postdata(); exit;
  }
  /** Mark maintenance and granted requests as unsuitable for page caching. @return void */
  public static function prevent_cache(): void { if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); } }

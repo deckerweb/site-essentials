@@ -33,21 +33,29 @@ final class MaintenanceLegal {
  }
  /** Native page URL bypasses permalink rewriting by destination plugins.
   * @param int $id Published page ID.
-  * @return string Public page URL.
+  * @param bool $preview Keep an authorized administrator in maintenance preview.
+  * @return string Public or signed preview page URL.
   */
- public static function url( int $id ): string { return add_query_arg( 'page_id', $id, home_url( '/' ) ); }
- /** Accessible text links; own authored maintenance pages link these manually. @return void */
- public static function links(): void {
+ public static function url( int $id, bool $preview = false ): string {
+  $url = add_query_arg( 'page_id', $id, home_url( '/' ) );
+  return $preview && current_user_can( 'manage_options' ) ? wp_nonce_url( add_query_arg( 'se_maintenance_preview', '1', $url ), 'se_maintenance_preview_' . get_current_blog_id() ) : $url;
+ }
+ /** Accessible text links; own authored maintenance pages link these manually.
+  * @param bool $preview Preserve the verified administrator preview context.
+  * @return void
+  */
+ public static function links( bool $preview = false ): void {
   $pages = self::pages(); if ( ! $pages ) { return; }
   echo '<nav class="se-maintenance-legal-nav" aria-label="' . esc_attr__( 'Legal information', 'site-essentials' ) . '">';
-  foreach ( $pages as $kind => $item ) { echo '<a href="' . esc_url( self::url( $item['page']->ID ) ) . '">' . esc_html( 'privacy' === $kind ? __( 'Privacy policy', 'site-essentials' ) : __( 'Imprint', 'site-essentials' ) ) . '</a>'; }
+  foreach ( $pages as $kind => $item ) { echo '<a href="' . esc_url( self::url( $item['page']->ID, $preview ) ) . '">' . esc_html( 'privacy' === $kind ? __( 'Privacy policy', 'site-essentials' ) : __( 'Imprint', 'site-essentials' ) ) . '</a>'; }
   echo '</nav>';
  }
  /** Serve only a previously validated public page, without theme or content hooks.
   * @param array $item Validated static page.
+  * @param bool $preview Preserve the verified administrator preview context.
   * @return void Exits after the public response.
   */
- public static function render( array $item ): void {
+ public static function render( array $item, bool $preview = false ): void {
   Maintenance::prevent_cache(); status_header( 200 ); nocache_headers();
   header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true );
   header( 'X-Robots-Tag: noindex, nofollow', true );
@@ -57,8 +65,8 @@ final class MaintenanceLegal {
   wp_print_styles( 'se-maintenance' );
   echo '</head><body class="se-maintenance"><main id="main" class="se-maintenance-content se-maintenance-legal-content"><h1>' . esc_html( $item['page']->post_title ) . '</h1>';
   echo wp_kses_post( self::content( $item['content'] ) ); // Keep the text-only allowlist and an explicit escaped output boundary.
-  self::links();
-  echo '<p><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Back to the maintenance notice', 'site-essentials' ) . '</a></p></main></body></html>'; exit;
+  self::links( $preview );
+  echo '<p><a href="' . esc_url( $preview ? Maintenance::preview_url() : home_url( '/' ) ) . '">' . esc_html__( 'Back to the maintenance notice', 'site-essentials' ) . '</a></p></main></body></html>'; exit;
  }
  /** Configure exceptions next to maintenance, with one shared page assignment source. @return void */
  public static function panel(): void {

@@ -21,7 +21,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'SITE_ESSENTIALS_FILE', __FILE__ );
 define( 'SITE_ESSENTIALS_VERSION', '1.3.0' );
-define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.3.0' );
+define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.3.0-maintenance1' );
 foreach ( array( 'Conversations', 'Features130', 'ContentOverview', 'Schema', 'WriteLock', 'Settings', 'Presets', 'Collections', 'Runtime', 'Media', 'AlternativeTargets', 'MenuInterface', 'Access', 'Appearance', 'CoreExtras', 'Comfort', 'RuleStatus', 'SitePanels', 'DashboardInfo', 'DefaultAvatar', 'MediaComfort', 'Essentials110', 'Menus110', 'Storage110', 'Maintenance', 'MaintenanceLegal', 'MaintenanceAccess', 'Health120', 'Abilities120', 'Blog', 'PhpInfo', 'WebsiteChecks', 'PublicChecks', 'EditorEmbeds', 'SiteIdentity', 'CommentsOff', 'Avatars', 'Reports', 'Integrations', 'Updates', 'Admin' ) as $site_essentials_class ) {
  require_once __DIR__ . '/src/' . $site_essentials_class . '.php';
 }

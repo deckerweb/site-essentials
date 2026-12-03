@@ -43,3 +43,7 @@ Only published, password-free pages with stored text qualify. They return HTTP 2
 The built-in notice adds available links automatically. For your own maintenance page, copy the public links shown in the option into its content yourself. They deliberately use the native `page_id` address so alternative destination settings do not rewrite them. The option only affects Site Essentials maintenance, remains local and is excluded from presets and configuration exports. Clear or bypass hosting/CDN page caches and test without an administrator login.
 
 [Site Health](Site-Health) · [Website checks](Website-checks) · [FAQ](FAQ)
+
+## Preview and website layout
+
+Administrators normally bypass maintenance and see the full website. Use **Preview saved maintenance page** or **Preview saved exception** to see the visitor-facing reduced view. The built-in notice keeps this preview context when navigating to privacy/imprint pages and back. The built-in notice and reduced legal pages do not load theme head/footer hooks; your authored maintenance page keeps its normal content hooks.

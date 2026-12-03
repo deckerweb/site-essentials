@@ -6332,3 +6332,8 @@ msgstr ""
 
 msgid "Reset confirmations accurately describe the Site Essentials defaults."
 msgstr ""
+
+msgid ""
+"Administrator maintenance previews keep the reduced legal-page view when "
+"following privacy, imprint and return links."
+msgstr ""

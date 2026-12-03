@@ -309,6 +309,7 @@ Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzw
 - **Behoben:** Einstellungsfelder bleiben beim Speichern stabil und erhalten nach einem Fehler ihre bisherige Bedienbarkeit zurück.
 - **Behoben:** Die Systeminformationen enthalten den gemeinsamen Dokumentations- und Changelog-Footer.
 - **Behoben:** Reset-Bestätigungen beschreiben die Site-Essentials-Standardwerte korrekt.
+- **Behoben:** Administrator-Wartungsvorschauen behalten beim Wechsel zwischen Datenschutz, Impressum und Rücklink die reduzierte Rechtsseitenansicht bei.
 
 ### 1.2.0 · 2026-11-10
 
