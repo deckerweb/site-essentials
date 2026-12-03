@@ -25,6 +25,7 @@ final class Integrations {
    array( 'name' => 'site-essentials/checks', 'label' => __( 'Site Essentials: Open website checks', 'site-essentials' ), 'url' => admin_url( 'options-general.php?page=site-essentials#se-checks' ) ),
    array( 'name' => 'site-essentials/maintenance', 'label' => __( 'Site Essentials: Open maintenance mode', 'site-essentials' ), 'url' => admin_url( 'options-general.php?page=site-essentials#se-maintenance' ) ),
   );
+  if ( Settings::get( 'content_widget' ) ) { $commands[] = array( 'name' => 'site-essentials/content-overview', 'label' => __( 'Site Essentials: Open content overview', 'site-essentials' ), 'url' => admin_url( 'index.php#se_content_overview' ) ); }
   if ( Settings::get( 'health_widget' ) ) { $commands[] = array( 'name' => 'site-essentials/health-dashboard', 'label' => __( 'Site Essentials: Open Site Health dashboard widget', 'site-essentials' ), 'url' => admin_url( 'index.php#se_site_health' ) ); }
   if ( Settings::get( 'translation_preview' ) && current_user_can( 'update_languages' ) ) { $commands[] = array( 'name' => 'site-essentials/translation-updates', 'label' => __( 'Site Essentials: Open translation update preview', 'site-essentials' ), 'url' => self_admin_url( 'update-core.php' ) ); }
   $commands[] = array( 'name' => 'site-essentials/system-information', 'label' => __( 'Site Essentials: Open system information and storage', 'site-essentials' ), 'url' => admin_url( 'tools.php?page=site-essentials-php' ) );
@@ -54,7 +55,7 @@ final class Integrations {
   foreach ( Schema::fields() as $key => $field ) {
    if ( in_array( $key, array( 'feed_links', 'update_emails', 'widgets_admin', 'customizer_admin' ), true ) ) { continue; }
    if ( $local[ $key ] !== $field['default'] ) { $local_count++; }
-   if ( $effective[ $key ] !== $field['default'] ) {
+   if ( 'disable_random' === $key ? $effective[ $key ] : $effective[ $key ] !== $field['default'] ) {
     $reason = RuleStatus::reason( $key, $effective );
     if ( $reason ) { $inactive[] = $field['label'] . ': ' . $reason; $inactive_keys[] = $key; continue; }
     $keys[] = $key; $labels[] = $field['label'];
@@ -62,7 +63,9 @@ final class Integrations {
   }
   $snapshot_raw = get_option( Settings::PREVIOUS, false );
   $snapshot = false === $snapshot_raw ? 'absent' : ( null === Settings::previous() ? 'invalid' : 'available' );
-  $policy = Settings::network_active() ? ( Settings::language_locked() ? 'forced-hidden' : 'per-site' ) : 'not-applied';
+  $overrides = Settings::network_overrides(); $policy_labels = array();
+  foreach ( $overrides as $key => $value ) { $policy_labels[] = Schema::fields()[ $key ]['label'] . ': ' . ( $value ? __( 'On', 'site-essentials' ) : __( 'Off', 'site-essentials' ) ); }
+  $policy = Settings::network_active() ? wp_json_encode( Settings::network_policy() ) : 'not-applied';
   $maintenance = Maintenance::state(); $providers = Maintenance::providers();
   $maintenance_status = ! $maintenance['enabled'] ? __( 'Off', 'site-essentials' ) : ( $maintenance['paused'] ? __( 'Paused after a provider conflict', 'site-essentials' ) : ( $providers ? __( 'Deferred to another provider', 'site-essentials' ) : __( 'Active', 'site-essentials' ) ) );
   $info['site-essentials'] = array(
@@ -71,11 +74,14 @@ final class Integrations {
     'version' => array( 'label' => __( 'Plugin version', 'site-essentials' ), 'value' => SITE_ESSENTIALS_VERSION ),
     'scope' => array( 'label' => __( 'Activation and scope', 'site-essentials' ), 'value' => is_multisite() ? ( Settings::network_active() ? __( 'Network active; this site has local settings', 'site-essentials' ) : __( 'Site active on multisite', 'site-essentials' ) ) : __( 'Single site', 'site-essentials' ), 'debug' => $scope ),
     'configuration' => array( 'label' => __( 'Stored configuration', 'site-essentials' ), 'value' => false === $raw ? __( 'Not initialized', 'site-essentials' ) : ( $valid ? __( 'Known settings are valid', 'site-essentials' ) : __( 'Invalid values; neutral fallback is used', 'site-essentials' ) ), 'debug' => $status ),
-    'network_login' => array( 'label' => __( 'Network login policy', 'site-essentials' ), 'value' => ! Settings::network_active() ? __( 'Not applied', 'site-essentials' ) : ( Settings::language_locked() ? __( 'Hide on every site', 'site-essentials' ) : __( 'Let each site decide', 'site-essentials' ) ), 'debug' => $policy ),
+    'network_user_ids' => array( 'label' => __( 'User IDs in the network user list', 'site-essentials' ), 'value' => Settings::network_user_ids() ? __( 'On', 'site-essentials' ) : __( 'Off', 'site-essentials' ) ),
+    'network_login' => array( 'label' => __( 'Network policies', 'site-essentials' ), 'value' => ! Settings::network_active() ? __( 'Not applied', 'site-essentials' ) : ( $policy_labels ? implode( '; ', $policy_labels ) : __( 'Let each site decide', 'site-essentials' ) ), 'debug' => $policy ),
     'inapplicable' => array( 'label' => __( 'Configured but not applicable', 'site-essentials' ), 'value' => $inactive ? implode( '; ', $inactive ) : __( 'None', 'site-essentials' ), 'debug' => $inactive_keys ? implode( ', ', $inactive_keys ) : 'none' ),
     'maintenance_status' => array( 'label' => __( 'Maintenance mode', 'site-essentials' ), 'value' => $maintenance_status ),
     'maintenance_started' => array( 'label' => __( 'Active since', 'site-essentials' ), 'value' => Maintenance::active() ? ( $maintenance['started'] ? wp_date( 'Y-m-d H:i:s T', $maintenance['started'] ) : __( 'Not recorded', 'site-essentials' ) ) : __( 'Not applicable', 'site-essentials' ) ),
     'maintenance_page' => array( 'label' => __( 'Maintenance page', 'site-essentials' ), 'value' => 'standard' === $maintenance['mode'] ? __( 'Built-in maintenance notice', 'site-essentials' ) : ( ! $maintenance['page'] ? __( 'Not assigned', 'site-essentials' ) : ( Maintenance::page( $maintenance['page'] ) ? __( 'Published without a password', 'site-essentials' ) : __( 'Unavailable or not publicly published without a password', 'site-essentials' ) ) ) ),
+    'maintenance_legal' => array( 'label' => __( 'Public legal pages during maintenance', 'site-essentials' ), 'value' => $maintenance['legal'] ? ( MaintenanceLegal::pages() ? __( 'Configured; available published text pages are exempt during SE maintenance', 'site-essentials' ) : __( 'Configured; no suitable published text pages available', 'site-essentials' ) ) : __( 'Off', 'site-essentials' ) ),
+    'import_menu' => array( 'label' => __( 'Import menu protection', 'site-essentials' ), 'value' => Runtime::importer_active() ? __( 'WordPress Importer is active; SE keeps Import visible', 'site-essentials' ) : __( 'Not applicable', 'site-essentials' ) ),
     'maintenance_rest' => array( 'label' => __( 'Anonymous REST restriction during maintenance', 'site-essentials' ), 'value' => MaintenanceAccess::state()['rest'] ? __( 'Configured; applies only during active maintenance', 'site-essentials' ) : __( 'Off', 'site-essentials' ) ),
     'abilities' => array( 'label' => __( 'WordPress abilities', 'site-essentials' ), 'value' => __( 'Three read-only administrator abilities; no applying changes', 'site-essentials' ) ),
     'maintenance_provider' => array( 'label' => __( 'Other maintenance provider', 'site-essentials' ), 'value' => $providers ? implode( ', ', array_keys( $providers ) ) : __( 'None detected', 'site-essentials' ) ),

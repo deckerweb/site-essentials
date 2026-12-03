@@ -120,7 +120,7 @@ final class Takeover {
     list( $keys, $mode, $note ) = $spec;
     $states = array_map( static fn( string $key ): bool => self::enabled( $id, $source, $key ), $keys );
     $on = in_array( true, $states, true );
-    if ( ( 'both' === $mode && count( array_unique( $states ) ) > 1 ) || ( 'file_editors' === $target && is_multisite() ) || ( 'login_language' === $target && Settings::language_locked() ) || ( 'footer' === $target && '' !== $local['footer_text'] ) ) { continue; }
+    if ( ( 'both' === $mode && count( array_unique( $states ) ) > 1 ) || ( 'file_editors' === $target && is_multisite() ) || Settings::network_locked( $target ) || ( 'footer' === $target && '' !== $local['footer_text'] ) ) { continue; }
     $value = $on;
     if ( in_array( $mode, array( 'interval', 'revisions_zero', 'revisions_five' ), true ) ) { $value = $on ? ( 'interval' === $mode ? 60 : ( 'revisions_five' === $mode ? 5 : 0 ) ) : ( 'interval' === $mode ? 0 : -1 ); }
     if ( 'editors' === $mode ) {
@@ -158,7 +158,7 @@ final class Takeover {
    $current = $row['current']; $row['existing_conflict'] = count( array_filter( $values, static fn( $value ): bool => $value !== $current ) ) > 0;
   }
   unset( $row );
-  $state = array( get_current_blog_id(), get_current_network_id(), get_current_user_id(), $sources, $local, get_option( Settings::PREVIOUS, null ), Settings::language_locked(), is_multisite(), get_post_types( array( 'show_ui' => true ) ) );
+  $state = array( get_current_blog_id(), get_current_network_id(), get_current_user_id(), $sources, $local, get_option( Settings::PREVIOUS, null ), Settings::network_overrides(), is_multisite(), get_post_types( array( 'show_ui' => true ) ) );
   foreach ( $sources as &$source ) { unset( $source['raw'] ); }
   unset( $source );
   return array( 'sources' => $sources, 'rows' => $rows, 'skipped' => $skipped, 'revision' => wp_hash( wp_json_encode( $state ), 'nonce' ) );
@@ -256,6 +256,8 @@ final class Takeover {
   * @return string Human-readable scope or missing feature.
   */
  private static function skipped_label( string $key ): string {
+  $policy_keys = array( 'disable_login_language_dropdown' => 'login_language', 'disable_admin_email_confirmation' => 'admin_email', 'no_admin_email_confirm' => 'admin_email', 'normalize_login_logo_url' => 'login_logo_url', 'normalize_login_logo_title' => 'login_logo_text', 'no_update_nags' => 'update_notice', 'remove_update_available_notice' => 'update_notice' );
+  if ( isset( $policy_keys[ $key ] ) && Settings::network_locked( $policy_keys[ $key ] ) ) { return __( 'This option is controlled by network policy. Its local choice is retained.', 'site-essentials' ); }
   $labels = array(
    'no_heartbeat' => __( 'Complete Heartbeat shutdown: no equivalent; configure intervals separately if needed.', 'site-essentials' ),
    'no_gutenberg' => __( 'Removal of frontend block styles: not transferred; editor choices are offered above.', 'site-essentials' ),

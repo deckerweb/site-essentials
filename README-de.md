@@ -6,11 +6,13 @@
 
 ## Kurzvorstellung
 
-Dein WordPress. Deine Einstellungen. Site Essentials bündelt gezielte Einstellungen und praktische Werkzeuge für eine passend eingerichtete WordPress-Website. Vereinfache die Verwaltung, steuere WordPress-Funktionen und übertrage bewährte Konfigurationen auf weitere Websites. Entwickelt für die tägliche Betreuung und die Übergabe an Kunden, mit Unterstützung für Einzelinstallationen und einzelne Websites einer Multisite.
+Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 
-**1.2.0 · WordPress 7.1+ · PHP 8.2+**
+**1.3.0 · WordPress 7.1+ · PHP 8.2+**
 
 [Plugin-Website](https://deckerwebplugins.com/de/plugins/site-essentials/) · [Dokumentation](https://deckerweb.github.io/site-essentials/de.html) · [Fragen nach Themen](FAQ-de.md)
+
+[Für wen es ist und was es erleichtert](https://github.com/deckerweb/site-essentials/wiki/Plugin-Profil)
 
 ## Inhalt
 
@@ -49,11 +51,28 @@ Dein WordPress. Deine Einstellungen. Site Essentials bündelt gezielte Einstellu
 
 [Alle Featurepunkte nach Aufgaben ansehen](https://github.com/deckerweb/site-essentials/wiki/Funktionen) – mit Voraussetzungen und Funktionsgrenzen.
 
-![Presets prüfen und Einstellungen bewusst speichern](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-overview-de.jpg)
+![Website-Zustand mit gruppierten Statusinformationen](assets-github/screenshots/health-dashboard-de.png)
+
+## Inhalte und Core-Funktionen
+
+**Inhaltsübersicht:** Unter Dashboard Inhaltstypen auswählen, ordnen und in Inhalte und Vorlagen gruppieren. Das eigene Widget zeigt veröffentlichte Einträge und direkte Listenlinks entsprechend den Benutzerrechten.
+
+**Export:** Technische Kennungen und Anzahlen unterscheiden gleichnamige Inhaltstypen. Die Zählung erfolgt vor Exportfiltern; der WXR-Export bleibt unverändert.
+
+**WordPress 7.2:** Zufällige Inhaltsweiterleitungen sind standardmäßig gesperrt. Zum Zulassen die SE-Sperre ausschalten. In Multisite sind ausdrückliche Netzwerkvorgaben möglich. [Details und Grenzen](https://github.com/deckerweb/site-essentials/wiki/WordPress-72-de).
+
+
+## Kommentar-Gespräche
+
+Fragen und Antworten unter **Kommentare → Gespräche** zusammenhängend lesen und moderieren. Die native WordPress-Liste bleibt für Mehrfachaktionen erhalten. Die Funktion ist optional; jeder Moderator wählt seine eigene Ansicht.
+
+![Kommentar-Gespräche mit Moderationsaktionen](assets-github/screenshots/comment-conversations-de.png)
+
+[Bedienung und Grenzen](https://github.com/deckerweb/site-essentials/wiki/Kommentar-Gespraeche)
 
 ## Installation
 
-ZIP unter Plugins → Installieren → Plugin hochladen installieren und aktivieren. Einstellungen → Site Essentials öffnen. Preset wählen, Änderungen prüfen und alle Einstellungen speichern. Standardmäßig ist keine Bereinigung aktiviert.
+ZIP unter Plugins → Installieren → Plugin hochladen installieren und aktivieren. Einstellungen → Site Essentials öffnen. Preset wählen, Änderungen prüfen und alle Einstellungen speichern. Drei Hinweise nur für Administratoren und die Random-Abschaltung ab WordPress 7.2 sind standardmäßig aktiviert.
 
 ## Feature-Highlights
 
@@ -77,7 +96,7 @@ Wähle den mitgelieferten Hinweis oder gestalte eine eigene Wartungsseite im Blo
 
 Erkenne eindeutig zuordenbare Quellen, wähle einzelne Prüfungen und begrenze den kopierten Diagnosebericht. Das optionale Dashboard-Widget zeigt gespeicherte Ergebnisse mit Zeitstempel und Links zu beiden Zustandsansichten. Eine deaktivierte Prüfung behebt ihre Ursache nicht.
 
-![Website-Zustand auf einen Blick](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-widget-de.jpg)
+![Website-Zustand auf einen Blick](assets-github/screenshots/health-dashboard-de.png)
 
 ### Lokale Avatare statt externer Gravatar-Aufrufe.
 
@@ -142,7 +161,7 @@ Das verspricht keine vollständige Funktionsgleichheit. Die geführte Einstellun
 
 ## Konfiguration
 
-Presets und Konfigurationsdatei-Importe verändern den Entwurf, nicht die Website. Erst Alle Einstellungen speichern wendet die Konfiguration an. Export lädt gespeicherte lokale Einstellungen herunter, keine ungespeicherten Änderungen. Der WordPress-Standard steht als Preset zur Prüfung bereit. Systemverhalten bleibt ohne ausdrückliche Einstellung unverändert. Die gesonderte Falcon-/Unbloater-Übernahme speichert ausdrücklich ausgewählte Einstellungen nach Bestätigung.
+Presets und Konfigurationsdatei-Importe verändern den Entwurf, nicht die Website. Erst Alle Einstellungen speichern wendet die Konfiguration an. Export lädt gespeicherte lokale Einstellungen herunter, keine ungespeicherten Änderungen. Der WordPress-Standard steht als Preset zur Prüfung bereit. Abgesehen von der standardmäßigen Random-Abschaltung ab WordPress 7.2 erfordern Verhaltensänderungen eine ausdrückliche Auswahl. Die gesonderte Falcon-/Unbloater-Übernahme speichert ausdrücklich ausgewählte Einstellungen nach Bestätigung.
 
 ## Verhalten und Grenzen
 
@@ -152,7 +171,9 @@ Template-Bearbeitung wird gesperrt; vorhandene Templates werden weiter ausgegebe
 
 ## Multisite
 
-Auf einer Website oder netzwerkweit aktivierbar. Websites behalten eigene Optionen, auch nach Aktivierung neu angelegte Sites. Netzwerkverwaltung → Einstellungen → Site Essentials kann die Login-Sprachauswahl überall ausblenden oder den Websites überlassen. Weitere Netzwerkvorgaben werden nicht erzwungen.
+Auf einer Website oder netzwerkweit aktivierbar. Websites behalten eigene Einstellungen. Netzwerkverwaltung → Einstellungen → Site Essentials bietet fünf unabhängige Login-Vorgaben: Sprachauswahl ausblenden, regelmäßige Administrator-E-Mail-Bestätigung überspringen, Website-Icon als Logo, Websitename als Logo-Text und Logo-Link zur Website. Jede Option kann den Websites überlassen, netzwerkweit ein- oder ausgeschaltet werden. Lokale Auswahlen bleiben gespeichert; Icon, Name und Link stammen von der jeweiligen Website. Bestehende reine Sprachvorgaben bleiben erhalten.
+
+Zusätzlich kann das Netzwerk die SE-Random-Abschaltung und das Ausblenden der Core-Updatehinweise vorgeben. Die eingeschaltete Random-Abschaltung deaktiviert native Zufallsweiterleitungen; das Ausschalten dieser SE-Option hebt fremde Beschränkungen nicht auf. Updatehinweise werden nur bei fehlender Core-Updateberechtigung ausgeblendet. Eine eigene Checkbox aktiviert IDs unter Netzwerkverwaltung → Benutzer mit Kopierfunktion und nativer numerischer Sortierung; lokale Benutzerlisten-Einstellungen bleiben unverändert. Das Entfernen der Netzwerkvorgaben hebt alle sieben erzwungenen Auswahlen auf und schaltet die Netzwerk-ID-Spalte aus.
 
 ## Vorkonfigurierte Installation
 
@@ -170,7 +191,9 @@ Enthält deckerweb Library 1.3.0 und deckerweb GitHub Release Updater 2.4.0, GPL
 
 ## Website-Zustand und Wartung
 
-![Herkunft der WordPress-Prüfungen](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-status-de.jpg)
+Optional bleiben veröffentlichte Datenschutz-/Impressumsseiten als Textansicht im Wartungsmodus zugänglich. Der aktive offizielle WordPress Importer hält Werkzeuge → Import sichtbar und erhält die gespeicherte Ausblend-Auswahl.
+
+![Herkunft der WordPress-Prüfungen](assets-github/screenshots/release120-health-status-de.jpg)
 
 - **Website-Zustand:** Eindeutige Herkunft kennzeichnen, Prüfungen gezielt deaktivieren und ausgewählte Informationen nur im kopierten Bericht auslassen. Alles optional und transparent.
 - **Website-Überblick im Dashboard:** Gespeicherte WordPress-Ergebnisse, Update-Hinweise, Wartungszustand und Indexierungseinstellung sehen – mit Zeitstempel, ohne Live-Überwachung.
@@ -228,7 +251,7 @@ Die wichtigsten Ansichten stehen bereits oben bei den Funktionen. Weitere bebild
 
 ### Verändert die Aktivierung sofort WordPress?
 
-Die ausgelieferte Konfiguration aktiviert drei Website-Hinweise nur für Administratoren: Indexierung, Datenschutzseite und Impressum. Bereinigungen und verhaltensändernde Module bleiben aus, bis sie gewählt oder über ein Preset angewendet werden. Ein ausdrücklich konfiguriertes Startpreset ist die Ausnahme.
+Die ausgelieferte Konfiguration aktiviert drei Website-Hinweise nur für Administratoren und deaktiviert zufällige WordPress-Inhaltsweiterleitungen ab WordPress 7.2. Die Random-Abschaltung wirkt auch nach einem Update, wenn noch keine ausdrückliche Auswahl gespeichert ist. Sie lässt sich unter WordPress-Funktionen ausschalten. Die visuelle Parent-/Child-Kennzeichnung ist ebenfalls standardmäßig aktiv. Andere optionale Verhaltensänderungen bleiben aus, bis sie gewählt oder über ein Preset angewendet werden. Ein ausdrücklich konfiguriertes Startpreset kann diese Auswahl ändern.
 
 ### Wie funktionieren Presets und Importe?
 
@@ -248,7 +271,7 @@ Core-Avatar-HTML und -Adressen verwenden lokal ausgelieferte Profilbilder oder e
 
 ### Wird Multisite unterstützt?
 
-Ja. Einzel- und Netzwerkaktivierung, unabhängige Site-Einstellungen und eine Netzwerkvorgabe zur Login-Sprachauswahl werden unterstützt.
+Ja. Einzel-/Netzwerkaktivierung und unabhängige Website-Einstellungen werden unterstützt. Für die fünf Login-Optionen sind optionale netzwerkweite Ein-/Aus-Vorgaben verfügbar; standardmäßig entscheidet jede Website selbst. Nach Aufheben der Vorgaben gelten wieder die gespeicherten lokalen Auswahlen.
 
 ### Was passiert bei der Deinstallation?
 
@@ -257,6 +280,35 @@ Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzw
 [Fragen nach Themen](FAQ-de.md)
 
 ## Änderungsverlauf
+
+### 1.3.0
+
+- **Neu:** Zufällige Inhaltsweiterleitungen sind unter WordPress 7.2 standardmäßig deaktiviert. Gespeicherte Auswahlen bleiben erhalten; zum Zulassen der Core-Funktion die SE-Sperre ausschalten.
+- **Neu:** Optionales Inhaltsübersichts-Widget mit auswählbaren, sortierbaren Inhaltstypen, Anzahl veröffentlichter Inhalte und direkten Listenlinks.
+- **Neu:** Optionale technische Inhaltstyp-Kennungen und Anzahlen unter Werkzeuge → Export unterscheiden gleiche Bezeichnungen, ohne den Export zu verändern.
+- **Neu:** Parent-/Child-Theme-Kennzeichnungen zeigen das aktive Child-Theme und sein benötigtes Parent-Theme. Standardmäßig aktiviert; gespeicherte Auswahlen bleiben erhalten.
+- **Neu:** Optionale Kommentar-Gespräche verbinden Fragen, Antworten und Moderation; die native WordPress-Liste bleibt verfügbar.
+- **Neu:** Optional das Website-Icon als Logo auf der regulären WordPress-Anmeldeseite verwenden.
+- **Neu:** Optionale veröffentlichte Datenschutz- und Impressumsseiten bleiben im Wartungsmodus als formatierter statischer Text erreichbar.
+- **Neu:** Fünf unabhängige Netzwerkvorgaben für den Login verwenden Icon, Name und Logo-Ziel der jeweiligen Website; lokale Einstellungen bleiben gespeichert.
+- **Neu:** Netzwerkvorgabe zum Abschalten zufälliger Weiterleitungen auf allen Websites oder zur Entscheidung je Website.
+- **Neu:** Netzwerkvorgabe zum Ausblenden der Core-Updatehinweise bei fehlender Updateberechtigung. Hinweise für berechtigte Benutzer bleiben erhalten.
+- **Neu:** Optionale Benutzer-IDs mit Kopierfunktion und numerischer Sortierung im Netzwerkbenutzerverzeichnis, unabhängig von lokalen Benutzerlisten-Einstellungen.
+- **Verbessert:** Website-Zustands-Widget mit gruppierten Informationen, übersichtlichen Updatezahlen und dauerhaft sichtbarem Konfigurationssymbol.
+- **Verbessert:** Zuverlässigere Zuordnung von Plugin-Bereichen im Website-Zustandsbericht; uneindeutige Quellen bleiben ungekennzeichnet.
+- **Verbessert:** Netzwerkauswahlen beschreiben ihre konkrete Wirkung statt pauschaler Ein-/Aus-Zustände.
+- **Verbessert:** Zusammengehörige Einstellungen sind nach Zweck gruppiert; ausgeblendete abhängige Optionen behalten ihre gespeicherten Werte.
+- **Verbessert:** PDF-Vorschau-Einstellungen sind bei den Mediathek-Werkzeugen eingeordnet.
+- **Verbessert:** Dokumentations- und Changelog-Links stehen im linken Bereich des Admin-Footers.
+- **Behoben:** Importieren bleibt sichtbar, solange der offizielle WordPress Importer aktiv ist; die gespeicherte Ausblendauswahl bleibt erhalten.
+- **Behoben:** Der Wartungshinweis verwendet im hellen und dunklen Design einen durchgängigen Seitenhintergrund.
+- **Behoben:** Toolbar-Begrüßungen unterstützen das WordPress-7.2-Benutzermenü, ohne native SVG-Symbole zu ersetzen.
+- **Behoben:** Die SE-Übersetzungsvorschau lässt der nativen detaillierten Übersetzungsupdate-Liste den Vorrang, wenn diese verfügbar ist.
+- **Behoben:** Video-Upload-Prüfungen lösen unter PHP 8.5 keine Veraltet-Warnungen mehr aus.
+- **Behoben:** Speichern und Validierungsfehler behalten den aktuellen Einstellungsbereich bei; bei Validierungsfehlern bleiben ungespeicherte Eingaben erhalten.
+- **Behoben:** Einstellungsfelder bleiben beim Speichern stabil und erhalten nach einem Fehler ihre bisherige Bedienbarkeit zurück.
+- **Behoben:** Die Systeminformationen enthalten den gemeinsamen Dokumentations- und Changelog-Footer.
+- **Behoben:** Reset-Bestätigungen beschreiben die Site-Essentials-Standardwerte korrekt.
 
 ### 1.2.0 · 2026-11-10
 
@@ -311,10 +363,6 @@ Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzw
 - **Neu:** Optionale Kommentarabschaltung, lokale Avatare, Design-Zugriffe, Medienwerkzeuge und alternative Beitragsziele.
 - **Verbessert:** Lokale Avatare überlassen einem kompatiblen aktiven Anbieter den Vorrang; Bedienelemente und Profilformulare werden ausgeblendet, gespeicherte Einstellungen und Zuordnungen bleiben erhalten.
 - **Behoben:** Updatepakete werden vor dem Ersetzen auf Plugin-Identität, angebotene Version und WordPress-/PHP-Anforderungen geprüft.
-
-### 0.1.0–0.8.0 · 2026-10-09–2026-10-12
-
-- **Sonstiges:** Core-Einstellungen, Admin-Oberfläche, Berechtigungen und Multisite-Unterstützung aufgebaut und verfeinert.
 
 ## Projekt
 

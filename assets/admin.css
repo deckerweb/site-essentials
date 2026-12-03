@@ -84,3 +84,12 @@
 @media(max-width:600px){.se-system-table tbody,.se-system-table tr,.se-system-table th,.se-system-table td{display:block;width:auto}.se-system-table tr{padding:10px}.se-system-table th,.se-system-table td{border:0;padding:2px 0}.se-system-table th{font-weight:600}.se-system-table td{padding-top:6px}.se-system-table tr:nth-child(odd){background:#f6f7f7}}
 
 #se-health code{overflow-wrap:anywhere;word-break:break-word}
+
+.se-root .se-ordered-choice{display:flex;align-items:center;gap:12px;margin:8px 0}.se-root .se-ordered-choice .se-choice{flex:1;margin:0;min-width:0;overflow-wrap:anywhere}.se-root .se-reorder{display:flex;gap:4px}.se-root .se-admin-subheading{margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #c3c4c7}
+
+.se-root .se-reorder{display:none}.se-root .se-interactive .se-reorder{display:flex}
+
+.se-choice-disabled{color:#646970;opacity:.8}.se-maintenance-legal-url{width:100%;max-width:48rem}
+#se-maintenance-legal{margin-right:8px}
+
+.se-network-policy select{display:block;width:24rem;max-width:100%}.se-network-policy h3{margin-top:0}.se-network-root #se-confirm-network{flex:0 1 220px}

@@ -25,3 +25,7 @@ The screenshot shows five actual pending packages on a neutral test website. You
 The native **Update Translations** button updates the packages selected by WordPress together. Site Essentials offers no individual selection and does not change automatic updates.
 
 [Site Health](Site-Health) · [Dashboard overview](Dashboard)
+
+## WordPress 7.2
+
+A native detailed translation list takes precedence. SE does not add a duplicate list; its preview choice remains stored.

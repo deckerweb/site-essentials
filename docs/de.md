@@ -5,9 +5,9 @@ title: Site Essentials
 
 # Site Essentials
 
-**1.2.0 · WordPress 7.1+ · PHP 8.2+**
+**1.3.0 · WordPress 7.1+ · PHP 8.2+**
 
-Dein WordPress. Deine Einstellungen. Site Essentials bündelt gezielte Einstellungen und praktische Werkzeuge für eine passend eingerichtete WordPress-Website. Vereinfache die Verwaltung, steuere WordPress-Funktionen und übertrage bewährte Konfigurationen auf weitere Websites. Entwickelt für die tägliche Betreuung und die Übergabe an Kunden, mit Unterstützung für Einzelinstallationen und einzelne Websites einer Multisite.
+Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 
 [Plugin-Website](https://deckerwebplugins.com/de/plugins/site-essentials/) · [Wiki](https://github.com/deckerweb/site-essentials/wiki/Home-de) · [Downloads](https://github.com/deckerweb/site-essentials/releases)
 

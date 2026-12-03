@@ -1,0 +1,9 @@
+#se_content_overview .se-content-group + .se-content-group { border-top:1px solid #dcdcde; margin-top:16px; padding-top:8px }
+#se_content_overview .se-content-group h3 { padding:0; margin:8px 0; font-size:13px }
+#se_content_overview ul { margin:0 }
+#se_content_overview li { margin:0 }
+#se_content_overview li a { display:flex; align-items:baseline; gap:12px; padding:8px 4px; text-decoration:none }
+#se_content_overview li a:hover { background:#f6f7f7 }
+#se_content_overview li strong { min-width:2em; font-size:20px; text-align:end }
+#se_content_overview code { display:inline-block; font-size:11px; overflow-wrap:anywhere }
+#se_content_overview li span { min-width:0; overflow-wrap:anywhere }

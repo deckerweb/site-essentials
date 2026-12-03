@@ -2,7 +2,7 @@
 
 [Deutsch](Funktionen) · [User guide](User-guide) · [Home](Home)
 
-For **Site Essentials 1.2.0**. Features and boundaries, grouped by task.
+For **Site Essentials 1.3.0**. Features and boundaries, grouped by task.
 
 All features at a glance, grouped by task. You decide what to enable for your website. Three administrator checks are enabled by default; other optional modules are activated deliberately. Individual features have the limitations explained below.
 
@@ -107,7 +107,7 @@ All features at a glance, grouped by task. You decide what to enable for your we
 - Use a printable read-only view for website handover.
 - Use configuration information in Site Health and contextual native navigation commands.
 - Use date/time format examples, website-icon guidance and a wider Customizer CSS editor.
-- Support single sites and Multisite with site-local settings; one network policy controls the login language selector.
+- Support single sites and Multisite with retained site-local settings and five independent network login policies.
 - Import Falcon/Unbloater settings after conflict review and clean local or network plugin data separately.
 
 ## Limitations and further details
@@ -123,3 +123,14 @@ The [user guide](User-guide), [illustrated administration guide](Administration-
 - [Maintenance](Maintenance): built-in notice or custom page, allowed roles, revocable temporary visitor links and separate optional REST restrictions.
 - [Translation updates](Translation-updates): inspect pending language packs before combined updating.
 - [Abilities](Abilities): explain, compare and preview configurations; read-only.
+
+## Included in 1.3.0
+
+Content overview with ordered groups, technical export keys and a default restriction for random content redirects. [WordPress 7.2 and random redirects](WordPress-72) · [Dashboard](Dashboard)
+
+
+## Additional conveniences
+
+- Optional site icon as the standard login logo, with an unchanged fallback when no icon exists.
+- Parent/child theme identification enabled by default; saved choices are retained.
+- [Comment conversations](Comment-conversations) with personal view choice and native moderation actions.

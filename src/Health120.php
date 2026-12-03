@@ -94,25 +94,62 @@ final class Health120 {
   foreach ( $GLOBALS['wp_filter']['debug_information']->callbacks ?? array() as $priority => $callbacks ) { if ( $priority > -PHP_INT_MAX ) { break; } foreach ( $callbacks as $callback ) { $fn = $callback['function']; if ( is_array( $fn ) && $fn[0] instanceof self && 'baseline' === $fn[1] ) { return $info; } self::$baseline = array(); return $info; } }
   return $info;
  }
- /** Match a new report section only to a unique installed name and active plugin slug.
-  * This is a conservative metadata match, not execution tracing. No external request is made.
-  * @return array<string,string> Section IDs with sufficiently corroborated plugin metadata.
+ /** Match sections using unique active plugin metadata and registered report callbacks.
+  * Callback files corroborate matching names or section slugs without executing plugins again.
+  * @param array $info Final diagnostic sections, including third-party additions.
+  * @return array<string,string> Section IDs with unambiguous plugin matches.
   */
- private static function plugin_sections(): array {
+ private static function plugin_sections( array $info ): array {
   if ( ! function_exists( 'get_plugins' ) ) { require_once ABSPATH . 'wp-admin/includes/plugin.php'; }
-  $plugins = get_plugins(); $names = array(); $slugs = array(); $matches = array();
-  $active = get_option( 'active_plugins', array() ); $active = is_array( $active ) ? $active : array();
-  if ( is_multisite() ) { $network = get_site_option( 'active_sitewide_plugins', array() ); $active = array_merge( $active, is_array( $network ) ? array_keys( $network ) : array() ); }
+  $plugins = get_plugins();
+  $names = array();
+  $slugs = array();
+  $matches = array();
+  $reporters = array();
+  foreach ( $GLOBALS['wp_filter']['debug_information']->callbacks ?? array() as $callbacks ) {
+   foreach ( $callbacks as $callback ) {
+    $origin = self::origin( $callback['function'] );
+    if ( '' !== $origin ) { $reporters[ $origin ] = true; }
+   }
+  }
+  $active = get_option( 'active_plugins', array() );
+  $active = is_array( $active ) ? $active : array();
+  if ( is_multisite() ) {
+   $network = get_site_option( 'active_sitewide_plugins', array() );
+   $active = array_merge( $active, is_array( $network ) ? array_keys( $network ) : array() );
+  }
   foreach ( $plugins as $file => $plugin ) {
    $name = trim( html_entity_decode( wp_strip_all_tags( $plugin['Name'] ?? '' ), ENT_QUOTES, 'UTF-8' ) );
    $slug = '.' === dirname( $file ) ? basename( $file, '.php' ) : dirname( $file );
-   $names[ $name ] = ( $names[ $name ] ?? 0 ) + 1; $slugs[ $slug ] = ( $slugs[ $slug ] ?? 0 ) + 1;
+   $names[ $name ] = ( $names[ $name ] ?? 0 ) + 1;
+   $slugs[ $slug ] = ( $slugs[ $slug ] ?? 0 ) + 1;
   }
-  foreach ( $active as $file ) {
+  $eligible = array();
+  foreach ( array_unique( array_filter( $active, 'is_string' ) ) as $file ) {
    if ( ! is_string( $file ) || ! isset( $plugins[ $file ] ) ) { continue; }
    $name = trim( html_entity_decode( wp_strip_all_tags( $plugins[ $file ]['Name'] ?? '' ), ENT_QUOTES, 'UTF-8' ) );
    $slug = '.' === dirname( $file ) ? basename( $file, '.php' ) : dirname( $file );
-   if ( '' !== $name && 1 === $names[ $name ] && 1 === $slugs[ $slug ] ) { $matches[ $slug ] = $name; }
+   if ( '' === $name || 1 !== $names[ $name ] || 1 !== $slugs[ $slug ] ) { continue; }
+   $eligible[ $file ] = array(
+    'name' => $name,
+    'slug' => $slug,
+    'key' => str_replace( '_', '-', $slug ),
+    'reporter' => isset( $reporters[ __( 'Plugin', 'site-essentials' ) . ': ' . $slug ] ),
+   );
+  }
+  foreach ( $info as $section => $data ) {
+   if ( ! is_array( $data ) ) { continue; }
+   $label = trim( html_entity_decode( wp_strip_all_tags( $data['label'] ?? '' ), ENT_QUOTES, 'UTF-8' ) );
+   $key = str_replace( '_', '-', (string) $section );
+   $candidates = array();
+   foreach ( $eligible as $file => $plugin ) {
+    $same_name = $plugin['name'] === $label;
+    $same_slug = $plugin['key'] === $key;
+    if ( ( $section === $plugin['slug'] && $same_name ) || ( $plugin['reporter'] && ( $same_name || $same_slug ) ) ) {
+     $candidates[ $file ] = $plugin['name'];
+    }
+   }
+   if ( 1 === count( $candidates ) ) { $matches[ $section ] = reset( $candidates ); }
   }
   return $matches;
  }
@@ -122,7 +159,7 @@ final class Health120 {
   */
  public function information( array $info ): array {
   $selected = self::state()['private']; $omitted = 0; $sources = array();
-  $plugins = Settings::get( 'health_origins' ) ? self::plugin_sections() : array();
+  $plugins = Settings::get( 'health_origins' ) ? self::plugin_sections( $info ) : array();
   foreach ( $info as $section => &$data ) {
    if ( ! is_array( $data ) ) { continue; }
    $original = self::$baseline[ $section ] ?? null;
@@ -130,7 +167,7 @@ final class Health120 {
    if ( Settings::get( 'health_origins' ) ) {
     if ( $native ) { $sources[ $section ] = 'WordPress Core'; }
     elseif ( 'site-essentials' === $section ) { $sources[ $section ] = __( 'Plugin', 'site-essentials' ); }
-    elseif ( null === $original && isset( $plugins[ $section ] ) && $plugins[ $section ] === trim( html_entity_decode( wp_strip_all_tags( $data['label'] ?? '' ), ENT_QUOTES, 'UTF-8' ) ) ) { $sources[ $section ] = __( 'Plugin', 'site-essentials' ); }
+    elseif ( null === $original && isset( $plugins[ $section ] ) ) { $sources[ $section ] = __( 'Plugin', 'site-essentials' ); }
    }
    if ( in_array( $section, $selected, true ) ) { $data['private'] = true; ++$omitted; }
    foreach ( $data['fields'] ?? array() as $key => $field ) {
@@ -219,25 +256,135 @@ final class Health120 {
   if ( ! Settings::get( 'health_widget' ) || ! current_user_can( 'manage_options' ) || ! current_user_can( 'view_site_health_checks' ) || is_network_admin() ) { return; }
   remove_meta_box( 'dashboard_site_health', 'dashboard', 'normal' );
   wp_add_dashboard_widget( 'se_site_health', __( 'Site Health at a glance', 'site-essentials' ), array( $this, 'widget' ), array( $this, 'configure' ) );
+  $widget = &$GLOBALS['wp_meta_boxes']['dashboard']['normal']['core']['se_site_health'];
+  if ( isset( $widget['title'] ) ) {
+   $widget['title'] = str_replace( 'class="edit-box open-box"', 'class="edit-box open-box" title="' . esc_attr__( 'Configure this widget', 'site-essentials' ) . '" aria-label="' . esc_attr__( 'Configure this widget', 'site-essentials' ) . '"', $widget['title'] );
+  }
  }
- /** Show cached state, never run checks or update requests here. @return void */
+ /** Show cached status in distinct, responsive dashboard sections.
+  * No checks, update requests or measurements are started while rendering.
+  * @return void
+  */
  public function widget(): void {
-  $saved = get_option( self::RESULTS, array() ); $valid = is_array( $saved ) && isset( $saved['time'], $saved['counts'], $saved['scope'] ) && is_array( $saved['counts'] ) && $saved['scope'] === hash( 'sha256', wp_json_encode( self::state()['disabled'] ) );
-  echo '<ul>';
-  if ( $valid ) { echo '<li><strong>' . esc_html__( 'Critical issues:', 'site-essentials' ) . ' ' . (int) ( $saved['counts']['critical'] ?? 0 ) . '</strong></li><li>' . esc_html__( 'Recommendations:', 'site-essentials' ) . ' ' . (int) ( $saved['counts']['recommended'] ?? 0 ) . '</li><li>' . esc_html__( 'Last native result:', 'site-essentials' ) . ' ' . esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $saved['time'] ) ) . ( time() - $saved['time'] > DAY_IN_SECONDS ? ' — ' . esc_html__( 'Outdated; open Site Health to refresh.', 'site-essentials' ) : '' ) . '</li>'; }
-  else { echo '<li>' . esc_html__( 'No current complete Site Health summary is available. Open Site Health and let its checks finish.', 'site-essentials' ) . '</li>'; }
-  foreach ( array( 'core' => 'update_core', 'plugins' => 'update_plugins', 'themes' => 'update_themes' ) as $kind => $cap ) { if ( ! current_user_can( $cap ) ) { continue; } $data = get_site_transient( 'update_' . $kind ); $count = 'core' === $kind ? ( is_object( $data ) && ! empty( $data->updates ) ? count( array_filter( $data->updates, static fn( $u ) => 'upgrade' === ( $u->response ?? '' ) ) ) : 0 ) : ( is_object( $data ) && is_array( $data->response ?? null ) ? count( $data->response ) : 0 ); echo '<li>' . esc_html( array( 'core' => __( 'WordPress updates', 'site-essentials' ), 'plugins' => __( 'Plugin updates', 'site-essentials' ), 'themes' => __( 'Theme updates', 'site-essentials' ) )[ $kind ] ) . ': ' . ( false === $data ? esc_html__( 'Not yet checked', 'site-essentials' ) : esc_html( (string) $count ) ) . '</li>'; }
-  if ( current_user_can( 'update_languages' ) ) { echo '<li>' . esc_html__( 'Translation updates:', 'site-essentials' ) . ' ' . ( false !== get_site_transient( 'update_core' ) && false !== get_site_transient( 'update_plugins' ) && false !== get_site_transient( 'update_themes' ) ? count( wp_get_translation_updates() ) : esc_html__( 'Not yet checked', 'site-essentials' ) ) . '</li>'; }
-  echo '<li>' . esc_html__( 'Maintenance:', 'site-essentials' ) . ' ' . esc_html( Maintenance::providers() ? implode( ', ', array_keys( Maintenance::providers() ) ) : ( Maintenance::active() ? __( 'Active', 'site-essentials' ) : __( 'Off', 'site-essentials' ) ) ) . '</li><li>' . esc_html__( 'Search engine preference:', 'site-essentials' ) . ' ' . esc_html( get_option( 'blog_public' ) ? __( 'Indexing allowed (not a confirmed indexing result)', 'site-essentials' ) : __( 'Indexing discouraged', 'site-essentials' ) ) . '</li><li><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-health' ) ) . '">' . esc_html__( 'Disabled checks', 'site-essentials' ) . ': ' . count( self::state()['disabled'] ) . '</a></li></ul>';
+  $saved = get_option( self::RESULTS, array() );
+  $valid = is_array( $saved ) && isset( $saved['time'], $saved['counts'], $saved['scope'] )
+   && is_numeric( $saved['time'] ) && $saved['time'] > 0 && is_array( $saved['counts'] )
+   && $saved['scope'] === hash( 'sha256', wp_json_encode( self::state()['disabled'] ) );
+  foreach ( array( 'critical', 'recommended', 'good' ) as $key ) {
+   $valid = $valid && isset( $saved['counts'][ $key ] ) && is_numeric( $saved['counts'][ $key ] ) && $saved['counts'][ $key ] >= 0;
+  }
+  $status_url = admin_url( 'site-health.php' );
+  echo '<div class="se-health-dashboard"><section class="se-health-overview" aria-labelledby="se-health-result-heading"><h3 id="se-health-result-heading">' . esc_html__( 'Latest checks', 'site-essentials' ) . '</h3>';
+  if ( $valid ) {
+   echo '<div class="se-health-results">';
+   foreach ( array( 'critical' => __( 'Critical issues:', 'site-essentials' ), 'recommended' => __( 'Recommendations:', 'site-essentials' ) ) as $key => $label ) {
+    $count = (int) $saved['counts'][ $key ];
+    $class = $count > 0 ? ' se-health-result-' . $key : '';
+    echo '<a class="se-health-result' . esc_attr( $class ) . '" href="' . esc_url( $status_url ) . '"><span>' . esc_html( $label ) . '</span><strong>' . esc_html( (string) $count ) . '</strong></a>';
+   }
+   echo '</div><p class="se-health-caption">' . esc_html__( 'Last native result:', 'site-essentials' ) . ' ' . esc_html( self::widget_date( $saved['time'] ) ) . '</p>';
+   if ( time() - $saved['time'] > DAY_IN_SECONDS ) {
+    echo '<p class="se-health-stale">' . esc_html__( 'Outdated; open Site Health to refresh.', 'site-essentials' ) . '</p>';
+   }
+  } else {
+   echo '<div class="se-health-pending"><p>' . esc_html__( 'No completed check results are available for the current selection.', 'site-essentials' ) . '</p><a href="' . esc_url( $status_url ) . '">' . esc_html__( 'Open checks', 'site-essentials' ) . ' <span aria-hidden="true">&rarr;</span></a></div>';
+  }
+  echo '</section>';
+  $can_update = current_user_can( 'update_core' ) || current_user_can( 'update_plugins' ) || current_user_can( 'update_themes' ) || current_user_can( 'update_languages' );
+  if ( $can_update ) {
+   echo '<section class="se-health-section" aria-labelledby="se-health-updates-heading"><h3 id="se-health-updates-heading">' . esc_html__( 'Updates', 'site-essentials' ) . '</h3><div class="se-health-updates">';
+   $updates = array();
+   foreach ( array( 'core' => 'update_core', 'plugins' => 'update_plugins', 'themes' => 'update_themes' ) as $kind => $cap ) {
+    $data = get_site_transient( 'update_' . $kind );
+    $updates[ $kind ] = $data;
+    if ( ! current_user_can( $cap ) ) { continue; }
+    $count = null;
+    if ( is_object( $data ) ) {
+     if ( 'core' === $kind && is_array( $data->updates ?? null ) ) {
+      $count = count( array_filter( $data->updates, static fn( $update ) => 'upgrade' === ( $update->response ?? '' ) ) );
+     } elseif ( 'core' !== $kind && is_array( $data->response ?? null ) ) {
+      $count = count( $data->response );
+     }
+    }
+    $labels = array( 'core' => 'WordPress', 'plugins' => __( 'Plugins', 'site-essentials' ), 'themes' => __( 'Themes', 'site-essentials' ) );
+    self::widget_update( $labels[ $kind ], $count );
+   }
+   if ( current_user_can( 'update_languages' ) ) {
+    $known = is_object( $updates['core'] ) && is_array( $updates['core']->updates ?? null )
+     && is_object( $updates['plugins'] ) && is_array( $updates['plugins']->response ?? null )
+     && is_object( $updates['themes'] ) && is_array( $updates['themes']->response ?? null );
+    self::widget_update( __( 'Translations', 'site-essentials' ), $known ? count( wp_get_translation_updates() ) : null );
+   }
+   echo '</div></section>';
+  }
+  echo '<section class="se-health-section" aria-labelledby="se-health-status-heading"><h3 id="se-health-status-heading">' . esc_html__( 'Website status', 'site-essentials' ) . '</h3><dl class="se-health-rows">';
+  $providers = Maintenance::providers();
+  self::widget_row( __( 'Maintenance:', 'site-essentials' ), $providers ? implode( ', ', array_keys( $providers ) ) : ( Maintenance::active() ? __( 'Active', 'site-essentials' ) : __( 'Off', 'site-essentials' ) ) );
+  self::widget_row( __( 'Search engines', 'site-essentials' ), get_option( 'blog_public' ) ? __( 'Indexing allowed', 'site-essentials' ) : __( 'Indexing discouraged', 'site-essentials' ), __( 'Actual search engine indexing is not checked.', 'site-essentials' ) );
+  self::widget_row( __( 'Disabled checks', 'site-essentials' ), (string) count( self::state()['disabled'] ), '', admin_url( 'options-general.php?page=site-essentials#se-health' ) );
+  echo '</dl></section>';
   $extras = self::extras();
-  if ( in_array( 'versions', $extras, true ) ) { echo '<p>WordPress ' . esc_html( get_bloginfo( 'version' ) ) . ' · PHP ' . esc_html( PHP_VERSION ) . '</p>'; }
-  if ( in_array( 'storage', $extras, true ) && Settings::get( 'storage_diagnosis' ) ) { $storage = get_option( Storage110::OPTION, array() ); echo '<p>' . esc_html__( 'Last upload measurement:', 'site-essentials' ) . ' ' . esc_html( 'complete' === ( $storage['status'] ?? '' ) && is_numeric( $storage['bytes'] ?? null ) ? size_format( $storage['bytes'] ) . ' · ' . wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $storage['time'] ) : __( 'Not available', 'site-essentials' ) ) . '</p>'; }
+  if ( in_array( 'storage', $extras, true ) && Settings::get( 'storage_diagnosis' ) ) {
+   $storage = get_option( Storage110::OPTION, array() );
+   $complete = is_array( $storage ) && 'complete' === ( $storage['status'] ?? '' ) && is_numeric( $storage['bytes'] ?? null ) && $storage['bytes'] >= 0 && is_numeric( $storage['time'] ?? null ) && $storage['time'] > 0;
+   echo '<section class="se-health-section" aria-labelledby="se-health-storage-heading"><h3 id="se-health-storage-heading">' . esc_html__( 'Local upload storage', 'site-essentials' ) . '</h3><p class="se-health-storage-value">' . esc_html( $complete ? size_format( $storage['bytes'] ) : __( 'Not available', 'site-essentials' ) ) . '</p>';
+   if ( $complete ) { echo '<p class="se-health-caption">' . esc_html__( 'Last upload measurement:', 'site-essentials' ) . ' ' . esc_html( self::widget_date( $storage['time'] ) ) . '</p>'; }
+   echo '</section>';
+  }
   if ( in_array( 'pages', $extras, true ) ) {
    $pages = get_option( self::RESULTS . '_pages', array() );
-   if ( isset( $pages['time'], $pages['privacy'], $pages['imprint'] ) ) { $checks = new WebsiteChecks(); echo '<ul>'; foreach ( array( 'privacy', 'imprint' ) as $kind ) { echo '<li>' . esc_html( $checks->message( $kind, array( $kind => array( 'status' => $pages[ $kind ] ) ) ) ) . '</li>'; } echo '</ul><p class="description">' . esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $pages['time'] ) ) . '</p>'; } else { echo '<p>' . esc_html__( 'Not yet checked', 'site-essentials' ) . '</p>'; }
-   echo '<p><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-checks' ) ) . '">' . esc_html__( 'Review privacy and imprint pages (no legal assessment)', 'site-essentials' ) . '</a></p>'; }
-  if ( in_array( 'cron', $extras, true ) ) { $tasks = get_option( self::RESULTS . '_tasks', array() ); echo '<p>' . esc_html__( 'Scheduled tasks:', 'site-essentials' ) . ' ' . esc_html( isset( $tasks['status'], $tasks['time'] ) ? ( 'good' === $tasks['status'] ? __( 'No issue in the last native check', 'site-essentials' ) : __( 'Attention needed in the last native check', 'site-essentials' ) ) . ' · ' . wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $tasks['time'] ) : __( 'Not yet checked', 'site-essentials' ) ) . '</p>'; }
-  echo '<p><a href="' . esc_url( admin_url( 'site-health.php' ) ) . '">' . esc_html__( 'View status and recommendations', 'site-essentials' ) . '</a> · <a href="' . esc_url( admin_url( 'site-health.php?tab=debug' ) ) . '">' . esc_html__( 'View technical information', 'site-essentials' ) . '</a></p><p class="description">' . esc_html__( 'Cached information, not live monitoring. Update availability follows the latest native WordPress check.', 'site-essentials' ) . '</p>';
+   echo '<section class="se-health-section" aria-labelledby="se-health-pages-heading"><h3 id="se-health-pages-heading">' . esc_html__( 'Privacy and imprint pages', 'site-essentials' ) . '</h3>';
+   if ( is_array( $pages ) && isset( $pages['time'], $pages['privacy'], $pages['imprint'] ) && is_numeric( $pages['time'] ) && $pages['time'] > 0 && is_string( $pages['privacy'] ) && is_string( $pages['imprint'] ) ) {
+    $checks = new WebsiteChecks();
+    echo '<ul class="se-health-page-results">';
+    foreach ( array( 'privacy', 'imprint' ) as $kind ) {
+     echo '<li>' . esc_html( $checks->message( $kind, array( $kind => array( 'status' => $pages[ $kind ] ) ) ) ) . '</li>';
+    }
+    echo '</ul><p class="se-health-caption">' . esc_html__( 'Last checked:', 'site-essentials' ) . ' ' . esc_html( self::widget_date( $pages['time'] ) ) . '</p>';
+   } else { echo '<p>' . esc_html__( 'Not yet checked', 'site-essentials' ) . '</p>'; }
+   echo '<p class="se-health-section-link"><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-checks' ) ) . '">' . esc_html__( 'Review privacy and imprint pages (no legal assessment)', 'site-essentials' ) . '</a></p></section>';
+  }
+  if ( in_array( 'cron', $extras, true ) ) {
+   $tasks = get_option( self::RESULTS . '_tasks', array() );
+   $known = is_array( $tasks ) && in_array( $tasks['status'] ?? '', array( 'good', 'recommended', 'critical' ), true ) && is_numeric( $tasks['time'] ?? null ) && $tasks['time'] > 0;
+   echo '<section class="se-health-section" aria-labelledby="se-health-tasks-heading"><h3 id="se-health-tasks-heading">' . esc_html__( 'Scheduled tasks:', 'site-essentials' ) . '</h3><p>' . esc_html( $known ? ( 'good' === $tasks['status'] ? __( 'No issue in the last native check', 'site-essentials' ) : __( 'Attention needed in the last native check', 'site-essentials' ) ) : __( 'Not yet checked', 'site-essentials' ) ) . '</p>';
+   if ( $known ) { echo '<p class="se-health-caption">' . esc_html__( 'Last checked:', 'site-essentials' ) . ' ' . esc_html( self::widget_date( $tasks['time'] ) ) . '</p>'; }
+   echo '</section>';
+  }
+  if ( in_array( 'versions', $extras, true ) ) {
+   echo '<dl class="se-health-versions"><div><dt>WordPress</dt><dd>' . esc_html( get_bloginfo( 'version' ) ) . '</dd></div><div><dt>PHP</dt><dd>' . esc_html( PHP_VERSION ) . '</dd></div></dl>';
+  }
+  echo '<nav class="se-health-links" aria-label="' . esc_attr__( 'Site Health', 'site-essentials' ) . '"><a href="' . esc_url( $status_url ) . '">' . esc_html__( 'View status and recommendations', 'site-essentials' ) . ' <span aria-hidden="true">&rarr;</span></a><a href="' . esc_url( admin_url( 'site-health.php?tab=debug' ) ) . '">' . esc_html__( 'View technical information', 'site-essentials' ) . ' <span aria-hidden="true">&rarr;</span></a></nav><p class="se-health-footnote">' . esc_html__( 'Cached information, not live monitoring. Update availability follows the latest native WordPress check.', 'site-essentials' ) . '</p></div>';
+ }
+ /** Format an already validated cached timestamp with the website's preferences.
+  * @param int|float|string $timestamp Positive Unix timestamp.
+  * @return string Localized date and time.
+  */
+ private static function widget_date( $timestamp ): string {
+  return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $timestamp );
+ }
+ /** Render one cached update counter, preserving an unknown state.
+  * @param string $label Accessible update category.
+  * @param int|null $count Known count or null when no usable result is cached.
+  * @return void
+  */
+ private static function widget_update( string $label, ?int $count ): void {
+  $class = null === $count ? ' se-health-update-unknown' : ( $count > 0 ? ' se-health-update-pending' : '' );
+  echo '<a class="se-health-update' . esc_attr( $class ) . '" href="' . esc_url( admin_url( 'update-core.php' ) ) . '"><span>' . esc_html( $label ) . '</span><strong>' . ( null === $count ? '<span class="screen-reader-text">' . esc_html__( 'Not yet checked', 'site-essentials' ) . '</span><span aria-hidden="true">&mdash;</span>' : esc_html( (string) $count ) ) . '</strong></a>';
+ }
+ /** Render a labeled website state with optional supporting text and destination.
+  * @param string $label Row heading.
+  * @param string $value Visible cached state.
+  * @param string $detail Supporting explanation.
+  * @param string $url Optional local administration URL.
+  * @return void
+  */
+ private static function widget_row( string $label, string $value, string $detail = '', string $url = '' ): void {
+  echo '<div><dt>' . esc_html( $label ) . '</dt><dd>';
+  if ( $url ) { echo '<a href="' . esc_url( $url ) . '">' . esc_html( $value ) . '</a>'; }
+  else { echo esc_html( $value ); }
+  if ( $detail ) { echo '<small>' . esc_html( $detail ) . '</small>'; }
+  echo '</dd></div>';
  }
  /** Read personal extra rows, never export them.
   * @return array<string> Selected identifiers.
@@ -251,22 +398,25 @@ final class Health120 {
   if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) && isset( $_POST['se_health_extras_nonce'] ) ) { check_admin_referer( 'se_health_extras', 'se_health_extras_nonce' ); $v = isset( $_POST['se_health_extras'] ) && is_array( $_POST['se_health_extras'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['se_health_extras'] ) ) : array(); if ( is_array( $v ) && ! array_filter( $v, static fn( $id ) => ! is_string( $id ) ) ) { update_user_option( get_current_user_id(), 'se_health_extras_' . get_current_blog_id(), array_values( array_intersect( $v, array( 'versions', 'storage', 'pages', 'cron' ) ) ), true ); } }
   wp_nonce_field( 'se_health_extras', 'se_health_extras_nonce' ); foreach ( array( 'versions' => __( 'WordPress and PHP versions', 'site-essentials' ), 'storage' => __( 'Existing upload measurement', 'site-essentials' ), 'pages' => __( 'Existing privacy and imprint results', 'site-essentials' ), 'cron' => __( 'Last scheduled-tasks result', 'site-essentials' ) ) as $key => $label ) { echo '<p><label><input type="checkbox" name="se_health_extras[]" value="' . esc_attr( $key ) . '" ' . checked( in_array( $key, self::extras(), true ), true, false ) . '> ' . esc_html( $label ) . '</label></p>'; }
  }
- /** Load layout helpers only on the native Updates screen.
+ /** Load layout helpers only on their authorized native administration screens.
   * @param string $hook Native screen hook.
   * @return void
   */
  public function assets( string $hook ): void {
+  if ( 'index.php' === $hook && Settings::get( 'health_widget' ) && current_user_can( 'manage_options' ) && current_user_can( 'view_site_health_checks' ) && ! is_network_admin() ) {
+   wp_enqueue_style( 'se-health-dashboard', plugins_url( 'assets/health-dashboard.css', SITE_ESSENTIALS_FILE ), array( 'dashboard' ), SITE_ESSENTIALS_ASSET_VERSION );
+  }
   if ( 'site-health.php' === $hook && Settings::get( 'health_origins' ) && current_user_can( 'view_site_health_checks' ) ) {
    wp_enqueue_script( 'se-health-origins', plugins_url( 'assets/health-origins.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION . '-health3', true );
    wp_enqueue_style( 'se-health-origins', plugins_url( 'assets/health-origins.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION . '-health3' );
   }
-  if ( 'update-core.php' === $hook && Settings::get( 'translation_preview' ) && current_user_can( 'update_languages' ) ) { wp_enqueue_script( 'se-translations-preview', plugins_url( 'assets/translations-preview.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION, true ); } }
+  if ( 'update-core.php' === $hook && ! Features130::native_translations() && Settings::get( 'translation_preview' ) && current_user_can( 'update_languages' ) ) { wp_enqueue_script( 'se-translations-preview', plugins_url( 'assets/translations-preview.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION, true ); } }
  /** Show one confirmation outside the plugin heading. @return void */
  public function notice(): void { $key = 'se_health_saved_' . get_current_user_id(); if ( current_user_can( 'manage_options' ) && ! is_network_admin() && ( get_current_screen()->id ?? '' ) === 'settings_page_site-essentials' && get_transient( $key ) ) { delete_transient( $key ); echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Site Health choices saved.', 'site-essentials' ) . '</p></div>'; } }
 
  /** List native pending translation metadata without changing update behavior. @return void */
  public function translations(): void {
-  if ( ! Settings::get( 'translation_preview' ) || ! current_user_can( 'update_languages' ) ) { return; }
+  if ( Features130::native_translations() || ! Settings::get( 'translation_preview' ) || ! current_user_can( 'update_languages' ) ) { return; }
   $updates = wp_get_translation_updates(); if ( ! $updates ) { return; }
   $plugins = get_plugins(); $themes = wp_get_themes(); $groups = array();
   foreach ( $updates as $u ) { if ( ! is_object( $u ) || ! is_string( $u->type ?? null ) || ! is_string( $u->slug ?? null ) || ! is_string( $u->language ?? null ) ) { continue; } $groups[ $u->type ][] = $u; }

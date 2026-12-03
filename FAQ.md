@@ -6,7 +6,7 @@
 
 ### Does activation immediately change WordPress?
 
-The shipped configuration enables three administrator-only website reminders: indexing, privacy page and imprint. Cleanup and behavior-changing modules remain off until selected or a preset is applied. An explicitly configured startup preset is an exception.
+The shipped configuration enables three administrator-only website reminders and disables WordPress random content redirects on WordPress 7.2. The random restriction also applies after an update if no explicit choice was saved. You can turn it off under WordPress features. Visual parent/child theme labels are also enabled by default. Other optional behavior changes remain off until selected or a preset is applied. An explicitly configured startup preset can change these choices.
 
 ### How do presets and imports work?
 
@@ -235,3 +235,21 @@ No. Version 1.2.0 only explains settings, compares configurations and previews p
 ### What happens when resetting does not fully succeed?
 
 Site Essentials reports an error rather than complete success and identifies remaining data areas. Already removed areas are not automatically restored. Investigate the error and retry if appropriate; export first. Media and WordPress content remain intact.
+
+## Focused content and core controls
+
+Enable Content at a glance under Dashboard to choose content types, arrange them with the arrow buttons and split them into Content and Templates. Only published items are counted; counts and links respect each user’s permissions. Types without a native list and unavailable types are omitted, while saved choices remain. Under Admin interface, Show content type keys on the Export screen makes duplicate labels distinguishable without changing WXR exports. Under WordPress features, Disable random content redirects is enabled by default, including on upgrade when no choice exists. Turn it off to allow the core feature. The WordPress defaults preset allows random redirects; Reset Site Essentials returns to the SE default restriction. WordPress versions before 7.2 retain the choice without applying it. On WordPress versions with a native detailed translation-update list, SE retains its preview setting and avoids showing a duplicate.
+
+## Network policies, exports and maintenance access
+
+### How do I disable random redirects across a Multisite network?
+
+Network-activate Site Essentials, open Network Admin → Settings → Site Essentials, choose Disable random redirects on every site and save. This applies the SE restriction to every website in that network. Other restrictions are not overridden when you allow redirects.
+
+### What do export counts include?
+
+Counts describe the content type before export filters and exclude automatic drafts. Related media may also be exported. The count is not an XML file-size estimate.
+
+### Can I keep legal pages accessible during maintenance?
+
+Yes, optionally. Assign published privacy and imprint pages without passwords and enable the maintenance exception. SE serves their supported static text and formatting separately. Dynamic shortcodes and theme layouts are not executed. This is not a legal compliance assessment.

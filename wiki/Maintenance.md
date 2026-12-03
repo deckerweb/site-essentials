@@ -34,4 +34,12 @@ After enabling or disabling maintenance, use a private browser window. Test sign
 
 Maintenance is not complete access protection or a Coming Soon mode. HTTP 503 is intended for a temporary interruption. A long-term announcement page has different availability and search-engine requirements. [Why we keep these workflows separate](Deliberate-choices).
 
+## Public legal pages during maintenance
+
+Under **Maintenance → Public legal pages during maintenance**, optionally keep the existing privacy and imprint pages available. Save with **Save maintenance mode**. Page assignments stay in **Website checks**; there is no second selection here.
+
+Only published, password-free pages with stored text qualify. They return HTTP 200 in a reduced view with text formatting, links and a system font; other visitors receive HTTP 503. Theme templates, builder rendering, shortcodes and embedded services are not executed. Review the complete text in the signed preview before activation. Empty or unavailable pages are not exempt. This is a technical aid, not an assessment of legal compliance.
+
+The built-in notice adds available links automatically. For your own maintenance page, copy the public links shown in the option into its content yourself. They deliberately use the native `page_id` address so alternative destination settings do not rewrite them. The option only affects Site Essentials maintenance, remains local and is excluded from presets and configuration exports. Clear or bypass hosting/CDN page caches and test without an administrator login.
+
 [Site Health](Site-Health) · [Website checks](Website-checks) · [FAQ](FAQ)

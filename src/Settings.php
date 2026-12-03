@@ -48,19 +48,45 @@ final class Settings {
  public static function network_active(): bool {
   return is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )[ plugin_basename( SITE_ESSENTIALS_FILE ) ] );
  }
- /** Read the effective network policy only for network-active hosts.
-  * @return bool Whether login languages are hidden network-wide.
+ /** Settings eligible for a current-network policy. @return array<int,string> */
+ public static function network_keys(): array { return array( 'login_language', 'admin_email', 'login_site_icon', 'login_logo_text', 'login_logo_url', 'disable_random', 'update_notice' ); }
+ /** Normalize current-network policy without writing or losing the legacy language choice.
+  * @return array<string,string> inherit, enable or disable per eligible setting.
   */
- public static function language_locked(): bool {
-  return self::network_active() && 'hide' === get_site_option( self::NETWORK, 'inherit' );
+ public static function network_policy(): array {
+  $policy = array_fill_keys( self::network_keys(), 'inherit' );
+  $raw = get_site_option( self::NETWORK, 'inherit' );
+  if ( 'hide' === $raw ) { $policy['login_language'] = 'enable'; }
+  elseif ( is_array( $raw ) ) {
+   foreach ( $policy as $key => $mode ) { if ( in_array( $raw[ $key ] ?? null, array( 'inherit', 'enable', 'disable' ), true ) ) { $policy[ $key ] = $raw[ $key ]; } }
+  }
+  return $policy;
  }
+ /** Read the independent network user-list preference, never a site-local setting. @return bool */
+ public static function network_user_ids(): bool {
+  $raw = self::network_active() ? get_site_option( self::NETWORK, array() ) : array();
+  return is_array( $raw ) && true === ( $raw['network_user_ids'] ?? false );
+ }
+ /** Resolve enforced values only when this host is network active. @return array<string,bool> */
+ public static function network_overrides(): array {
+  if ( ! self::network_active() ) { return array(); }
+  $values = array();
+  foreach ( self::network_policy() as $key => $mode ) { if ( 'inherit' !== $mode ) { $values[ $key ] = 'enable' === $mode; } }
+  return $values;
+ }
+ /** Determine whether a local control is governed by network policy.
+  * @param string $key Setting identifier.
+  * @return bool
+  */
+ public static function network_locked( string $key ): bool { return array_key_exists( $key, self::network_overrides() ); }
+ /** Compatibility helper for the existing language policy. @return bool */
+ public static function language_locked(): bool { return self::network_locked( 'login_language' ); }
  /** Resolve local settings and the selected network policy.
   * @return array<string,mixed>
   */
  public static function effective(): array {
   $values = self::local();
-  if ( self::language_locked() ) { $values['login_language'] = true; }
-  return $values;
+  return array_replace( $values, self::network_overrides() );
  }
  /** Read a single effective setting.
   * @param string $key Stable setting identifier.

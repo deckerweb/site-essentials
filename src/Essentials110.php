@@ -11,6 +11,7 @@ final class Essentials110 {
   add_filter( 'wp_handle_upload_prefilter', array( $this, 'upload' ) );
   add_filter( 'wp_handle_sideload_prefilter', array( $this, 'upload' ) );
   add_action( 'wp_login', array( $this, 'login' ), 10, 2 );
+  add_filter( 'manage_users-network_sortable_columns', array( $this, 'user_sortable' ) );
   add_filter( 'manage_users_sortable_columns', array( $this, 'user_sortable' ) );
   add_filter( 'manage_upload_sortable_columns', array( $this, 'id_sortable' ) );
   add_filter( 'manage_users_columns', array( $this, 'users_columns' ) );
@@ -42,7 +43,7 @@ final class Essentials110 {
   $video = str_starts_with( (string) $type['type'], 'video/' ) || str_starts_with( $mime, 'video/' );
   if ( ! $video && function_exists( 'finfo_open' ) && is_string( $file['tmp_name'] ?? null ) && is_file( $file['tmp_name'] ) ) {
    $info = finfo_open( FILEINFO_MIME_TYPE );
-   if ( $info ) { $detected = finfo_file( $info, $file['tmp_name'] ); finfo_close( $info ); $video = is_string( $detected ) && str_starts_with( $detected, 'video/' ); }
+   if ( $info ) { $detected = finfo_file( $info, $file['tmp_name'] ); $video = is_string( $detected ) && str_starts_with( $detected, 'video/' ); }
   }
   if ( $video ) { $file['error'] = __( 'Video uploads are disabled on this website. Existing videos remain available; use an approved video hosting service or contact an administrator.', 'site-essentials' ); }
   return $file;
@@ -69,7 +70,7 @@ final class Essentials110 {
   * @param array $columns Existing sortable headings.
   * @return array Preserves native default ordering.
   */
- public function user_sortable( array $columns ): array { if ( ! is_network_admin() && current_user_can( 'manage_options' ) && current_user_can( 'list_users' ) && Settings::get( 'user_ids' ) ) { $columns['se_user_id'] = array( 'ID', false ); } return $columns; }
+ public function user_sortable( array $columns ): array { if ( is_network_admin() ) { if ( current_user_can( 'manage_network_users' ) && Settings::network_user_ids() ) { $columns['se_user_id'] = array( 'ID', false ); } return $columns; } if ( ! is_network_admin() && current_user_can( 'manage_options' ) && current_user_can( 'list_users' ) && Settings::get( 'user_ids' ) ) { $columns['se_user_id'] = array( 'ID', false ); } return $columns; }
  /** Offer native numeric post/media-ID ordering without custom SQL.
   * @param array $columns Existing sortable headings.
   * @return array Augmented headings when enabled for administrators.
@@ -141,6 +142,14 @@ final class Essentials110 {
   * @return void
   */
  public function assets( string $hook ): void {
+  if ( is_network_admin() ) {
+   if ( 'users.php' === $hook && current_user_can( 'manage_network_users' ) && Settings::network_user_ids() ) {
+    wp_enqueue_style( 'se-list-comfort', plugins_url( 'assets/list-comfort.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION );
+    wp_enqueue_script( 'se-conveniences', plugins_url( 'assets/conveniences.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION, true );
+    wp_localize_script( 'se-conveniences', 'seConveniences', array( 'copied' => __( 'Copied', 'site-essentials' ), 'failed' => __( 'Copy unavailable. Select and copy the text manually.', 'site-essentials' ) ) );
+   }
+   return;
+  }
   if ( ! is_network_admin() && current_user_can( 'manage_options' ) && in_array( $hook, array( 'users.php', 'edit.php', 'upload.php' ), true ) && ( Settings::get( 'user_ids' ) || Settings::get( 'content_ids' ) ) ) { wp_enqueue_style( 'se-list-comfort', plugins_url( 'assets/list-comfort.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION ); }
   if ( current_user_can( 'manage_options' ) && ( Settings::get( 'user_ids' ) || Settings::get( 'content_ids' ) || Settings::get( 'media_trash_help' ) || Settings::get( 'menu_duplicate' ) ) && in_array( $hook, array( 'users.php', 'edit.php', 'upload.php', 'settings_page_site-essentials' ), true ) ) {
    wp_enqueue_script( 'se-conveniences', plugins_url( 'assets/conveniences.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION, true );

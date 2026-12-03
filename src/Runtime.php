@@ -75,11 +75,16 @@ final class Runtime {
  public function connectors_menu(): void { if ( ! is_network_admin() && Settings::get( 'core_ai' ) ) { remove_submenu_page( 'options-general.php', 'options-connectors.php' ); } }
  /** Reject direct access without deleting credentials or blocking unrelated HTTP. @return void */
  public function connectors_access(): void { if ( Settings::get( 'core_ai' ) ) { wp_die( esc_html__( 'Core AI and the Connectors settings page are disabled on this site.', 'site-essentials' ), '', array( 'response' => 403 ) ); } }
+ /** Detect the official importer on this site or its current network without scanning plugins. @return bool */
+ public static function importer_active(): bool {
+  $plugin = 'wordpress-importer/wordpress-importer.php';
+  return in_array( $plugin, (array) get_option( 'active_plugins', array() ), true ) || ( is_multisite() && array_key_exists( $plugin, (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+ }
  /** Hide selected native Tools links in the current site's menu only. @return void */
  public function tools_menu(): void {
   if ( is_network_admin() ) { return; }
   $pages = array( 'available_tools' => 'tools.php', 'core_import' => 'import.php', 'core_export' => 'export.php' );
-  foreach ( Settings::get( 'tools_menu' ) as $key ) { if ( isset( $pages[ $key ] ) ) { remove_submenu_page( 'tools.php', $pages[ $key ] ); } }
+  foreach ( Settings::get( 'tools_menu' ) as $key ) { if ( isset( $pages[ $key ] ) && ! ( 'core_import' === $key && self::importer_active() ) ) { remove_submenu_page( 'tools.php', $pages[ $key ] ); } }
  }
  /** Deny only built-in file editing on single sites, retaining stronger incoming restrictions.
   * @param array $caps Existing primitive capabilities.

@@ -1,0 +1,5 @@
+.theme-browser .theme.se-related-theme {border-bottom:3px solid #2271b1}
+.theme-browser [data-se-theme-relationship] {padding:12px 15px;background:#f0f6fc;color:#1d2327;border-top:1px solid #c3d7e8;font-size:13px;line-height:1.5}
+.theme-browser [data-se-theme-relationship] strong,.theme-browser [data-se-theme-relationship] span {display:block}
+.theme-browser [data-se-theme-relationship] strong::before {content:"↳ ";color:#2271b1}
+@media (forced-colors:active) {.theme-browser .theme.se-related-theme {border-color:Highlight}}

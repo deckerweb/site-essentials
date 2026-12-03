@@ -27,7 +27,7 @@ Ein Punkt im Speichern-Button und die bestehende Statusanzeige kennzeichnen unge
 
 ## Multisite
 
-Auf einer Website oder netzwerkweit aktivierbar. Jede Website behält ihre Konfiguration. Die begrenzte Netzwerkeinstellung betrifft den Sprachwähler beim Login; andere Websites werden nicht stillschweigend umkonfiguriert. Persönliche Ausnahmen und Medienzuordnungen bleiben websitebezogen.
+Auf einer Website oder netzwerkweit aktivierbar. Jede Website behält ihre Konfiguration. Die fünf Login-Optionen können je Netzwerk vorgegeben oder den Websites überlassen werden; lokale Werte bleiben dabei gespeichert. Persönliche Ausnahmen und Medienzuordnungen bleiben websitebezogen.
 
 Weiter zu [Wartung](Wartungsmodus), [Website-Prüfungen](Website-Pruefungen), [Einstellungsübernahme](Uebernahmehilfe) oder [den vollständigen Fragen](FAQ-de).
 

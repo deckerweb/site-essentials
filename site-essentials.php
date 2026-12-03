@@ -3,7 +3,7 @@
  * Plugin Name: Site Essentials
  * Plugin URI: https://deckerwebplugins.com/en/plugins/site-essentials/
  * Description: Configure WordPress core behavior with focused controls, reusable presets and site-specific settings.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires at least: 7.1
  * Requires PHP: 8.2
  * Author: David Decker – DECKERWEB
@@ -20,11 +20,13 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'SITE_ESSENTIALS_FILE', __FILE__ );
-define( 'SITE_ESSENTIALS_VERSION', '1.2.0' );
-define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.2.0' );
-foreach ( array( 'Schema', 'WriteLock', 'Settings', 'Presets', 'Collections', 'Runtime', 'Media', 'AlternativeTargets', 'MenuInterface', 'Access', 'Appearance', 'CoreExtras', 'Comfort', 'RuleStatus', 'SitePanels', 'DashboardInfo', 'DefaultAvatar', 'MediaComfort', 'Essentials110', 'Menus110', 'Storage110', 'Maintenance', 'MaintenanceAccess', 'Health120', 'Abilities120', 'Blog', 'PhpInfo', 'WebsiteChecks', 'PublicChecks', 'EditorEmbeds', 'SiteIdentity', 'CommentsOff', 'Avatars', 'Reports', 'Integrations', 'Updates', 'Admin' ) as $site_essentials_class ) {
+define( 'SITE_ESSENTIALS_VERSION', '1.3.0' );
+define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.3.0' );
+foreach ( array( 'Conversations', 'Features130', 'ContentOverview', 'Schema', 'WriteLock', 'Settings', 'Presets', 'Collections', 'Runtime', 'Media', 'AlternativeTargets', 'MenuInterface', 'Access', 'Appearance', 'CoreExtras', 'Comfort', 'RuleStatus', 'SitePanels', 'DashboardInfo', 'DefaultAvatar', 'MediaComfort', 'Essentials110', 'Menus110', 'Storage110', 'Maintenance', 'MaintenanceLegal', 'MaintenanceAccess', 'Health120', 'Abilities120', 'Blog', 'PhpInfo', 'WebsiteChecks', 'PublicChecks', 'EditorEmbeds', 'SiteIdentity', 'CommentsOff', 'Avatars', 'Reports', 'Integrations', 'Updates', 'Admin' ) as $site_essentials_class ) {
  require_once __DIR__ . '/src/' . $site_essentials_class . '.php';
 }
+\Deckerweb\SiteEssentials\Features130::boot();
+( new \Deckerweb\SiteEssentials\ContentOverview() )->boot();
 require_once __DIR__ . '/includes/deckerweb-plugin-library/bootstrap.php';
 deckerweb_library_register_v2( __FILE__, array(), __DIR__ . '/includes/deckerweb-plugin-library' );
 register_activation_hook( __FILE__, array( '\Deckerweb\SiteEssentials\Settings', 'activate' ) );
@@ -55,6 +57,7 @@ add_action( 'plugins_loaded', static function (): void {
  ( new \Deckerweb\SiteEssentials\EditorEmbeds() )->boot();
  ( new \Deckerweb\SiteEssentials\SiteIdentity() )->boot();
  ( new \Deckerweb\SiteEssentials\CommentsOff() )->boot();
+ ( new \Deckerweb\SiteEssentials\Conversations() )->boot();
  ( new \Deckerweb\SiteEssentials\Avatars() )->boot();
  ( new \Deckerweb\SiteEssentials\Integrations() )->boot();
  if ( is_admin() ) { ( new \Deckerweb\SiteEssentials\Admin() )->boot(); }
@@ -67,3 +70,5 @@ add_action( 'init', static function (): void {
 add_action( 'init', array( '\Deckerweb\SiteEssentials\Updates', 'register' ), 20 );
 
 register_deactivation_hook( __FILE__, array( \Deckerweb\SiteEssentials\Storage110::class, 'deactivate' ) );
+
+register_deactivation_hook( __FILE__, array( \Deckerweb\SiteEssentials\Features130::class, 'deactivate' ) );

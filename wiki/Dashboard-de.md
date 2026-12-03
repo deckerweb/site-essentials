@@ -4,7 +4,7 @@
 
 Diese Rubrik betrifft nur die Dashboard-Startseite im WordPress-Admin, nicht die Widgets für Theme-Seitenleisten.
 
-![Website-Zustand auf einen Blick mit Zeitstempel und Sprunglinks](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-widget-de.jpg)
+![Website-Zustand auf einen Blick mit Zeitstempel und Sprunglinks](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/health-dashboard-de.png)
 
 ## Website-Zustand auf einen Blick
 
@@ -14,7 +14,7 @@ Danach **Werkzeuge → Website-Zustand** öffnen und warten, bis alle Prüfungen
 
 **Keine Live-Überwachung:** Im Dashboard werden weder Prüfungen noch externe Updateabrufe gestartet. Fehlende oder veraltete Ergebnisse sowie nach einer Prüfauswahl ungültige Ergebnisse werden entsprechend benannt. Eine erlaubte Indexierung bedeutet nicht, dass Suchmaschinen die Website bereits aufgenommen haben.
 
-Über **Konfigurieren** im Widget lassen sich persönliche Zusatzzeilen wählen. Über **Ansicht anpassen** kann jeder berechtigte Benutzer das Widget für sich ausblenden. [Herkunft, Prüfauswahl und Berichtsauslassungen](Website-Zustand) werden separat verwaltet.
+Das Zahnrad oben im Widget bleibt dauerhaft sichtbar. Über **Widget konfigurieren** lassen sich persönliche Zusatzangaben wählen. Prüfergebnis, Update-Zähler und Website-Status sind getrennt angeordnet. Zeitangaben stehen direkt bei den zugehörigen Ergebnissen. Über **Ansicht anpassen** kann jeder berechtigte Benutzer das Widget für sich ausblenden. [Herkunft, Prüfauswahl und Berichtsauslassungen](Website-Zustand) werden separat verwaltet.
 
 ## Weitere Dashboard-Hilfen
 
@@ -45,3 +45,13 @@ Jede erlaubte Rolle einzeln auswählen und bei Bedarf weitere Benutzer dieser We
 Normale Einstellungs- und Preset-Exporte enthalten weder Widget-Text noch persönliche Freigaben. Die separate Textübertragung erfordert eine ausdrückliche Bestätigung und überträgt nur den gespeicherten Titel und Text. Beim Import bleiben Aktivierung und Zielgruppe erhalten. Kontaktdaten vor der Verwendung auf einer anderen Website prüfen.
 
 Abschalten und Deinstallation erhalten die Widget-Konfiguration. Das Zurücksetzen von Site Essentials entfernt sie. [Lokale Avatare und Entwickler-Filter](Verwaltungshilfen) sind separat dokumentiert.
+
+## Eigenes Widget für Inhaltstypen
+
+Unter Dashboard die Option Widget zur Inhaltsübersicht anzeigen aktivieren, Inhaltstypen wählen, mit den Pfeilen ordnen und auf Inhalte und Vorlagen verteilen. Gezählt werden nur veröffentlichte Einträge; Anzahlen und Links berücksichtigen die Berechtigungen des jeweiligen Benutzers. Typen ohne native Liste und derzeit fehlende Typen entfallen in der Ausgabe; ihre gespeicherte Auswahl bleibt erhalten.
+
+![Content overview](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/content-overview-de.png)
+
+Das folgende Beispiel zeigt den Stand vor abgeschlossenen nativen Prüfungen. Striche bedeuten ein fehlendes gespeichertes Updateergebnis, nicht null verfügbare Updates.
+
+![Aktuelles Website-Zustands-Widget](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/health-dashboard-de.png)

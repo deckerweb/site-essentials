@@ -6,11 +6,15 @@
 
 **Your WordPress. Your settings.**
 
-Your WordPress. Your settings. Site Essentials brings focused settings and practical tools together for a WordPress website that fits your needs. Simplify administration, control WordPress features and reuse proven configurations across websites. Built for everyday site care and client handover, with support for single installations and individual sites in a Multisite network.
+Site Essentials makes everyday work with WordPress easier. It brings useful tools together, clearly presents important website information, and helps you focus on the essentials of site management. You choose which features to use, saving steps and shaping the WordPress interface around the way you work.
 
 **WordPress 7.1+ · PHP 8.2+**
 
-![Site Health at a glance](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-widget-en.jpg)
+![Site Health at a glance](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/health-dashboard-en.png)
+
+## Highlights
+
+[Content overview](Dashboard) · [Comment conversations](Comment-conversations) · [Network policies](Network-policies) · [WordPress 7.2](WordPress-72)
 
 ## New in 1.2.0
 
@@ -37,3 +41,5 @@ Choose a preset, review its changes and save deliberately. Maintenance has its o
 - [Understand the site icon, dates and times](General-settings)
 - [Inspect configuration and command-palette shortcuts](Diagnostics)
 - [Content lists and title search](Administration-conveniences)
+
+[Who is Site Essentials for?](Plugin-profile)

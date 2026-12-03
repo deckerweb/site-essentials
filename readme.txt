@@ -4,7 +4,7 @@ Tags: admin, settings, multisite, cleanup
 Requires at least: 7.1
 Tested up to: 7.1.4
 Requires PHP: 8.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Configure WordPress core behavior with optional controls and reusable presets.
 
 == Description ==
 
-Your WordPress. Your settings. Site Essentials brings focused settings and practical tools together for a WordPress website that fits your needs. Simplify administration, control WordPress features and reuse proven configurations across websites. Built for everyday site care and client handover, with support for single installations and individual sites in a Multisite network.
+Site Essentials makes everyday work with WordPress easier. It brings useful tools together, clearly presents important website information, and helps you focus on the essentials of site management. You choose which features to use, saving steps and shaping the WordPress interface around the way you work.
 
 = Feature highlights =
 
@@ -103,13 +103,31 @@ Enable daily local upload-storage diagnosis under Media library and view the cac
 One environment indicator.
 Site Essentials uses the WordPress environment without changing it. When an active Brand Admin Schemes implementation provides its environment callback, BAS owns presentation and Site Essentials pauses, even if BAS hides its own badge. Site Essentials keeps its choice and resumes after BAS deactivation. The settings status explains which provider is responsible. No BAS files or settings are changed.
 
+== Content and core controls ==
+
+Enable Content at a glance under Dashboard to choose content types, arrange them with the arrow buttons and split them into Content and Templates. Only published items are counted; counts and links respect each user’s permissions. Types without a native list and unavailable types are omitted, while saved choices remain. Under Admin interface, Show content type keys on the Export screen makes duplicate labels distinguishable without changing WXR exports. Under WordPress features, Disable random content redirects is enabled by default, including on upgrade when no choice exists. Turn it off to allow the core feature. The WordPress defaults preset allows random redirects; Reset Site Essentials returns to the SE default restriction. WordPress versions before 7.2 retain the choice without applying it. On WordPress versions with a native detailed translation-update list, SE retains its preview setting and avoids showing a duplicate.
+
 == Installation ==
-Upload the ZIP through Plugins → Add Plugin → Upload Plugin and activate it. Open Settings → Site Essentials. Choose a preset, review the changes and save all settings. No cleanup is enabled by default; three administrator-only website reminders are enabled.
+Upload the ZIP through Plugins → Add Plugin → Upload Plugin and activate it. Open Settings → Site Essentials. Choose a preset, review the changes and save all settings. Three administrator-only reminders and the WordPress 7.2 random-redirect restriction are enabled by default.
 
 == Frequently Asked Questions ==
 
+= Can the network control random redirects and update notices? =
+
+Yes. Both SE options can be inherited, enabled or disabled across the current network. Local values remain stored. The update-notice option only affects core notices for users without update permission. A separate checkbox shows user IDs with copying and numeric sorting in the network user list without changing local lists, roles or memberships.
+
+
+= Can legal pages remain available during maintenance? =
+
+Yes, optionally. Published, password-free privacy and imprint pages with stored text can use a reduced public view. Built-in notices link them automatically; link them yourself on custom maintenance pages. Review the full text first: theme layouts, builder rendering and shortcodes are not executed. No legal compliance assessment is made.
+
+= Why is the Import hiding choice disabled? =
+
+The active official WordPress Importer keeps Tools > Import visible. Your saved hide choice remains stored and applies again after deactivation. This also covers network activation.
+
+
 = Does activation immediately change WordPress? =
-The shipped configuration enables three administrator-only website reminders: indexing, privacy page and imprint. Cleanup and behavior-changing modules remain off until selected or a preset is applied. An explicitly configured startup preset is an exception.
+The shipped configuration enables three administrator-only website reminders and disables WordPress random content redirects on WordPress 7.2. The random restriction also applies after an update if no explicit choice was saved. You can turn it off under WordPress features. Visual parent/child theme labels are also enabled by default. Other optional behavior changes remain off until selected or a preset is applied. An explicitly configured startup preset can change these choices.
 
 = How do presets and imports work? =
 Built-in and named local presets use the same review flow. Custom presets snapshot saved local settings only and can be exported individually. Review the differences, select changes and transfer them into the draft. Save to apply. Merge keeps unspecified draft values; replace uses defaults for unspecified settings.
@@ -124,7 +142,7 @@ No. The option suppresses core public comment features, management screens, temp
 Core avatar HTML and URLs use locally served profile images or a local placeholder. Gravatar HTTP requests and connection hints are blocked; other remote requests during avatar filters are blocked as well. Independent update traffic is unchanged. User assignments are per site and are not exported. Previously cached pages and custom avatar HTML that bypasses core need verification.
 
 = Does it support Multisite? =
-Yes. Local activation, network activation, independent site settings and a network login-language policy are supported.
+Yes. Local/network activation and independent site settings are supported. The five login options have optional network-wide on/off policies; by default each site decides. Removing the policies releases the stored local choices.
 
 = What happens when I uninstall it? =
 Own settings, named local presets, previous configuration and network policy remain stored. Runtime changes stop when the plugin is inactive.
@@ -133,8 +151,35 @@ Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 
 == Changelog ==
 
-= 1.2.0 =
+= 1.3.0 =
+* New: Random content redirects are disabled by default on WordPress 7.2. A saved choice is preserved; turn off the SE restriction to allow the core feature.
+* New: Optional content overview widget with selectable, ordered content types, published counts and direct list links.
+* New: Optional technical content type keys and item counts on Tools → Export distinguish identical labels without changing the export.
+* New: Parent/child theme labels identify the active child theme and its required parent. Enabled by default; saved choices are preserved.
+* New: Optional comment conversations bring questions, replies and moderation together while keeping the native WordPress list available.
+* New: Optional use of the site icon as the logo on the standard WordPress login screen.
+* New: Optional published privacy and imprint pages remain accessible as formatted static text during maintenance.
+* New: Five independent network login policies use each website’s icon, name and logo target while preserving local settings.
+* New: Network policy to disable random redirects on every website or leave the choice to each website.
+* New: Network policy to hide core update notices from users without update permission. Notices for authorized users remain.
+* New: Optional user IDs with copying and numeric sorting in the network user list, independent of local user-list settings.
+* Improved: Site Health dashboard with grouped information, clear update counts and a permanently visible configuration icon.
+* Improved: More reliable identification of plugin sections in Site Health reports; ambiguous sources remain unmarked.
+* Improved: Network choices describe their actual effect instead of generic on/off states.
+* Improved: Related settings are grouped by purpose; hidden dependent controls retain their saved values.
+* Improved: PDF preview settings are grouped with the Media Library tools.
+* Improved: Documentation and changelog links appear in the left part of the admin footer.
+* Fixed: Import stays visible while the official WordPress Importer is active; the saved hide choice is retained.
+* Fixed: The maintenance notice uses a consistent page background in light and dark mode.
+* Fixed: Toolbar greeting controls support the WordPress 7.2 user menu without replacing native SVG icons.
+* Fixed: SE translation previews yield to the native detailed translation-update list when available.
+* Fixed: Video-upload checks no longer trigger PHP 8.5 deprecation warnings.
+* Fixed: Saving and validation errors keep the current settings section open; validation errors preserve unsaved inputs.
+* Fixed: Settings controls remain stable while saving and regain their previous availability after an error.
+* Fixed: System information includes the shared documentation and changelog footer.
+* Fixed: Reset confirmations accurately describe the Site Essentials defaults.
 
+= 1.2.0 =
 * New: Optional Site Health source labels, selected test exclusions and transparent omissions from copied diagnostic reports.
 * New: Optional administrator dashboard overview using saved Site Health results and pending translation update preview.
 * New: Built-in maintenance notice, selected staff access, expiring revocable private links and a separate optional anonymous REST restriction.
@@ -145,9 +190,9 @@ Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 * Misc: Includes deckerweb Updater 2.4.0 and Library 1.3.0; minimum WordPress and PHP versions remain unchanged.
 
 = 1.1.1 =
-* Improved: Grouped system information and storage with section links, readable labels and clear disabled upload-diagnosis guidance.
-* Fixed: Comment editing no longer fails when the meta-box hook receives a comment object.
-* Fixed: Simplified toolbar greeting handles escaped display names on WordPress 7.1.4.
+* Improved: Grouped system information and storage overview with section shortcuts, clear labels and upload diagnosis guidance when disabled.
+* Fixed: Comment editing no longer fails when WordPress passes a comment object to the alternative-destination meta-box hook.
+* Fixed: Simplified toolbar greeting also handles escaped display names on WordPress 7.1.4.
 
 = 1.1.0 =
 * New: Optional video upload restrictions, native media trash guidance and cached daily upload-storage diagnosis.
@@ -159,7 +204,6 @@ Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 * Improved: Separate feed discovery controls and WordPress/plugin/theme success-email choices, preserving existing behavior; clearer grouped settings and a direct shortcut to unapplied rules.
 * Improved: Grouped media controls and guidance, administrator-only environment indicator on the right, clearer local-avatar help and consistent privacy-conscious diagnostics.
 * Improved: Narrow two-line, sortable ID columns; sortable modified dates in the native WordPress date format; clearer avatar dependencies, update-email spacing and pending-change marker. Site Health and command-palette navigation cover the new modules.
-
 * Improved: Dedicated Dashboard section, clearer editor lists and date-format examples, Favicon guidance and prioritized Site Health information.
 
 = 1.0.1 =
@@ -182,6 +226,3 @@ Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 * New: Optional comment shutdown, local avatars, appearance access, media tools and alternative post destinations.
 * Improved: Local avatars defer to a compatible active provider; controls and profile forms are hidden while saved settings and assignments are retained.
 * Fixed: Update packages are checked against the plugin identity, offered version and WordPress/PHP requirements before replacement.
-
-= 0.1.0–0.8.0 =
-* Misc: Core controls, administration layout, permissions and Multisite support developed and refined.

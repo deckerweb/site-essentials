@@ -1,6 +1,11 @@
 #
 msgid ""
-msgstr ""
+msgstr "Project-Id-Version: Site Essentials 1.3.0-dev.3\n"
+
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "%1$d active · %2$d stored but not applied · %3$d unsaved changes"
 msgstr ""
@@ -27,6 +32,9 @@ msgid "%s attributes"
 msgstr ""
 
 msgid "%s draft updated."
+msgstr ""
+
+msgid "%s items"
 msgstr ""
 
 msgid "%s link"
@@ -126,19 +134,51 @@ msgstr ""
 msgid "A preset with this name already exists. Choose another name."
 msgstr ""
 
+msgid ""
+"A private link grants temporary viewing access, not a login. Share only with"
+" trusted reviewers. Creating a new link or revoking it also invalidates "
+"existing browser grants. The initial URL may be recorded by servers or "
+"browser history. Page caches must bypass visitors with the maintenance "
+"cookie."
+msgstr ""
+
+msgid ""
+"A separate dashboard widget with published counts and links to content "
+"lists. Each user sees only content types they can manage; users without "
+"access to others’ content see their own published items."
+msgstr ""
+
 msgid "A setting contains an invalid value."
 msgstr ""
 
 msgid "A user cannot be both allowed and blocked in the same area."
 msgstr ""
 
+msgid ""
+"Access choices and private links remain local to this website and are not "
+"exported."
+msgstr ""
+
 msgid "Access denied."
+msgstr ""
+
+msgid "Access during maintenance"
+msgstr ""
+
+msgid ""
+"Accounts without media-upload permission can upload their own avatar: up to "
+"three processing attempts per hour and 20 retained new SE avatar uploads per"
+" account and site, including trash. Old images remain normal media and are "
+"not automatically deleted. Ask an administrator to review unused images."
 msgstr ""
 
 msgid "Activation and scope"
 msgstr ""
 
 msgid "Active"
+msgstr ""
+
+msgid "Active child theme"
 msgstr ""
 
 msgid "Active functions not transferred"
@@ -162,6 +202,9 @@ msgid "Active; activation time was not recorded by the previous version."
 msgstr ""
 
 msgid "Activity"
+msgstr ""
+
+msgid "Actual search engine indexing is not checked."
 msgstr ""
 
 msgid "Add %s"
@@ -206,6 +249,9 @@ msgstr ""
 msgid "Additional list columns"
 msgstr ""
 
+msgid "Additional staff roles"
+msgstr ""
+
 msgid "Additionally allow"
 msgstr ""
 
@@ -232,7 +278,13 @@ msgstr ""
 msgid "Admin interface"
 msgstr ""
 
+msgid "Admin tools and navigation"
+msgstr ""
+
 msgid "Administration your clients can work with."
+msgstr ""
+
+msgid "Administrator access to this website is required."
 msgstr ""
 
 msgid ""
@@ -256,12 +308,20 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Administrators always retain access. Selected logged-in roles may also view "
+"the website. This does not grant editing permissions."
+msgstr ""
+
+msgid ""
 "After enabling or disabling maintenance, check the website in a private "
 "browser window. Hosting or CDN page caches may require manual clearing or "
 "bypassing even without a cache plugin."
 msgstr ""
 
 msgid "All %s"
+msgstr ""
+
+msgid "All conversations"
 msgstr ""
 
 msgid ""
@@ -348,6 +408,9 @@ msgid ""
 "response. Foreign settings stay unchanged."
 msgstr ""
 
+msgid "Anonymous REST restriction during maintenance"
+msgstr ""
+
 msgid "Another avatar provider"
 msgstr ""
 
@@ -379,6 +442,15 @@ msgid ""
 "changes to take over in the preview."
 msgstr ""
 
+msgid "Approve"
+msgstr ""
+
+msgid "Approve this comment before replying."
+msgstr ""
+
+msgid "Archive verification"
+msgstr ""
+
 msgid "Archives"
 msgstr ""
 
@@ -408,6 +480,9 @@ msgid ""
 "indexability. JavaScript-generated markup is not evaluated."
 msgstr ""
 
+msgid "Attention needed in the last native check"
+msgstr ""
+
 msgid ""
 "Author archives and feeds return HTTP 404. Native author archive URLs and "
 "the users sitemap are removed. Posts and author identities remain available."
@@ -435,7 +510,16 @@ msgid ""
 "Multisite sites are being created."
 msgstr ""
 
+msgid "Awaiting approval"
+msgstr ""
+
 msgid "Back to Site Essentials"
+msgstr ""
+
+msgid "Back to conversations"
+msgstr ""
+
+msgid "Back to the maintenance notice"
 msgstr ""
 
 msgid "Biographical information"
@@ -482,6 +566,14 @@ msgstr ""
 msgid "Builder, shortcode or dynamic content needs a manual content check."
 msgstr ""
 
+msgid "Built-in maintenance notice"
+msgstr ""
+
+msgid ""
+"Built-in maintenance notice, selected staff access, expiring revocable "
+"private links and a separate optional anonymous REST restriction."
+msgstr ""
+
 msgid "Cache support"
 msgstr ""
 
@@ -492,10 +584,24 @@ msgid ""
 "remote media storage."
 msgstr ""
 
+msgid ""
+"Cached information, not live monitoring. Update availability follows the "
+"latest native WordPress check."
+msgstr ""
+
 msgid "Calendar"
 msgstr ""
 
+msgid "Cancel reply"
+msgstr ""
+
 msgid "Canonical address"
+msgstr ""
+
+msgid "Catalog approval"
+msgstr ""
+
+msgid "Catalog diagnostics require a public catalog provider."
 msgstr ""
 
 msgid "Categories"
@@ -540,6 +646,12 @@ msgid "Check the widget input and explicit transfer confirmation."
 msgstr ""
 
 msgid "Checked at %s (website time zone)."
+msgstr ""
+
+msgid "Checksum verification"
+msgstr ""
+
+msgid "Choose a conversation."
 msgstr ""
 
 msgid "Choose a local image"
@@ -595,12 +707,50 @@ msgstr ""
 msgid "Choose existing users of this site."
 msgstr ""
 
+msgid "Choose report omissions"
+msgstr ""
+
+msgid ""
+"Choose the built-in notice or a published WordPress page without a password."
+" Save maintenance separately and preview the saved selection before enabling"
+" it. Visitors receive HTTP 503 with Retry-After; administrators retain "
+"access. Optionally allow selected logged-in staff roles. A private visitor "
+"link can last 1, 24 or 72 hours; its browser grant lasts no longer than 24 "
+"hours or the link expiry. Replacing or revoking the link invalidates "
+"existing grants. A link is not a login. It may appear in server logs or "
+"browser history; share over HTTPS with trusted reviewers only. The link is "
+"shown briefly only to the creating administrator. Access choices and links "
+"stay local and are not exported. Active Bricks, Elementor or Breakdance "
+"maintenance takes precedence. Clear or bypass page caches, including "
+"hosting/CDN caches, and check signed-out visitors and granted visitors "
+"separately. Anonymous REST restrictions are a separate option, off by "
+"default; they can interrupt forms, shops, webhooks and headless clients. "
+"Authenticated REST requests and valid private-link visitors retain native "
+"API access. AJAX and XML-RPC remain unchanged. This is not a complete "
+"privacy barrier and not a Coming Soon mode."
+msgstr ""
+
+msgid ""
+"Choose which Site Essentials login options are enforced on every website in "
+"this network. By default, each website decides. Local choices stay stored "
+"and apply again when a policy is released."
+msgstr ""
+
+msgid ""
+"Choose which Site Essentials options are enforced on every website in this "
+"network. By default, each website decides. Local choices stay stored and "
+"apply again when a policy is released."
+msgstr ""
+
 msgid ""
 "Choose which automatic feed discovery links are hidden in the page source. "
 "Blog, comment, category/tag, author and search references can be selected "
 "separately, plus registered content-type and taxonomy archives. Actual "
 "RSS/Atom feed access is unchanged; disabling feeds is a separate option. "
 "Existing broad suppression is retained, including future archives."
+msgstr ""
+
+msgid "Choose which checks run"
 msgstr ""
 
 msgid ""
@@ -646,10 +796,16 @@ msgstr ""
 msgid "Clear collection draft"
 msgstr ""
 
+msgid "Clear current network policies"
+msgstr ""
+
 msgid "Clear current network policy"
 msgstr ""
 
 msgid "Clear local plugin data"
+msgstr ""
+
+msgid "Clear network policies"
 msgstr ""
 
 msgid "Clear network policy"
@@ -659,6 +815,11 @@ msgid "Clear status, minimal diagnostics."
 msgstr ""
 
 msgid "Clear this site’s data"
+msgstr ""
+
+msgid ""
+"Clearer Site Health dashboard layout with a permanently visible "
+"configuration icon and more reliable plugin report attribution."
 msgstr ""
 
 msgid ""
@@ -689,6 +850,9 @@ msgstr ""
 msgid "Command palette and Site Health"
 msgstr ""
 
+msgid "Comment conversations"
+msgstr ""
+
 msgid ""
 "Comment editing no longer fails when WordPress passes a comment object to "
 "the alternative-destination meta-box hook."
@@ -700,10 +864,18 @@ msgstr ""
 msgid "Comment keyboard shortcuts"
 msgstr ""
 
+msgid "Comment view"
+msgstr ""
+
 msgid "Comments"
 msgstr ""
 
 msgid "Comments and pingbacks"
+msgstr ""
+
+msgid ""
+"Comments and pingbacks are completely disabled. Your individual settings "
+"stay stored and reappear when you turn off complete disabling."
 msgstr ""
 
 msgid "Comments are disabled on this site."
@@ -713,6 +885,14 @@ msgid "Comments feed"
 msgstr ""
 
 msgid "Compact check results"
+msgstr ""
+
+msgid "Compare Site Essentials configurations"
+msgstr ""
+
+msgid ""
+"Compare a validated partial configuration against saved site values, without"
+" applying it."
 msgstr ""
 
 msgid ""
@@ -754,10 +934,26 @@ msgstr ""
 msgid "Configure WordPress core behavior with reusable presets."
 msgstr ""
 
+msgid "Configure content overview"
+msgstr ""
+
+msgid "Configure this widget"
+msgstr ""
+
 msgid "Configured but not applicable"
 msgstr ""
 
 msgid "Configured value"
+msgstr ""
+
+msgid "Configured; applies only during active maintenance"
+msgstr ""
+
+msgid ""
+"Configured; available published text pages are exempt during SE maintenance"
+msgstr ""
+
+msgid "Configured; no suitable published text pages available"
 msgstr ""
 
 msgid "Configured; not runtime-tested"
@@ -774,7 +970,16 @@ msgid ""
 "replaced."
 msgstr ""
 
+msgid "Contact details"
+msgstr ""
+
 msgid "Content"
+msgstr ""
+
+msgid "Content and user lists"
+msgstr ""
+
+msgid "Content at a glance"
 msgstr ""
 
 msgid "Content checked: confirm it is present"
@@ -783,6 +988,12 @@ msgstr ""
 msgid ""
 "Content destinations remain stored when site configuration is cleared; "
 "change them in the content editor."
+msgstr ""
+
+msgid "Content overview: content"
+msgstr ""
+
+msgid "Content overview: templates"
 msgstr ""
 
 msgid "Content type"
@@ -796,7 +1007,16 @@ msgid ""
 "the RSS/Atom feeds of your website."
 msgstr ""
 
+msgid "Conversations"
+msgstr ""
+
+msgid "Conversations could not be loaded. Use the WordPress list."
+msgstr ""
+
 msgid "Copied"
+msgstr ""
+
+msgid "Copied diagnostic report"
 msgstr ""
 
 msgid ""
@@ -814,6 +1034,9 @@ msgid "Copy address"
 msgstr ""
 
 msgid "Copy compact check results"
+msgstr ""
+
+msgid "Copy link"
 msgstr ""
 
 msgid ""
@@ -836,6 +1059,9 @@ msgid ""
 msgstr ""
 
 msgid "Copy selected destinations"
+msgstr ""
+
+msgid "Copy this link now; it is shown briefly only to your account."
 msgstr ""
 
 msgid "Copy unavailable. Select and copy the text manually."
@@ -894,6 +1120,9 @@ msgstr ""
 msgid "Could not prepare the GitHub release package."
 msgstr ""
 
+msgid "Create / replace private link"
+msgstr ""
+
 msgid ""
 "Create a named preset from the saved local configuration. Unsaved changes "
 "and network policies are not included."
@@ -911,6 +1140,9 @@ msgid ""
 "is not copied. Review the result before assigning a location."
 msgstr ""
 
+msgid "Critical issues:"
+msgstr ""
+
 msgid "Current"
 msgstr ""
 
@@ -926,6 +1158,9 @@ msgid ""
 "runtime or compatibility test."
 msgstr ""
 
+msgid "Current link expires:"
+msgstr ""
+
 msgid "Current request allocated memory"
 msgstr ""
 
@@ -936,6 +1171,9 @@ msgid ""
 "Current web request values. PHP limits and WordPress memory targets are "
 "configuration values, not available or reserved RAM. A PHP memory_limit of "
 "-1 means no PHP limit; hosting limits can still apply."
+msgstr ""
+
+msgid "Currently unavailable"
 msgstr ""
 
 msgid "Custom admin footer text"
@@ -1117,6 +1355,12 @@ msgstr ""
 msgid "Disable WordPress embedding of this site’s posts"
 msgstr ""
 
+msgid ""
+"Disable WordPress random content redirects by default, with an explicit "
+"switch to restore core behavior. Applies on WordPress 7.2, including "
+"existing installations without a saved choice."
+msgstr ""
+
 msgid "Disable WordPress.org pattern suggestions"
 msgstr ""
 
@@ -1144,6 +1388,11 @@ msgstr ""
 msgid "Disable bundled core patterns"
 msgstr ""
 
+msgid ""
+"Disable check: This check will no longer run or contribute to the "
+"assessment. This does not fix the underlying cause."
+msgstr ""
+
 msgid "Disable comments completely or restrict them selectively"
 msgstr ""
 
@@ -1168,6 +1417,9 @@ msgstr ""
 msgid "Disable new comments for selected content types"
 msgstr ""
 
+msgid "Disable on every site"
+msgstr ""
+
 msgid "Disable pingbacks to this website"
 msgstr ""
 
@@ -1175,6 +1427,9 @@ msgid "Disable public WordPress search"
 msgstr ""
 
 msgid "Disable public blog output"
+msgstr ""
+
+msgid "Disable random content redirects"
 msgstr ""
 
 msgid "Disable selected classic core widgets"
@@ -1209,6 +1464,12 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
+msgid "Disabled by network policy. Your local choice is preserved."
+msgstr ""
+
+msgid "Disabled checks"
+msgstr ""
+
 msgid "Disabling WordPress Cron is not transferred."
 msgstr ""
 
@@ -1237,6 +1498,17 @@ msgid "Discard widget changes"
 msgstr ""
 
 msgid "Dismiss this notice"
+msgstr ""
+
+msgid ""
+"Display the registered technical key next to each content type under Tools →"
+" Export. Labels and exported content remain unchanged."
+msgstr ""
+
+msgid ""
+"Display the technical key and total item count for each content type under "
+"Tools → Export. Counts are before export filters and exclude auto-drafts. "
+"Related media may also be exported."
 msgstr ""
 
 msgid "Do not additionally load WordPress icons (Dashicons) for visitors"
@@ -1288,8 +1560,17 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Each site keeps its own configuration. The network can enforce each of the "
+"five login options on or off, or let each site decide. Local values remain "
+"stored."
+msgstr ""
+
+msgid ""
 "Each site keeps its own configuration. The network can require the login "
 "language selector to be hidden. Local values remain stored."
+msgstr ""
+
+msgid "Edit"
 msgstr ""
 
 msgid "Edit %s"
@@ -1334,6 +1615,9 @@ msgid ""
 msgstr ""
 
 msgid "Enable alternative post destinations"
+msgstr ""
+
+msgid "Enable custom destinations"
 msgstr ""
 
 msgid ""
@@ -1386,13 +1670,42 @@ msgid ""
 "their descendants; page caches must distinguish login status."
 msgstr ""
 
+msgid "Enable on every site"
+msgstr ""
+
+msgid ""
+"Enable the conversation view under Comments and pingbacks, then open "
+"Comments → Conversations. Native comment data and the WordPress list remain "
+"available. Each moderator chooses their own view. Conversations require "
+"moderation and object permissions. Large collections above 10,000 comments "
+"use the native list; long threads are split into pages of 100 comments."
+msgstr ""
+
 msgid ""
 "Enable the sortable file-size column. A site-specific index is built in "
 "small batches while the media library is open. Unknown sizes appear last. "
 "Files remain unchanged; grid sorting is not affected."
 msgstr ""
 
+msgid ""
+"Enable the translation update preview under Admin interface. On Dashboard → "
+"Updates, expand the preview beside the native translation update form to see"
+" component type, name and language. The list uses the update data already "
+"provided by WordPress. There is no individual package selection, additional "
+"update service or change to automatic updates."
+msgstr ""
+
 msgid "Enabled"
+msgstr ""
+
+msgid ""
+"Enabled by default: disable WordPress random content redirects, including "
+"archive variants and the random query parameter. Requires WordPress 7.2. "
+"Turn this option off to allow the core feature; other restrictions still "
+"apply."
+msgstr ""
+
+msgid "Enabled by network policy. Your local choice is preserved."
 msgstr ""
 
 msgid "Enabled for the selected audience; personal Screen Options apply"
@@ -1402,6 +1715,9 @@ msgid "Enabled; no audience selected"
 msgstr ""
 
 msgid "Enter a preset name of up to 80 characters."
+msgstr ""
+
+msgid "Enter a reply of at most 60,000 bytes."
 msgstr ""
 
 msgid "Enter at least two characters."
@@ -1426,6 +1742,9 @@ msgid ""
 msgstr ""
 
 msgid "Exclude links pointing to the current site from outgoing pingbacks."
+msgstr ""
+
+msgid "Exempt when this option and Site Essentials maintenance are active."
 msgstr ""
 
 msgid ""
@@ -1454,13 +1773,27 @@ msgid ""
 "this global limit."
 msgstr ""
 
+msgid "Existing privacy and imprint results"
+msgstr ""
+
+msgid "Existing upload measurement"
+msgstr ""
+
 msgid "Expand editor"
 msgstr ""
 
 msgid "Expand the Additional CSS editor"
 msgstr ""
 
+msgid "Explain Site Essentials settings"
+msgstr ""
+
 msgid "Explain date and time formats"
+msgstr ""
+
+msgid ""
+"Explain effective and paused settings, without personal assignments or free "
+"text."
 msgstr ""
 
 msgid "Explicit imprint page"
@@ -1554,6 +1887,9 @@ msgstr ""
 msgid "Filter %s list"
 msgstr ""
 
+msgid "Filter conversations"
+msgstr ""
+
 msgid "Filter media by specific document types"
 msgstr ""
 
@@ -1570,6 +1906,12 @@ msgid "Find users"
 msgstr ""
 
 msgid "Finish or clear the collection draft before saving other changes."
+msgstr ""
+
+msgid ""
+"Five independent network login policies can enforce on/off or leave each "
+"site in control. Local choices are retained; each site uses its own icon, "
+"name and logo target."
 msgstr ""
 
 msgid "Fixed advanced menu fields"
@@ -1655,6 +1997,9 @@ msgstr ""
 msgid "GitHub release does not contain the plugin main file."
 msgstr ""
 
+msgid "Go to parent comment"
+msgstr ""
+
 msgid "Group"
 msgstr ""
 
@@ -1686,6 +2031,9 @@ msgid ""
 msgstr ""
 
 msgid "HTTP status"
+msgstr ""
+
+msgid "HTTP status: %d."
 msgstr ""
 
 msgid "Head and feeds"
@@ -1873,6 +2221,9 @@ msgid ""
 "preserves notices for authorized users."
 msgstr ""
 
+msgid "Howdy, %s"
+msgstr ""
+
 msgid ""
 "I reviewed the selected values, conflicts and functions that are not "
 "transferred."
@@ -1882,6 +2233,12 @@ msgid "I want to change the WordPress visibility setting to allow indexing."
 msgstr ""
 
 msgid "ID"
+msgstr ""
+
+msgid "Identify known Site Health sources"
+msgstr ""
+
+msgid "Identify parent and child themes"
 msgstr ""
 
 msgid ""
@@ -1912,6 +2269,9 @@ msgid ""
 " not transferred."
 msgstr ""
 
+msgid "Import menu protection"
+msgstr ""
+
 msgid "Import mode"
 msgstr ""
 
@@ -1921,6 +2281,9 @@ msgstr ""
 msgid "Import widget text"
 msgstr ""
 
+msgid "Imprint"
+msgstr ""
+
 msgid "Imprint page"
 msgstr ""
 
@@ -1928,6 +2291,12 @@ msgid "Improved:"
 msgstr ""
 
 msgid "In Site Essentials"
+msgstr ""
+
+msgid ""
+"In conversations, mark comments linked to a WordPress user who can moderate "
+"comments. Display names and email addresses are never used to guess team "
+"membership."
 msgstr ""
 
 msgid "Inactive"
@@ -1948,6 +2317,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Includes deckerweb Updater 2.4.0 and Library 1.3.0; minimum WordPress and "
+"PHP versions remain unchanged."
+msgstr ""
+
+msgid ""
 "Incomplete measurement: a safety limit was reached. No partial total is "
 "displayed."
 msgstr ""
@@ -1955,7 +2329,16 @@ msgstr ""
 msgid "Indexing allowed"
 msgstr ""
 
+msgid "Indexing allowed (not a confirmed indexing result)"
+msgstr ""
+
 msgid "Indexing decision"
+msgstr ""
+
+msgid "Indexing discouraged"
+msgstr ""
+
+msgid "Information"
 msgstr ""
 
 msgid ""
@@ -1998,7 +2381,13 @@ msgstr ""
 msgid "Invalid network policy."
 msgstr ""
 
+msgid "Invalid request."
+msgstr ""
+
 msgid "Invalid selection."
+msgstr ""
+
+msgid "Invalid settings."
 msgstr ""
 
 msgid "Invalid snapshot"
@@ -2052,8 +2441,23 @@ msgstr ""
 msgid "Keep patterns registered by your theme, plugins and users."
 msgstr ""
 
+msgid "Keep published privacy and imprint pages accessible"
+msgstr ""
+
+msgid ""
+"Keep settings controls stable while saving and restore their previous "
+"availability after an error. System information now includes the shared help"
+" and changelog footer; reset confirmations describe Site Essentials defaults"
+" accurately."
+msgstr ""
+
 msgid ""
 "Keep the administration clear and adapt selected tools to everyday work."
+msgstr ""
+
+msgid ""
+"Keep the current settings section after saving; validation errors retain the"
+" open section and unsaved form inputs."
 msgstr ""
 
 msgid ""
@@ -2078,6 +2482,9 @@ msgid ""
 "particular menu can be saved."
 msgstr ""
 
+msgid "Last checked:"
+msgstr ""
+
 msgid "Last login"
 msgstr ""
 
@@ -2087,13 +2494,49 @@ msgstr ""
 msgid "Last modified"
 msgstr ""
 
+msgid "Last native result:"
+msgstr ""
+
+msgid "Last scheduled-tasks result"
+msgstr ""
+
+msgid "Last upload measurement:"
+msgstr ""
+
+msgid "Latest checks"
+msgstr ""
+
+msgid "Legal information"
+msgstr ""
+
 msgid "Let each site decide"
+msgstr ""
+
+msgid ""
+"Link a post or page to another address instead of its own public URL. "
+"Visitors follow that destination; the original content stays stored."
+msgstr ""
+
+msgid "Link lifetime"
 msgstr ""
 
 msgid "Link the login logo to this site"
 msgstr ""
 
+msgid ""
+"List the translations offered by WordPress on the Updates screen, without "
+"individual selection or changes to updating."
+msgstr ""
+
+msgid "Load available report fields"
+msgstr ""
+
 msgid "Load comment reply only when needed"
+msgstr ""
+
+msgid ""
+"Loads the native information labels on request. Existing omissions remain "
+"selected; opening other settings does not collect this information."
 msgstr ""
 
 msgid "Local"
@@ -2119,6 +2562,9 @@ msgid "Local avatar provider"
 msgstr ""
 
 msgid "Local avatar saved for this site."
+msgstr ""
+
+msgid "Local avatar upload limits"
 msgstr ""
 
 msgid "Local avatars"
@@ -2188,6 +2634,9 @@ msgstr ""
 msgid "Maintenance active"
 msgstr ""
 
+msgid "Maintenance display"
+msgstr ""
+
 msgid "Maintenance for this website"
 msgstr ""
 
@@ -2249,13 +2698,27 @@ msgid ""
 "bypass full-page caches and verify while signed out."
 msgstr ""
 
+msgid "Maintenance with a notice or your own page."
+msgstr ""
+
 msgid "Maintenance with your own WordPress page."
 msgstr ""
 
 msgid "Maintenance, not Coming Soon"
 msgstr ""
 
+msgid "Maintenance:"
+msgstr ""
+
 msgid "Manage installed plugins"
+msgstr ""
+
+msgid "Manage the native Site Health tools."
+msgstr ""
+
+msgid ""
+"Manage the native WordPress checks and copied diagnostic report. Disabling a"
+" check does not fix its underlying cause."
 msgstr ""
 
 msgid "Manual observation only; no indexing or template-quality verdict."
@@ -2265,6 +2728,23 @@ msgid "Manual only; results are not stored permanently"
 msgstr ""
 
 msgid "Manual setup and limitations"
+msgstr ""
+
+msgid "Mark as read"
+msgstr ""
+
+msgid "Mark as spam"
+msgstr ""
+
+msgid "Mark entire conversation as read"
+msgstr ""
+
+msgid "Mark registered team replies"
+msgstr ""
+
+msgid ""
+"Mark the active child theme and its required parent under Appearance → "
+"Themes. Theme names and actions remain unchanged."
 msgstr ""
 
 msgid "Maximum execution time"
@@ -2336,7 +2816,25 @@ msgstr ""
 msgid "Month without a leading zero"
 msgstr ""
 
+msgid "More actions"
+msgstr ""
+
+msgid "Move %s down"
+msgstr ""
+
+msgid "Move %s up"
+msgstr ""
+
+msgid "Move this comment to spam or trash?"
+msgstr ""
+
+msgid "Move to trash"
+msgstr ""
+
 msgid "Multisite"
+msgstr ""
+
+msgid "Must-use plugin"
 msgstr ""
 
 msgid "Name already used; a distinct copy name is suggested."
@@ -2389,7 +2887,20 @@ msgstr ""
 msgid "Network file-editor restrictions cannot be imported per site."
 msgstr ""
 
+msgid "Network login policies"
+msgstr ""
+
+msgid ""
+"Network login policies cleared. Each site keeps its local configuration."
+msgstr ""
+
 msgid "Network login policy"
+msgstr ""
+
+msgid "Network policies"
+msgstr ""
+
+msgid "Network policies cleared. Each site keeps its local configuration."
 msgstr ""
 
 msgid "Network policy"
@@ -2415,6 +2926,19 @@ msgstr ""
 msgid "Network source; takeover applies only to this website."
 msgstr ""
 
+msgid ""
+"Network-wide policy for hiding core update notices from users without update"
+" permission; notices for authorized users remain."
+msgstr ""
+
+msgid ""
+"Network-wide policy for the random-redirect restriction, with inherited, "
+"enabled or disabled SE setting per network."
+msgstr ""
+
+msgid "New"
+msgstr ""
+
 msgid "New content"
 msgstr ""
 
@@ -2425,6 +2949,9 @@ msgid "New:"
 msgstr ""
 
 msgid "New: %s"
+msgstr ""
+
+msgid "Next"
 msgstr ""
 
 msgid "No"
@@ -2447,10 +2974,32 @@ msgstr ""
 msgid "No active rules beyond WordPress defaults."
 msgstr ""
 
+msgid "No activity yet!"
+msgstr ""
+
 msgid "No changes to apply."
 msgstr ""
 
+msgid ""
+"No checks are disabled by default. Uncheck a selection below and save to "
+"reactivate it."
+msgstr ""
+
+msgid "No completed check results are available for the current selection."
+msgstr ""
+
 msgid "No content types selected for comment restrictions"
+msgstr ""
+
+msgid ""
+"No current complete Site Health summary is available. Open Site Health and "
+"let its checks finish."
+msgstr ""
+
+msgid "No issue in the last native check"
+msgstr ""
+
+msgid "No matching conversations."
 msgstr ""
 
 msgid "No matching site users found."
@@ -2517,6 +3066,11 @@ msgstr ""
 msgid "Not detected"
 msgstr ""
 
+msgid ""
+"Not exempt: no suitable published page with static text is available. Review"
+" its assignment, publication, password and content."
+msgstr ""
+
 msgid "Not found in the inspected HTML."
 msgstr ""
 
@@ -2537,6 +3091,9 @@ msgstr ""
 msgid "Not recorded yet"
 msgstr ""
 
+msgid "Not yet checked"
+msgstr ""
+
 msgid "Number of custom presets"
 msgstr ""
 
@@ -2546,7 +3103,17 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
+msgid ""
+"Off by default. Can interrupt forms, shops, webhooks and headless clients. "
+"Authenticated requests and valid private-link visitors remain allowed; "
+"native permissions still apply. This is not a complete privacy barrier. AJAX"
+" and XML-RPC remain unchanged."
+msgstr ""
+
 msgid "Off or neutral"
+msgstr ""
+
+msgid "Offer a conversation view for comments"
 msgstr ""
 
 msgid ""
@@ -2567,6 +3134,9 @@ msgid ""
 "Older frontend scripts may rely on jQuery Migrate. Test public pages while "
 "signed out. Login, admin and signed-in builder sessions retain it. To "
 "restore it, turn this option off and save."
+msgstr ""
+
+msgid "On"
 msgstr ""
 
 msgid "On this page"
@@ -2613,6 +3183,13 @@ msgstr ""
 msgid ""
 "Only emails after successful automatic updates are suppressed. Failure "
 "notifications remain allowed."
+msgstr ""
+
+msgid ""
+"Only published pages without a password and with stored text are available. "
+"Text formatting and links are retained in a reduced view with a system font."
+" Theme layouts, builder rendering, shortcodes and embedded services are not "
+"executed. Check that the complete text is present."
 msgstr ""
 
 msgid ""
@@ -2670,6 +3247,12 @@ msgstr ""
 msgid "Open Site Health"
 msgstr ""
 
+msgid "Open Site Health information"
+msgstr ""
+
+msgid "Open Site Health status"
+msgstr ""
+
 msgid "Open WordPress reading settings"
 msgstr ""
 
@@ -2680,12 +3263,18 @@ msgid ""
 "website."
 msgstr ""
 
+msgid "Open checks"
+msgstr ""
+
 msgid ""
 "Open links in a new tab; select their addresses to copy them. No files or "
 "settings are changed."
 msgstr ""
 
 msgid "Open media settings"
+msgstr ""
+
+msgid "Open my profile (avatar controls require enabled local avatars)"
 msgstr ""
 
 msgid "Open native Site Health information"
@@ -2709,8 +3298,18 @@ msgid "Open setting"
 msgstr ""
 
 msgid ""
+"Optional Site Health source labels, selected test exclusions and transparent"
+" omissions from copied diagnostic reports."
+msgstr ""
+
+msgid ""
 "Optional WordPress environment indicator with priority for Brand Admin "
 "Schemes."
+msgstr ""
+
+msgid ""
+"Optional administrator dashboard overview using saved Site Health results "
+"and pending translation update preview."
 msgstr ""
 
 msgid ""
@@ -2720,8 +3319,19 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Optional comment conversations with personal view choice, native moderation "
+"and replies; optional site icon on the standard login screen. Parent/child "
+"theme labels are enabled by default; saved choices are retained."
+msgstr ""
+
+msgid ""
 "Optional comment shutdown, local avatars, appearance access, media tools and"
 " alternative post destinations."
+msgstr ""
+
+msgid ""
+"Optional content overview dashboard widget with ordered content/template "
+"groups, published counts and permission-aware list links."
 msgstr ""
 
 msgid ""
@@ -2731,8 +3341,18 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Optional exceptions to Site Essentials maintenance, using the existing page "
+"assignments from Website checks. These pages return HTTP 200; other visitors"
+" still receive the maintenance response. No assessment of legal compliance "
+"is made."
+msgstr ""
+
+msgid ""
 "Optional image-size overview, lowercase new upload filenames, visible title-"
 "only admin search and selected list columns."
+msgstr ""
+
+msgid "Optional local reason (not exported)"
 msgstr ""
 
 msgid ""
@@ -2741,8 +3361,35 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Optional parent/child theme labels identify the active theme and its "
+"required parent. Export annotations include item counts before filters."
+msgstr ""
+
+msgid ""
 "Optional per-site maintenance with a native WordPress page, administrator "
 "preview, HTTP 503 and cache guidance."
+msgstr ""
+
+msgid ""
+"Optional published privacy and imprint pages remain accessible as static "
+"formatted text during maintenance. The active official WordPress Importer "
+"keeps Import visible while preserving its saved hide choice."
+msgstr ""
+
+msgid ""
+"Optional second group in the same widget. Choose registered types with a "
+"native management list. Builder subtypes are not guessed. A type selected in"
+" both groups appears under Content."
+msgstr ""
+
+msgid ""
+"Optional technical content type keys next to the existing choices under "
+"Tools → Export."
+msgstr ""
+
+msgid ""
+"Optional user-ID column with copying and native numeric sorting in the "
+"network user list, independent of local user-list settings."
 msgstr ""
 
 msgid ""
@@ -2771,6 +3418,9 @@ msgstr ""
 msgid "Other taxonomy feed references"
 msgstr ""
 
+msgid "Outdated; open Site Health to refresh."
+msgstr ""
+
 msgid "Overridden by complete comment shutdown"
 msgstr ""
 
@@ -2781,6 +3431,9 @@ msgid ""
 "Own WordPress embed pages and public oEmbed responses return HTTP 404, "
 "including for embeds within this site. Normal post links and other REST "
 "routes remain available; previously cached embeds may persist."
+msgstr ""
+
+msgid "Own WordPress page"
 msgstr ""
 
 msgid ""
@@ -2806,6 +3459,9 @@ msgstr ""
 msgid "PHP version"
 msgstr ""
 
+msgid "Package download"
+msgstr ""
+
 msgid "Page Links To"
 msgstr ""
 
@@ -2821,10 +3477,18 @@ msgstr ""
 msgid "Page Links To manages destinations. Your choice is retained."
 msgstr ""
 
+msgid ""
+"Page Links To takes precedence. Destinations stay on this website and are "
+"excluded from configuration exports."
+msgstr ""
+
 msgid "Page caching is outside Site Essentials."
 msgstr ""
 
 msgid "Page source and feeds"
+msgstr ""
+
+msgid "Pagination"
 msgstr ""
 
 msgid "Partially selected"
@@ -2852,6 +3516,9 @@ msgid "Paused; local avatars are off"
 msgstr ""
 
 msgid "Peak memory for this request"
+msgstr ""
+
+msgid "Pending translation updates"
 msgstr ""
 
 msgid "Permission denied."
@@ -2886,10 +3553,16 @@ msgid ""
 "unchanged."
 msgstr ""
 
+msgid "Plugin"
+msgstr ""
+
 msgid "Plugin defaults"
 msgstr ""
 
 msgid "Plugin tools"
+msgstr ""
+
+msgid "Plugin updates"
 msgstr ""
 
 msgid "Plugin version"
@@ -2934,6 +3607,9 @@ msgstr ""
 msgid "Preset name and note updated. Site settings are unchanged."
 msgstr ""
 
+msgid "Preset not found."
+msgstr ""
+
 msgid "Preset settings, identity and creation date stay unchanged."
 msgstr ""
 
@@ -2965,7 +3641,23 @@ msgid ""
 "editor."
 msgstr ""
 
+msgid "Preview Site Essentials preset changes"
+msgstr ""
+
+msgid ""
+"Preview a preset by its identifier; does not save or apply any settings."
+msgstr ""
+
+msgid "Preview pending translation updates"
+msgstr ""
+
+msgid "Preview saved exception"
+msgstr ""
+
 msgid "Preview saved maintenance page"
+msgstr ""
+
+msgid "Previous"
 msgstr ""
 
 msgid "Previous configuration"
@@ -2977,10 +3669,22 @@ msgstr ""
 msgid "Print handover"
 msgstr ""
 
+msgid "Privacy and imprint checks link"
+msgstr ""
+
+msgid "Privacy and imprint pages"
+msgstr ""
+
 msgid "Privacy page"
 msgstr ""
 
+msgid "Privacy policy"
+msgstr ""
+
 msgid "Private mode must be boolean."
+msgstr ""
+
+msgid "Private visitor link"
 msgstr ""
 
 msgid "Production"
@@ -3006,6 +3710,12 @@ msgid ""
 "private mode."
 msgstr ""
 
+msgid "Public legal pages during maintenance"
+msgstr ""
+
+msgid "Public link"
+msgstr ""
+
 msgid "Public resources and homepage response"
 msgstr ""
 
@@ -3021,6 +3731,10 @@ msgstr ""
 msgid "Public website checks"
 msgstr ""
 
+msgid ""
+"Published items only. Counts and links follow your content permissions."
+msgstr ""
+
 msgid "Published page with recognizable content."
 msgstr ""
 
@@ -3030,10 +3744,19 @@ msgstr ""
 msgid "Published without a password"
 msgstr ""
 
+msgid "Publishing Soon"
+msgstr ""
+
 msgid "Quick draft"
 msgstr ""
 
 msgid "RSS"
+msgstr ""
+
+msgid ""
+"Read and moderate questions and replies together under Comments → "
+"Conversations. The WordPress list remains available. Each moderator chooses "
+"their own view; comment data and public output stay unchanged."
 msgstr ""
 
 msgid ""
@@ -3042,10 +3765,21 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Read questions and replies together. The WordPress list remains available "
+"for bulk actions, spam, trash and special comment types."
+msgstr ""
+
+msgid ""
 "Read the effective public site address and the address of the WordPress "
 "installation files under Website checks. Both values can be copied without "
 "editing settings. They can differ when WordPress is installed in a "
 "subdirectory. The Site Health link follows the native permission check."
+msgstr ""
+
+msgid "Read-only WordPress abilities."
+msgstr ""
+
+msgid "Read-only configuration explanations and previews."
 msgstr ""
 
 msgid ""
@@ -3076,6 +3810,12 @@ msgid "Recent comments"
 msgstr ""
 
 msgid "Recent posts"
+msgstr ""
+
+msgid "Recently Published"
+msgstr ""
+
+msgid "Recommendations:"
 msgstr ""
 
 msgid "Record the last successful login"
@@ -3112,6 +3852,22 @@ msgstr ""
 msgid ""
 "Reject video uploads and sideloads through native WordPress upload handlers."
 " Existing videos and embeds remain unchanged."
+msgstr ""
+
+msgid ""
+"Related admin controls are grouped by purpose; dependent fields retain their"
+" values when hidden. PDF preview settings are now in the Media Library "
+"section."
+msgstr ""
+
+msgid ""
+"Release all five login policies for this network. Local site settings and "
+"other networks stay unchanged."
+msgstr ""
+
+msgid ""
+"Release all policies and the user-ID display for this network. Local site "
+"settings and other networks stay unchanged."
 msgstr ""
 
 msgid ""
@@ -3223,9 +3979,21 @@ msgstr ""
 
 msgid ""
 "Remove this site’s custom presets and previous configuration, and replace "
+"its saved settings with Site Essentials defaults, including the random-"
+"redirect restriction. This cannot be undone. Export first if needed. Other "
+"sites, network policies and WordPress content stay unchanged."
+msgstr ""
+
+msgid ""
+"Remove this site’s custom presets and previous configuration, and replace "
 "its saved settings with neutral WordPress defaults. This cannot be undone. "
 "Export first if needed. Other sites, network policies and WordPress content "
 "stay unchanged."
+msgstr ""
+
+msgid ""
+"Renamed post types now include all featured-image actions and retain the "
+"current admin-language baseline."
 msgstr ""
 
 msgid "Replace Falcon or Unbloater"
@@ -3235,6 +4003,12 @@ msgid "Replace Gravatar with local user avatars"
 msgstr ""
 
 msgid "Replace only the saved widget title and text"
+msgstr ""
+
+msgid ""
+"Replace the WordPress logo on the standard login screen with this site’s "
+"icon. Without a site icon, the existing logo remains. Logo text and link "
+"settings can be used separately."
 msgstr ""
 
 msgid ""
@@ -3248,6 +4022,11 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Replace the native Site Health widget with a compact administrator overview."
+" Uses cached results; does not run checks on the Dashboard."
+msgstr ""
+
+msgid ""
 "Replace the unsaved new-preset name and note with the recovered details?"
 msgstr ""
 
@@ -3257,7 +4036,13 @@ msgstr ""
 msgid "Replacing Falcon and Unbloater"
 msgstr ""
 
+msgid "Reply"
+msgstr ""
+
 msgid "Report copied."
+msgstr ""
+
+msgid "Report scope"
 msgstr ""
 
 msgid ""
@@ -3272,19 +4057,37 @@ msgstr ""
 msgid "Request error"
 msgstr ""
 
+msgid "Request failed"
+msgstr ""
+
 msgid "Request updated measurement"
+msgstr ""
+
+msgid ""
+"Required by %s. Cannot be deleted here while this child theme is active."
 msgstr ""
 
 msgid "Required by the network. Your local choice is preserved."
 msgstr ""
 
+msgid "Required parent theme"
+msgstr ""
+
 msgid "Requires WordPress 7.1 or later and PHP 8.2 or later."
+msgstr ""
+
+msgid ""
+"Requires WordPress 7.2; the saved choice will apply after upgrading "
+"WordPress."
 msgstr ""
 
 msgid "Requires enabled renaming and both names"
 msgstr ""
 
 msgid "Requires selected comment content types"
+msgstr ""
+
+msgid "Requires the comment conversation view; the saved choice is retained."
 msgstr ""
 
 msgid "Requiring login for all visitors has no equivalent in Site Essentials."
@@ -3296,6 +4099,12 @@ msgstr ""
 msgid ""
 "Reset also removes the dashboard widget content/audience and the default-"
 "avatar selection. Media files remain in WordPress."
+msgstr ""
+
+msgid ""
+"Reset also removes the dashboard widget content/audience, default-avatar "
+"selection, maintenance access links and Site Health choices. Media files "
+"remain in WordPress."
 msgstr ""
 
 msgid "Reset website check confirmations"
@@ -3310,6 +4119,9 @@ msgstr ""
 msgid ""
 "Restore the previous configuration, apply WordPress defaults, or deactivate "
 "the plugin to stop its runtime changes."
+msgstr ""
+
+msgid "Restrict anonymous REST requests during maintenance"
 msgstr ""
 
 msgid "Results copied."
@@ -3356,10 +4168,16 @@ msgid ""
 " automatically."
 msgstr ""
 
+msgid "Review page assignments in Website checks"
+msgstr ""
+
 msgid "Review preset"
 msgstr ""
 
 msgid "Review previous configuration"
+msgstr ""
+
+msgid "Review privacy and imprint pages (no legal assessment)"
 msgstr ""
 
 msgid "Review saved preset values"
@@ -3400,6 +4218,9 @@ msgstr ""
 msgid "Revisions"
 msgstr ""
 
+msgid "Revoke private link"
+msgstr ""
+
 msgid "Robots meta tags"
 msgstr ""
 
@@ -3413,6 +4234,9 @@ msgid "SE default selected: save to apply."
 msgstr ""
 
 msgid "SMTP configuration is outside Site Essentials."
+msgstr ""
+
+msgid "Save Site Health choices"
 msgstr ""
 
 msgid "Save a custom preset before exporting a collection."
@@ -3436,7 +4260,13 @@ msgstr ""
 msgid "Save local avatar"
 msgstr ""
 
+msgid "Save maintenance access"
+msgstr ""
+
 msgid "Save maintenance mode"
+msgstr ""
+
+msgid "Save network policies"
 msgstr ""
 
 msgid "Save network policy"
@@ -3513,6 +4343,15 @@ msgid ""
 "again. Export first if you need a lasting copy."
 msgstr ""
 
+msgid "Saving settings…"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Scheduled tasks:"
+msgstr ""
+
 msgid "Scope"
 msgstr ""
 
@@ -3522,7 +4361,16 @@ msgstr ""
 msgid "Search %s"
 msgstr ""
 
+msgid "Search conversations"
+msgstr ""
+
 msgid "Search core settings…"
+msgstr ""
+
+msgid "Search engine preference:"
+msgstr ""
+
+msgid "Search engines"
 msgstr ""
 
 msgid "Search feed references"
@@ -3541,6 +4389,9 @@ msgid "Search site users…"
 msgstr ""
 
 msgid "Searching site users…"
+msgstr ""
+
+msgid "See pending translation updates."
 msgstr ""
 
 msgid "See the release on GitHub."
@@ -3568,6 +4419,11 @@ msgid "Select at least one destination to copy."
 msgstr ""
 
 msgid ""
+"Select content types and use the arrow buttons to set their order. "
+"Unavailable selections are retained."
+msgstr ""
+
+msgid ""
 "Select content types in Site Essentials and save before reviewing "
 "destinations."
 msgstr ""
@@ -3590,6 +4446,9 @@ msgstr ""
 msgid "Selected content types are currently unavailable"
 msgstr ""
 
+msgid "Selected conversation"
+msgstr ""
+
 msgid ""
 "Selected fields follow this website policy for every native menu editor. "
 "Other screen options remain personal. Stored user preferences, existing menu"
@@ -3607,6 +4466,15 @@ msgstr ""
 msgid "Selected preset copies imported. Active settings are unchanged."
 msgstr ""
 
+msgid "Selected report omissions"
+msgstr ""
+
+msgid ""
+"Selected sections or fields stay visible in Site Health but are omitted when"
+" copying the report. Review every report before sharing it; other plugins "
+"may add sensitive data."
+msgstr ""
+
 msgid ""
 "Selected settings taken over. The previous Site Essentials configuration is "
 "available for restoration."
@@ -3619,6 +4487,11 @@ msgid ""
 msgstr ""
 
 msgid "Selected: %1$d. Available local slots: %2$d."
+msgstr ""
+
+msgid ""
+"Self-service uploads: up to three per hour and 20 retained images per "
+"account on this site. Existing images are not automatically deleted."
 msgstr ""
 
 msgid ""
@@ -3653,6 +4526,12 @@ msgstr ""
 msgid "Settings changed in another session. Reload this page before saving."
 msgstr ""
 
+msgid "Settings changed. Reload before saving."
+msgstr ""
+
+msgid "Settings could not be saved."
+msgstr ""
+
 msgid "Settings could not be saved. Your previous configuration is retained."
 msgstr ""
 
@@ -3674,6 +4553,12 @@ msgstr ""
 msgid "Show CSS classes"
 msgstr ""
 
+msgid ""
+"Show IDs with copying and native numeric sorting in Network Admin → Users. "
+"Local user-list choices remain unchanged. No roles or memberships are "
+"changed."
+msgstr ""
+
 msgid "Show PHP and memory limits in the admin footer"
 msgstr ""
 
@@ -3682,7 +4567,15 @@ msgid ""
 " decision is acknowledged."
 msgstr ""
 
+msgid ""
+"Show an origin only when the registered callback or information section can "
+"be attributed reliably. Unknown origins remain unlabeled."
+msgstr ""
+
 msgid "Show and copy content IDs"
+msgstr ""
+
+msgid "Show content type keys on the Export screen"
 msgstr ""
 
 msgid "Show file sizes in the media list"
@@ -3713,6 +4606,9 @@ msgid "Show settings"
 msgstr ""
 
 msgid "Show the WordPress environment in the toolbar"
+msgstr ""
+
+msgid "Show the content overview widget"
 msgstr ""
 
 msgid "Show the information widget to the selected audience"
@@ -3810,6 +4706,22 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Site Essentials registers three native WordPress abilities: site-"
+"essentials/explain-settings, site-essentials/compare-configurations and "
+"site-essentials/preview-preset. They require an authenticated administrator "
+"of the current website and never save settings. Input and output schemas "
+"bound the requests. Free text, personal access exceptions, maintenance links"
+" and operational secrets are excluded. Preset previews return changes only "
+"for supported non-personal configuration fields; they are not complete "
+"exports. No MCP adapter or external AI service is installed. Network "
+"administration is not exposed as an application target; each site is checked"
+" in its own permission context."
+msgstr ""
+
+msgid "Site Essentials reset to its defaults. Network policy is unchanged."
+msgstr ""
+
+msgid ""
 "Site Essentials restricts feeds or comments. Listed addresses can therefore "
 "intentionally return no feed."
 msgstr ""
@@ -3841,6 +4753,21 @@ msgstr ""
 msgid "Site Essentials: Edit dashboard information"
 msgstr ""
 
+msgid "Site Essentials: Open Site Health choices"
+msgstr ""
+
+msgid "Site Essentials: Open Site Health dashboard widget"
+msgstr ""
+
+msgid "Site Essentials: Open Site Health information"
+msgstr ""
+
+msgid "Site Essentials: Open Site Health status"
+msgstr ""
+
+msgid "Site Essentials: Open content overview"
+msgstr ""
+
 msgid "Site Essentials: Open default avatar"
 msgstr ""
 
@@ -3856,6 +4783,9 @@ msgstr ""
 msgid "Site Essentials: Open system information and storage"
 msgstr ""
 
+msgid "Site Essentials: Open translation update preview"
+msgstr ""
+
 msgid "Site Essentials: Open website checks"
 msgstr ""
 
@@ -3863,6 +4793,9 @@ msgid "Site Essentials: visibility"
 msgstr ""
 
 msgid "Site Essentials: website checks"
+msgstr ""
+
+msgid "Site Health"
 msgstr ""
 
 msgid ""
@@ -3873,6 +4806,15 @@ msgid ""
 "information and, while SE local avatars are enabled, the default-avatar "
 "settings. These commands navigate only; they do not save or activate "
 "anything."
+msgstr ""
+
+msgid "Site Health at a glance"
+msgstr ""
+
+msgid "Site Health choices saved."
+msgstr ""
+
+msgid "Site Health report choices"
 msgstr ""
 
 msgid "Site active on multisite"
@@ -3902,6 +4844,11 @@ msgid "Skip regular administrator email confirmation"
 msgstr ""
 
 msgid "Skip the administrator email confirmation"
+msgstr ""
+
+msgid ""
+"Some information may be excluded from the copied report. This is not a "
+"complete anonymization."
 msgstr ""
 
 msgid ""
@@ -3935,6 +4882,9 @@ msgstr ""
 
 msgid ""
 "Source-only jQuery Migrate behavior has no safe takeover in this context."
+msgstr ""
+
+msgid "Source:"
 msgstr ""
 
 msgid "Staging"
@@ -3984,6 +4934,9 @@ msgid ""
 "signed-in sessions retain them."
 msgstr ""
 
+msgid "Submit reply"
+msgstr ""
+
 msgid "Successful update emails."
 msgstr ""
 
@@ -4031,6 +4984,9 @@ msgstr ""
 msgid "Task"
 msgstr ""
 
+msgid "Team"
+msgstr ""
+
 msgid ""
 "Technical runtime information for troubleshooting. Available extensions do "
 "not guarantee that an external service is connected."
@@ -4050,6 +5006,9 @@ msgid ""
 msgstr ""
 
 msgid "Template editing is disabled on this site."
+msgstr ""
+
+msgid "Templates"
 msgstr ""
 
 msgid "Test 404 page (new tab)"
@@ -4083,6 +5042,9 @@ msgstr ""
 msgid "The Widgets admin screen is disabled on this site."
 msgstr ""
 
+msgid "The action was saved."
+msgstr ""
+
 msgid ""
 "The address where the WordPress installation files are located. It can "
 "differ from the public site address, for example when WordPress is installed"
@@ -4093,6 +5055,27 @@ msgid "The approved release changed. Refresh updates first."
 msgstr ""
 
 msgid "The approved release could not be verified."
+msgstr ""
+
+msgid ""
+"The archive or plugin identity could not be verified. Installation was "
+"stopped."
+msgstr ""
+
+msgid ""
+"The built-in notice adds the available links automatically. On your own "
+"maintenance page, add the public links below yourself. Save maintenance "
+"settings before using the preview. The choice remains local and is excluded "
+"from configuration exports."
+msgstr ""
+
+msgid ""
+"The built-in notice needs no page. Page selection below is used only for "
+"your own WordPress page. Preview shows the saved selection without enabling "
+"maintenance."
+msgstr ""
+
+msgid "The change could not be saved."
 msgstr ""
 
 msgid "The check could not be authorized. Reload and try again."
@@ -4111,6 +5094,15 @@ msgstr ""
 msgid "The configuration is too large."
 msgstr ""
 
+msgid "The content overview widget is disabled; its selection is retained."
+msgstr ""
+
+msgid ""
+"The default configuration remains while the plugin is active, preventing a "
+"startup preset from returning. Normal uninstall still retains your "
+"configuration."
+msgstr ""
+
 msgid ""
 "The destination changed since this editor was opened. Reload before saving "
 "it."
@@ -4127,6 +5119,11 @@ msgstr ""
 msgid ""
 "The global limit becomes five; existing per-content-type revision limits "
 "remain stored."
+msgstr ""
+
+msgid ""
+"The limit of 20 self-service avatar uploads on this site has been reached. "
+"Ask an administrator to review unused avatar images."
 msgstr ""
 
 msgid "The local avatar could not be saved."
@@ -4173,6 +5170,10 @@ msgid ""
 "attributes."
 msgstr ""
 
+msgid ""
+"The package does not match the approved checksum. Installation was stopped."
+msgstr ""
+
 msgid "The plugin must be installed in a stable slug directory."
 msgstr ""
 
@@ -4207,6 +5208,14 @@ msgstr ""
 msgid "The request could not be verified. Reload the page and try again."
 msgstr ""
 
+msgid ""
+"The save result could not be confirmed. Reload the page to check the saved "
+"settings."
+msgstr ""
+
+msgid "The secure connection to the update server failed."
+msgstr ""
+
 msgid "The selected page has no recognizable content."
 msgstr ""
 
@@ -4237,6 +5246,12 @@ msgid ""
 "Home Screen."
 msgstr ""
 
+msgid ""
+"The site icon, site name and logo link always come from the respective "
+"website. Other settings remain local; network activation does not apply a "
+"shared preset."
+msgstr ""
+
 msgid "The site-local file-editor setting does not apply on Multisite"
 msgstr ""
 
@@ -4258,7 +5273,31 @@ msgid ""
 "configuration."
 msgstr ""
 
+msgid "The update provider did not return valid update data."
+msgstr ""
+
+msgid "The update request timed out. Try again later."
+msgstr ""
+
+msgid "The update server address could not be resolved."
+msgstr ""
+
+msgid "The update server could not be reached. Try again later."
+msgstr ""
+
+msgid "The update server returned an unsuccessful HTTP response."
+msgstr ""
+
 msgid "The website check decision could not be saved."
+msgstr ""
+
+msgid "The website is temporarily undergoing maintenance."
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Theme updates"
 msgstr ""
 
 msgid "Themes"
@@ -4298,6 +5337,16 @@ msgstr ""
 msgid "This avatar changed elsewhere. Reload before saving."
 msgstr ""
 
+msgid ""
+"This change could not be reserved safely. Another Site Essentials request "
+"may be saving. Reload and try again."
+msgstr ""
+
+msgid ""
+"This comment collection exceeds the conversation view’s current safety "
+"limit. Use the WordPress list."
+msgstr ""
+
 msgid "This custom preset is no longer available."
 msgstr ""
 
@@ -4310,10 +5359,19 @@ msgstr ""
 msgid "This editing area is not available to your account."
 msgstr ""
 
+msgid ""
+"This login option is controlled by network policy. Its local choice is "
+"retained."
+msgstr ""
+
 msgid "This maintenance page is not available to your account."
 msgstr ""
 
 msgid "This menu cannot be copied within the safety limit of 500 items."
+msgstr ""
+
+msgid ""
+"This option is controlled by network policy. Its local choice is retained."
 msgstr ""
 
 msgid ""
@@ -4332,6 +5390,9 @@ msgid ""
 msgstr ""
 
 msgid "This preset is no longer available."
+msgstr ""
+
+msgid "This private maintenance link is invalid or has expired."
 msgstr ""
 
 msgid "This site"
@@ -4362,19 +5423,50 @@ msgstr ""
 msgid "This website is temporarily unavailable. Please try again shortly."
 msgstr ""
 
+msgid ""
+"Three read-only WordPress abilities explain settings, compare configurations"
+" and preview preset changes without applying them."
+msgstr ""
+
+msgid "Three read-only administrator abilities; no applying changes"
+msgstr ""
+
 msgid "Title and content"
 msgstr ""
 
 msgid "Title only"
 msgstr ""
 
+msgid "Toolbar and footer"
+msgstr ""
+
+msgid ""
+"Toolbar greeting controls follow the WordPress 7.2 user menu without "
+"replacing native SVG icons. Translation previews yield to the native "
+"detailed translation list where available."
+msgstr ""
+
+msgid ""
+"Total for this content type before export filters; related media may also be"
+" exported."
+msgstr ""
+
 msgid "Transfer the widget text separately"
+msgstr ""
+
+msgid "Translation updates:"
+msgstr ""
+
+msgid "Translations"
 msgstr ""
 
 msgid "Type RESET to confirm"
 msgstr ""
 
 msgid "Type RESET to confirm clearing the selected scope."
+msgstr ""
+
+msgid "Unapprove"
 msgstr ""
 
 msgid "Unavailable"
@@ -4393,6 +5485,23 @@ msgid ""
 "transfers only the saved title and text; it never transfers activation or "
 "audience. Disabling or uninstalling preserves the local configuration; "
 "resetting Site Essentials clears it."
+msgstr ""
+
+msgid ""
+"Under Site Health, optionally label reliably attributable sources, choose "
+"checks to disable and select information to omit only from copied reports. "
+"Disabling a check removes it from execution and assessment, not its "
+"underlying problem. Nothing is disabled by default. The selection and "
+"optional reason stay on this website; uncheck a choice to reactivate it. All"
+" diagnostic information remains visible. WordPress private flags exclude "
+"selected fields or sections from its copied report; the report states that "
+"omissions exist. This is not complete anonymization: review before sharing. "
+"Under Dashboard, optionally replace the native Site Health widget with the "
+"Website overview. It uses stored native result counts with timestamps and "
+"marks absent, stale or changed-scope results. It does not run checks or make"
+" external update requests on the Dashboard. Personal extra rows are "
+"configured only through the widget configuration. Website checks remain a "
+"separate section for public URLs and page assignments."
 msgstr ""
 
 msgid "Unsaved changes"
@@ -4419,11 +5528,22 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Up to three avatar uploads per hour are allowed for accounts without media "
+"upload permission. Try again later."
+msgstr ""
+
+msgid "Update notices"
+msgstr ""
+
+msgid ""
 "Update packages are checked against the plugin identity, offered version and"
 " WordPress/PHP requirements before replacement."
 msgstr ""
 
 msgid "Update services"
+msgstr ""
+
+msgid "Update stopped at %1$s: %2$s"
 msgstr ""
 
 msgid ""
@@ -4504,6 +5624,9 @@ msgstr ""
 msgid "Use the SE default image"
 msgstr ""
 
+msgid "Use the Site Essentials Site Health widget"
+msgstr ""
+
 msgid "Use the avatar form to perform this action."
 msgstr ""
 
@@ -4526,6 +5649,9 @@ msgid "Use the settings form to perform this action."
 msgstr ""
 
 msgid "Use the site default image"
+msgstr ""
+
+msgid "Use the site icon as the login logo"
 msgstr ""
 
 msgid "Use the site name for the login logo text"
@@ -4569,6 +5695,9 @@ msgstr ""
 msgid "User ID"
 msgstr ""
 
+msgid "User IDs in the network user list"
+msgstr ""
+
 msgid ""
 "User and content IDs offer a copy button with selectable-text fallback. "
 "Optional last-login collection stores only one successful interactive-login "
@@ -4582,6 +5711,9 @@ msgid "User information, kept small."
 msgstr ""
 
 msgid "User lookup failed. Try again."
+msgstr ""
+
+msgid "Uses %s as its parent theme."
 msgstr ""
 
 msgid "Uses maximum execution time (-1)"
@@ -4604,6 +5736,9 @@ msgid ""
 "administrator."
 msgstr ""
 
+msgid "Video-upload checks run without PHP 8.5 deprecation warnings."
+msgstr ""
+
 msgid "View %s"
 msgstr ""
 
@@ -4613,9 +5748,25 @@ msgstr ""
 msgid "View page"
 msgstr ""
 
+msgid "View post"
+msgstr ""
+
+msgid "View status and recommendations"
+msgstr ""
+
+msgid "View technical information"
+msgstr ""
+
 msgid ""
 "Visibility is not page access protection. Hidden parents also hide their "
 "submenu. Page caches must distinguish login status."
+msgstr ""
+
+msgid ""
+"Visitors receive a maintenance page with HTTP 503. Administrators retain "
+"access. Login and background tasks remain available. REST restrictions are "
+"optional and configured separately; this is not an access or privacy "
+"barrier."
 msgstr ""
 
 msgid ""
@@ -4668,6 +5819,12 @@ msgid "Website checks"
 msgstr ""
 
 msgid "Website checks changed. Reload before deciding."
+msgstr ""
+
+msgid "Website overview"
+msgstr ""
+
+msgid "Website status"
 msgstr ""
 
 msgid "Welcome panel"
@@ -4729,13 +5886,38 @@ msgstr ""
 msgid "WordPress Address (URL)"
 msgstr ""
 
+msgid ""
+"WordPress Importer is active, so Import remains visible. Your saved hide "
+"choice is retained and applies again after deactivation."
+msgstr ""
+
+msgid "WordPress Importer is active; SE keeps Import visible"
+msgstr ""
+
+msgid "WordPress Importer keeps Import visible. The saved choice is retained."
+msgstr ""
+
 msgid "WordPress XML sitemap"
+msgstr ""
+
+msgid "WordPress abilities"
 msgstr ""
 
 msgid "WordPress administration memory target"
 msgstr ""
 
+msgid ""
+"WordPress already displays individual translation updates. The saved SE "
+"preview choice is retained."
+msgstr ""
+
 msgid "WordPress and PHP"
+msgstr ""
+
+msgid "WordPress and PHP versions"
+msgstr ""
+
+msgid "WordPress comment and notification rules apply."
 msgstr ""
 
 msgid ""
@@ -4755,6 +5937,9 @@ msgstr ""
 msgid "WordPress features"
 msgstr ""
 
+msgid "WordPress list"
+msgstr ""
+
 msgid "WordPress logo"
 msgstr ""
 
@@ -4762,6 +5947,14 @@ msgid "WordPress memory target"
 msgstr ""
 
 msgid "WordPress post embeddings are disabled on this site."
+msgstr ""
+
+msgid "WordPress updates"
+msgstr ""
+
+msgid ""
+"WordPress updates these translations together. This preview does not select "
+"individual packages or change automatic updates."
 msgstr ""
 
 msgid "WordPress upload limit"
@@ -4815,7 +6008,13 @@ msgstr ""
 msgid "Your WordPress. Your settings."
 msgstr ""
 
+msgid "Your account cannot view Site Health information."
+msgstr ""
+
 msgid "Your presets"
+msgstr ""
+
+msgid "Your reply"
 msgstr ""
 
 msgid "deleted"
@@ -4856,652 +6055,8 @@ msgstr ""
 msgid "updated"
 msgstr ""
 
-#. translators: %s: the configured singular post label.
-#: src/Blog.php
-#, php-format
-msgid "Image for %s"
-msgstr ""
-
-#. translators: %s: the configured singular post label.
-#: src/Blog.php
-#, php-format
-msgid "Set image for %s"
-msgstr ""
-
-#. translators: %s: the configured singular post label.
-#: src/Blog.php
-#, php-format
-msgid "Remove image for %s"
-msgstr ""
-
-#. translators: %s: the configured singular post label.
-#: src/Blog.php
-#, php-format
-msgid "Use as image for %s"
-msgstr ""
-
-msgid ""
-"A private link grants temporary viewing access, not a login. Share only with"
-" trusted reviewers. Creating a new link or revoking it also invalidates "
-"existing browser grants. The initial URL may be recorded by servers or "
-"browser history. Page caches must bypass visitors with the maintenance "
-"cookie."
-msgstr ""
-
-msgid ""
-"Access choices and private links remain local to this website and are not "
-"exported."
-msgstr ""
-
-msgid "Access during maintenance"
-msgstr ""
-
-msgid "Additional staff roles"
-msgstr ""
-
-msgid "Administrator access to this website is required."
-msgstr ""
-
-msgid ""
-"Administrators always retain access. Selected logged-in roles may also view "
-"the website. This does not grant editing permissions."
-msgstr ""
-
-msgid "Anonymous REST restriction during maintenance"
-msgstr ""
-
-msgid "Attention needed in the last native check"
-msgstr ""
-
-msgid "Built-in maintenance notice"
-msgstr ""
-
-msgid ""
-"Cached information, not live monitoring. Update availability follows the "
-"latest native WordPress check."
-msgstr ""
-
-msgid "Choose report omissions"
-msgstr ""
-
-msgid "Choose which checks run"
-msgstr ""
-
-msgid "Compare Site Essentials configurations"
-msgstr ""
-
-msgid ""
-"Compare a validated partial configuration against saved site values, without"
-" applying it."
-msgstr ""
-
-msgid "Configured; applies only during active maintenance"
-msgstr ""
-
-msgid "Copied diagnostic report"
-msgstr ""
-
-msgid "Copy this link now; it is shown briefly only to your account."
-msgstr ""
-
-msgid "Create / replace private link"
-msgstr ""
-
-msgid "Critical issues:"
-msgstr ""
-
-msgid "Current link expires:"
-msgstr ""
-
-msgid "Currently unavailable"
-msgstr ""
-
-msgid ""
-"Disable check: This check will no longer run or contribute to the "
-"assessment. This does not fix the underlying cause."
-msgstr ""
-
-msgid "Disabled checks"
-msgstr ""
-
-msgid "Existing upload measurement"
-msgstr ""
-
-msgid "Explain Site Essentials settings"
-msgstr ""
-
-msgid ""
-"Explain effective and paused settings, without personal assignments or free "
-"text."
-msgstr ""
-
-msgid "Howdy, %s"
-msgstr ""
-
-msgid "Identify known Site Health sources"
-msgstr ""
-
-msgid "Indexing allowed (not a confirmed indexing result)"
-msgstr ""
-
-msgid "Indexing discouraged"
-msgstr ""
-
-msgid "Information"
-msgstr ""
-
-msgid "Invalid settings."
-msgstr ""
-
-msgid "Last native result:"
-msgstr ""
-
-msgid "Last scheduled-tasks result"
-msgstr ""
-
-msgid "Last upload measurement:"
-msgstr ""
-
-msgid "Link lifetime"
-msgstr ""
-
-msgid ""
-"List the translations offered by WordPress on the Updates screen, without "
-"individual selection or changes to updating."
-msgstr ""
-
-msgid "Maintenance display"
-msgstr ""
-
-msgid "Maintenance:"
-msgstr ""
-
-msgid ""
-"Manage the native WordPress checks and copied diagnostic report. Disabling a"
-" check does not fix its underlying cause."
-msgstr ""
-
-msgid "Must-use plugin"
-msgstr ""
-
-msgid "No activity yet!"
-msgstr ""
-
-msgid ""
-"No checks are disabled by default. Uncheck a selection below and save to "
-"reactivate it."
-msgstr ""
-
-msgid ""
-"No current complete Site Health summary is available. Open Site Health and "
-"let its checks finish."
-msgstr ""
-
-msgid "No issue in the last native check"
-msgstr ""
-
-msgid "Not yet checked"
-msgstr ""
-
-msgid ""
-"Off by default. Can interrupt forms, shops, webhooks and headless clients. "
-"Authenticated requests and valid private-link visitors remain allowed; "
-"native permissions still apply. This is not a complete privacy barrier. AJAX"
-" and XML-RPC remain unchanged."
-msgstr ""
-
-msgid "Open Site Health information"
-msgstr ""
-
-msgid "Open Site Health status"
-msgstr ""
-
-msgid "Optional local reason (not exported)"
-msgstr ""
-
-msgid "Outdated; open Site Health to refresh."
-msgstr ""
-
-msgid "Own WordPress page"
-msgstr ""
-
-msgid "Pending translation updates"
-msgstr ""
-
-msgid "Plugin"
-msgstr ""
-
-msgid "Plugin updates"
-msgstr ""
-
-msgid "Preset not found."
-msgstr ""
-
-msgid "Preview Site Essentials preset changes"
-msgstr ""
-
-msgid ""
-"Preview a preset by its identifier; does not save or apply any settings."
-msgstr ""
-
-msgid "Preview pending translation updates"
-msgstr ""
-
-msgid "Privacy and imprint checks link"
-msgstr ""
-
-msgid "Private visitor link"
-msgstr ""
-
-msgid "Publishing Soon"
-msgstr ""
-
-msgid "Read-only configuration explanations and previews."
-msgstr ""
-
-msgid "Recently Published"
-msgstr ""
-
-msgid "Recommendations:"
-msgstr ""
-
-msgid ""
-"Replace the native Site Health widget with a compact administrator overview."
-" Uses cached results; does not run checks on the Dashboard."
-msgstr ""
-
-msgid "Report scope"
-msgstr ""
-
-msgid ""
-"Reset also removes the dashboard widget content/audience, default-avatar "
-"selection, maintenance access links and Site Health choices. Media files "
-"remain in WordPress."
-msgstr ""
-
-msgid "Restrict anonymous REST requests during maintenance"
-msgstr ""
-
-msgid "Review privacy and imprint pages (no legal assessment)"
-msgstr ""
-
-msgid "Revoke private link"
-msgstr ""
-
-msgid "Save Site Health choices"
-msgstr ""
-
-msgid "Save maintenance access"
-msgstr ""
-
-msgid "Scheduled tasks:"
-msgstr ""
-
-msgid "Search engine preference:"
-msgstr ""
-
-msgid "Selected report omissions"
-msgstr ""
-
-msgid ""
-"Selected sections or fields stay visible in Site Health but are omitted when"
-" copying the report. Review every report before sharing it; other plugins "
-"may add sensitive data."
-msgstr ""
-
-msgid "Settings changed. Reload before saving."
-msgstr ""
-
-msgid "Settings could not be saved."
-msgstr ""
-
-msgid ""
-"Show an origin only when the registered callback or information section can "
-"be attributed reliably. Unknown origins remain unlabeled."
-msgstr ""
-
-msgid "Site Essentials: Open Site Health choices"
-msgstr ""
-
-msgid "Site Essentials: Open Site Health information"
-msgstr ""
-
-msgid "Site Essentials: Open Site Health status"
-msgstr ""
-
-msgid "Site Health"
-msgstr ""
-
-msgid "Site Health choices saved."
-msgstr ""
-
-msgid "Site Health report choices"
-msgstr ""
-
-msgid ""
-"Some information may be excluded from the copied report. This is not a "
-"complete anonymization."
-msgstr ""
-
-msgid "Source:"
-msgstr ""
-
-msgid ""
-"The built-in notice needs no page. Page selection below is used only for "
-"your own WordPress page. Preview shows the saved selection without enabling "
-"maintenance."
-msgstr ""
-
-msgid "The website is temporarily undergoing maintenance."
-msgstr ""
-
-msgid "Theme"
-msgstr ""
-
-msgid "Theme updates"
-msgstr ""
-
-msgid "This private maintenance link is invalid or has expired."
-msgstr ""
-
-msgid "Three read-only administrator abilities; no applying changes"
-msgstr ""
-
-msgid "Translation updates:"
-msgstr ""
-
-msgid "Use the Site Essentials Site Health widget"
-msgstr ""
-
-msgid ""
-"Visitors receive a maintenance page with HTTP 503. Administrators retain "
-"access. Login and background tasks remain available. REST restrictions are "
-"optional and configured separately; this is not an access or privacy "
-"barrier."
-msgstr ""
-
-msgid "Website overview"
-msgstr ""
-
-msgid "WordPress abilities"
-msgstr ""
-
-msgid "WordPress and PHP versions"
-msgstr ""
-
-msgid "WordPress updates"
-msgstr ""
-
-msgid ""
-"WordPress updates these translations together. This preview does not select "
-"individual packages or change automatic updates."
-msgstr ""
-
-msgid "Your account cannot view Site Health information."
-msgstr ""
-
-msgid ""
-"Optional Site Health source labels, selected test exclusions and transparent"
-" omissions from copied diagnostic reports."
-msgstr ""
-
-msgid ""
-"Optional administrator dashboard overview using saved Site Health results "
-"and pending translation update preview."
-msgstr ""
-
-msgid ""
-"Built-in maintenance notice, selected staff access, expiring revocable "
-"private links and a separate optional anonymous REST restriction."
-msgstr ""
-
-msgid ""
-"Three read-only WordPress abilities explain settings, compare configurations"
-" and preview preset changes without applying them."
-msgstr ""
-
-msgid ""
-"Renamed post types now include all featured-image actions and retain the "
-"current admin-language baseline."
-msgstr ""
-
-msgid ""
-"Includes deckerweb Updater 2.4.0 and Library 1.3.0; minimum WordPress and "
-"PHP versions remain unchanged."
-msgstr ""
-
-msgid ""
-"Choose the built-in notice or a published WordPress page without a password."
-" Save maintenance separately and preview the saved selection before enabling"
-" it. Visitors receive HTTP 503 with Retry-After; administrators retain "
-"access. Optionally allow selected logged-in staff roles. A private visitor "
-"link can last 1, 24 or 72 hours; its browser grant lasts no longer than 24 "
-"hours or the link expiry. Replacing or revoking the link invalidates "
-"existing grants. A link is not a login. It may appear in server logs or "
-"browser history; share over HTTPS with trusted reviewers only. The link is "
-"shown briefly only to the creating administrator. Access choices and links "
-"stay local and are not exported. Active Bricks, Elementor or Breakdance "
-"maintenance takes precedence. Clear or bypass page caches, including "
-"hosting/CDN caches, and check signed-out visitors and granted visitors "
-"separately. Anonymous REST restrictions are a separate option, off by "
-"default; they can interrupt forms, shops, webhooks and headless clients. "
-"Authenticated REST requests and valid private-link visitors retain native "
-"API access. AJAX and XML-RPC remain unchanged. This is not a complete "
-"privacy barrier and not a Coming Soon mode."
-msgstr ""
-
-msgid ""
-"Under Site Health, optionally label reliably attributable sources, choose "
-"checks to disable and select information to omit only from copied reports. "
-"Disabling a check removes it from execution and assessment, not its "
-"underlying problem. Nothing is disabled by default. The selection and "
-"optional reason stay on this website; uncheck a choice to reactivate it. All"
-" diagnostic information remains visible. WordPress private flags exclude "
-"selected fields or sections from its copied report; the report states that "
-"omissions exist. This is not complete anonymization: review before sharing. "
-"Under Dashboard, optionally replace the native Site Health widget with the "
-"Website overview. It uses stored native result counts with timestamps and "
-"marks absent, stale or changed-scope results. It does not run checks or make"
-" external update requests on the Dashboard. Personal extra rows are "
-"configured only through the widget configuration. Website checks remain a "
-"separate section for public URLs and page assignments."
-msgstr ""
-
-msgid ""
-"Site Essentials registers three native WordPress abilities: site-"
-"essentials/explain-settings, site-essentials/compare-configurations and "
-"site-essentials/preview-preset. They require an authenticated administrator "
-"of the current website and never save settings. Input and output schemas "
-"bound the requests. Free text, personal access exceptions, maintenance links"
-" and operational secrets are excluded. Preset previews return changes only "
-"for supported non-personal configuration fields; they are not complete "
-"exports. No MCP adapter or external AI service is installed. Network "
-"administration is not exposed as an application target; each site is checked"
-" in its own permission context."
-msgstr ""
-
-msgid ""
-"Enable the translation update preview under Admin interface. On Dashboard → "
-"Updates, expand the preview beside the native translation update form to see"
-" component type, name and language. The list uses the update data already "
-"provided by WordPress. There is no individual package selection, additional "
-"update service or change to automatic updates."
-msgstr ""
-
-msgid "Maintenance with a notice or your own page."
-msgstr ""
-
-msgid "Manage the native Site Health tools."
-msgstr ""
-
-msgid "Read-only WordPress abilities."
-msgstr ""
-
-msgid "See pending translation updates."
-msgstr ""
-
-msgid "Catalog diagnostics require a public catalog provider."
-msgstr ""
-
-msgid "Catalog approval"
-msgstr ""
-
-msgid "Package download"
-msgstr ""
-
-msgid "Checksum verification"
-msgstr ""
-
-msgid "Archive verification"
-msgstr ""
-
-msgid "The update server could not be reached. Try again later."
-msgstr ""
-
-msgid "The update request timed out. Try again later."
-msgstr ""
-
-msgid "The update server address could not be resolved."
-msgstr ""
-
-msgid "The secure connection to the update server failed."
-msgstr ""
-
-msgid "The update server returned an unsuccessful HTTP response."
-msgstr ""
-
-msgid "The update provider did not return valid update data."
-msgstr ""
-
-msgid ""
-"The package does not match the approved checksum. Installation was stopped."
-msgstr ""
-
-msgid ""
-"The archive or plugin identity could not be verified. Installation was "
-"stopped."
-msgstr ""
-
-msgid "Update stopped at %1$s: %2$s"
-msgstr ""
-
-msgid "HTTP status: %d."
-msgstr ""
-
-msgid "Copy link"
-msgstr ""
-
-msgid "Load available report fields"
-msgstr ""
-
-msgid ""
-"Loads the native information labels on request. Existing omissions remain "
-"selected; opening other settings does not collect this information."
-msgstr ""
-
-msgid "Site Health at a glance"
-msgstr ""
-
-msgid "View status and recommendations"
-msgstr ""
-
-msgid "View technical information"
-msgstr ""
-
-msgid "Existing privacy and imprint results"
-msgstr ""
-
-msgid "Site Essentials: Open Site Health dashboard widget"
-msgstr ""
-
-msgid "Site Essentials: Open translation update preview"
-msgstr ""
-
-msgid ""
-"This change could not be reserved safely. Another Site Essentials request "
-"may be saving. Reload and try again."
-msgstr ""
-
-msgid ""
-"The limit of 20 self-service avatar uploads on this site has been reached. "
-"Ask an administrator to review unused avatar images."
-msgstr ""
-
-msgid ""
-"Up to three avatar uploads per hour are allowed for accounts without media "
-"upload permission. Try again later."
-msgstr ""
-
-msgid ""
-"Self-service uploads: up to three per hour and 20 retained images per "
-"account on this site. Existing images are not automatically deleted."
-msgstr ""
-
-msgid "Local avatar upload limits"
-msgstr ""
-
-msgid ""
-"Accounts without media-upload permission can upload their own avatar: up to "
-"three processing attempts per hour and 20 retained new SE avatar uploads per"
-" account and site, including trash. Old images remain normal media and are "
-"not automatically deleted. Ask an administrator to review unused images."
-msgstr ""
-
-#: includes/updater-translations.php
-msgid "Invalid private download limits."
-msgstr ""
-
-#: includes/updater-translations.php
-msgid "Invalid package cleanup provider."
-msgstr ""
-
-#: includes/updater-translations.php
-msgid "Safe package cleanup is unavailable for this update provider."
-msgstr ""
-
-#: includes/updater-translations.php
-msgid ""
-"The update package identity, version or requirements could not be verified."
-msgstr ""
-
-#: src/WriteLock.php
-msgid ""
-"The database write lock was lost. Some changes may already have been saved. "
-"Reload and check the current state before trying again."
-msgstr ""
-
-#: src/Admin.php
-msgid ""
-"The reset was only partially completed. Remaining areas: %s. Reload and "
-"check them before trying again."
-msgstr ""
-
-#: src/Admin.php
-msgid "Maintenance access"
-msgstr ""
-
-#: src/Admin.php
-msgid "Website health data"
-msgstr ""
-
-#: src/Admin.php
-msgid "Storage diagnosis"
-msgstr ""
-
-#: src/Admin.php
-msgid "Local settings and presets"
-msgstr ""
-
-#: src/Admin.php
-msgid "User data"
-msgstr ""
-
-#: src/Admin.php
-msgid "Media data"
-msgstr ""
-
-#: src/Admin.php
-msgid "Scheduled storage measurement"
+msgctxt "content overview group"
+msgid "Content"
 msgstr ""
 
 #: content.json
@@ -5514,4 +6069,266 @@ msgstr ""
 msgid ""
 "Protected configuration writes stop after a lost MySQL session lock instead "
 "of continuing under stale state."
+msgstr ""
+
+#: includes/updater-translations.php
+msgid "Invalid package cleanup provider."
+msgstr ""
+
+#: includes/updater-translations.php
+msgid "Invalid private download limits."
+msgstr ""
+
+#: includes/updater-translations.php
+msgid "Safe package cleanup is unavailable for this update provider."
+msgstr ""
+
+#: includes/updater-translations.php
+msgid ""
+"The update package identity, version or requirements could not be verified."
+msgstr ""
+
+#: src/Admin.php
+msgid "Local settings and presets"
+msgstr ""
+
+#: src/Admin.php
+msgid "Maintenance access"
+msgstr ""
+
+#: src/Admin.php
+msgid "Media data"
+msgstr ""
+
+#: src/Admin.php
+msgid "Scheduled storage measurement"
+msgstr ""
+
+#: src/Admin.php
+msgid "Storage diagnosis"
+msgstr ""
+
+#: src/Admin.php
+msgid ""
+"The reset was only partially completed. Remaining areas: %s. Reload and "
+"check them before trying again."
+msgstr ""
+
+#: src/Admin.php
+msgid "User data"
+msgstr ""
+
+#: src/Admin.php
+msgid "Website health data"
+msgstr ""
+
+#. translators: %s: the configured singular post label.
+#: src/Blog.php
+#, php-format
+msgid "Image for %s"
+msgstr ""
+
+#. translators: %s: the configured singular post label.
+#: src/Blog.php
+#, php-format
+msgid "Remove image for %s"
+msgstr ""
+
+#. translators: %s: the configured singular post label.
+#: src/Blog.php
+#, php-format
+msgid "Set image for %s"
+msgstr ""
+
+#. translators: %s: the configured singular post label.
+#: src/Blog.php
+#, php-format
+msgid "Use as image for %s"
+msgstr ""
+
+#: src/WriteLock.php
+msgid ""
+"The database write lock was lost. Some changes may already have been saved. "
+"Reload and check the current state before trying again."
+msgstr ""
+
+msgid "Use the site setting"
+msgstr ""
+
+msgid "Enforced by the network. Your local choice stays stored."
+msgstr ""
+
+msgid ""
+"This policy applies to every website in this network. Local settings stay "
+"stored."
+msgstr ""
+
+msgid ""
+"On WordPress 7.2 or later. Allowing redirects removes only the Site "
+"Essentials restriction; other restrictions still apply."
+msgstr ""
+
+msgid "Hide the language selector on every site"
+msgstr ""
+
+msgid "Show the language selector on every site"
+msgstr ""
+
+msgid "Skip admin email confirmation on every site"
+msgstr ""
+
+msgid "Keep admin email confirmation on every site"
+msgstr ""
+
+msgid "Use each site’s icon as its login logo"
+msgstr ""
+
+msgid "Keep the default login logo on every site"
+msgstr ""
+
+msgid "Use each site’s name as its login logo text"
+msgstr ""
+
+msgid "Keep the default login logo text on every site"
+msgstr ""
+
+msgid "Link each login logo to its site’s homepage"
+msgstr ""
+
+msgid "Keep the default login logo link on every site"
+msgstr ""
+
+msgid "Disable random redirects on every site"
+msgstr ""
+
+msgid "Allow random redirects on every site"
+msgstr ""
+
+msgid "Hide core update notices without update permission on every site"
+msgstr ""
+
+msgid "Keep core update notices on every site"
+msgstr ""
+
+msgid ""
+"Random content redirects are disabled by default on WordPress 7.2. A saved "
+"choice is preserved; turn off the SE restriction to allow the core feature."
+msgstr ""
+
+msgid ""
+"Optional content overview widget with selectable, ordered content types, "
+"published counts and direct list links."
+msgstr ""
+
+msgid ""
+"Optional technical content type keys and item counts on Tools → Export "
+"distinguish identical labels without changing the export."
+msgstr ""
+
+msgid ""
+"Parent/child theme labels identify the active child theme and its required "
+"parent. Enabled by default; saved choices are preserved."
+msgstr ""
+
+msgid ""
+"Optional comment conversations bring questions, replies and moderation "
+"together while keeping the native WordPress list available."
+msgstr ""
+
+msgid ""
+"Optional use of the site icon as the logo on the standard WordPress login "
+"screen."
+msgstr ""
+
+msgid ""
+"Optional published privacy and imprint pages remain accessible as formatted "
+"static text during maintenance."
+msgstr ""
+
+msgid ""
+"Five independent network login policies use each website’s icon, name and "
+"logo target while preserving local settings."
+msgstr ""
+
+msgid ""
+"Network policy to disable random redirects on every website or leave the "
+"choice to each website."
+msgstr ""
+
+msgid ""
+"Network policy to hide core update notices from users without update "
+"permission. Notices for authorized users remain."
+msgstr ""
+
+msgid ""
+"Optional user IDs with copying and numeric sorting in the network user list,"
+" independent of local user-list settings."
+msgstr ""
+
+msgid ""
+"Site Health dashboard with grouped information, clear update counts and a "
+"permanently visible configuration icon."
+msgstr ""
+
+msgid ""
+"More reliable identification of plugin sections in Site Health reports; "
+"ambiguous sources remain unmarked."
+msgstr ""
+
+msgid ""
+"Network choices describe their actual effect instead of generic on/off "
+"states."
+msgstr ""
+
+msgid ""
+"Related settings are grouped by purpose; hidden dependent controls retain "
+"their saved values."
+msgstr ""
+
+msgid "PDF preview settings are grouped with the Media Library tools."
+msgstr ""
+
+msgid ""
+"Documentation and changelog links appear in the left part of the admin "
+"footer."
+msgstr ""
+
+msgid ""
+"Import stays visible while the official WordPress Importer is active; the "
+"saved hide choice is retained."
+msgstr ""
+
+msgid ""
+"The maintenance notice uses a consistent page background in light and dark "
+"mode."
+msgstr ""
+
+msgid ""
+"Toolbar greeting controls support the WordPress 7.2 user menu without "
+"replacing native SVG icons."
+msgstr ""
+
+msgid ""
+"SE translation previews yield to the native detailed translation-update list"
+" when available."
+msgstr ""
+
+msgid "Video-upload checks no longer trigger PHP 8.5 deprecation warnings."
+msgstr ""
+
+msgid ""
+"Saving and validation errors keep the current settings section open; "
+"validation errors preserve unsaved inputs."
+msgstr ""
+
+msgid ""
+"Settings controls remain stable while saving and regain their previous "
+"availability after an error."
+msgstr ""
+
+msgid ""
+"System information includes the shared documentation and changelog footer."
+msgstr ""
+
+msgid "Reset confirmations accurately describe the Site Essentials defaults."
 msgstr ""

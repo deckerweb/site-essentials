@@ -19,11 +19,11 @@ final class Maintenance {
   }
  }
  /** Read only this site's operational data with defensive types.
-  * @return array{mode:string,enabled:bool,page:int,paused:bool,started:int}
+  * @return array{mode:string,enabled:bool,page:int,legal:bool,paused:bool,started:int}
   */
  public static function state(): array {
   $raw = get_option( self::OPTION, array() ); $raw = is_array( $raw ) ? $raw : array();
-  return array( 'mode' => in_array( $raw['mode'] ?? '', array( 'standard', 'page' ), true ) ? $raw['mode'] : ( ! empty( $raw['page'] ) ? 'page' : 'standard' ), 'enabled' => true === ( $raw['enabled'] ?? false ), 'page' => ( is_scalar( $raw['page'] ?? null ) ? absint( $raw['page'] ) : 0 ), 'paused' => true === ( $raw['paused'] ?? false ), 'started' => ( isset( $raw['started'] ) && is_int( $raw['started'] ) && $raw['started'] > 0 && $raw['started'] <= time() ? $raw['started'] : 0 ) );
+  return array( 'mode' => in_array( $raw['mode'] ?? '', array( 'standard', 'page' ), true ) ? $raw['mode'] : ( ! empty( $raw['page'] ) ? 'page' : 'standard' ), 'enabled' => true === ( $raw['enabled'] ?? false ), 'legal' => true === ( $raw['legal'] ?? false ), 'page' => ( is_scalar( $raw['page'] ?? null ) ? absint( $raw['page'] ) : 0 ), 'paused' => true === ( $raw['paused'] ?? false ), 'started' => ( isset( $raw['started'] ) && is_int( $raw['started'] ) && $raw['started'] > 0 && $raw['started'] <= time() ? $raw['started'] : 0 ) );
  }
  /** Detect only loaded providers with an explicitly configured maintenance mode.
   * No foreign settings are written and no premium implementation is reused.
@@ -75,6 +75,9 @@ final class Maintenance {
   if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) || is_trackback() || ( defined( 'WP_CLI' ) && WP_CLI ) ) { return; }
   // Authenticated content editors retain ordinary previews, not unrestricted anonymous bypass URLs.
   if ( ! $preview && is_preview() && current_user_can( 'edit_post', get_queried_object_id() ) ) { return; }
+  if ( self::state()['legal'] && is_singular( 'page' ) && ! is_preview() && ! is_feed() && ! is_embed() ) {
+   foreach ( MaintenanceLegal::pages() as $legal_page ) { if ( $legal_page['page']->ID === get_queried_object_id() ) { MaintenanceLegal::render( $legal_page ); } }
+  }
   self::prevent_cache();
   status_header( $preview ? 200 : 503 ); nocache_headers();
   header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true );
@@ -90,13 +93,14 @@ final class Maintenance {
    $content = apply_filters( 'the_content', $page->post_content );
   }
   wp_enqueue_style( 'wp-block-library' );
-  wp_enqueue_style( 'se-maintenance', plugins_url( 'assets/maintenance.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION );
+  wp_enqueue_style( 'se-maintenance', plugins_url( 'assets/maintenance.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION );
   // Native head/footer hooks support authored blocks and shortcodes, not theme template chrome.
   echo '<!doctype html><html '; language_attributes(); echo '><head><meta charset="' . esc_attr( get_option( 'blog_charset' ) ) . '"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $page ? get_the_title( $page ) : __( 'Maintenance', 'site-essentials' ) ) . '</title>';
   wp_head(); echo '</head><body class="se-maintenance"><main id="main" class="se-maintenance-content">';
   if ( $page ) { echo $content; } // Native authored page output, same trust model as the_content.
   else { echo '<h1>' . esc_html__( 'Brief maintenance', 'site-essentials' ) . '</h1><p>' . esc_html__( 'This website is temporarily unavailable. Please try again shortly.', 'site-essentials' ) . '</p>'; }
   if ( ! $page ) { echo '<p class="se-maintenance-site">' . esc_html( get_bloginfo( 'name' ) ) . '</p>'; }
+  if ( ! $page && self::state()['legal'] ) { MaintenanceLegal::links(); }
   echo '</main>'; wp_footer(); echo '</body></html>'; wp_reset_postdata(); exit;
  }
  /** Mark maintenance and granted requests as unsuitable for page caching. @return void */
@@ -116,16 +120,17 @@ final class Maintenance {
   if ( $state['paused'] ) { echo '<p role="status">' . esc_html__( 'Maintenance remains paused. Review the other provider and explicitly enable Site Essentials maintenance again when appropriate.', 'site-essentials' ) . '</p>'; }
   /* translators: %s: activation date and time in the website time zone. */
   if ( self::active() ) { echo '<p class="se-maintenance-since">' . esc_html( $state['started'] ? sprintf( __( 'Active since %s (website time zone).', 'site-essentials' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $state['started'] ) ) : __( 'Active; activation time was not recorded by the previous version.', 'site-essentials' ) ) . '</p>'; }
-  echo '<div class="se-maintenance-fields"><label for="se-maintenance-mode"><strong>' . esc_html__( 'Maintenance display', 'site-essentials' ) . '</strong></label><select id="se-maintenance-mode" name="maintenance_mode" form="se-maintenance-form"><option value="standard" ' . selected( $state['mode'], 'standard', false ) . '>' . esc_html__( 'Built-in maintenance notice', 'site-essentials' ) . '</option><option value="page" ' . selected( $state['mode'], 'page', false ) . '>' . esc_html__( 'Own WordPress page', 'site-essentials' ) . '</option></select><p>' . esc_html__( 'The built-in notice needs no page. Page selection below is used only for your own WordPress page. Preview shows the saved selection without enabling maintenance.', 'site-essentials' ) . '</p><label for="se-maintenance-page">' . '<strong>' . esc_html__( 'Maintenance page:', 'site-essentials' ) . '</strong></label>';
+  echo '<div class="se-maintenance-fields"><label for="se-maintenance-mode"><strong>' . esc_html__( 'Maintenance display', 'site-essentials' ) . '</strong></label><select id="se-maintenance-mode" name="maintenance_mode" form="se-maintenance-form"><option value="standard" ' . selected( $state['mode'], 'standard', false ) . '>' . esc_html__( 'Built-in maintenance notice', 'site-essentials' ) . '</option><option value="page" ' . selected( $state['mode'], 'page', false ) . '>' . esc_html__( 'Own WordPress page', 'site-essentials' ) . '</option></select><p>' . esc_html__( 'The built-in notice needs no page. Page selection below is used only for your own WordPress page. Preview shows the saved selection without enabling maintenance.', 'site-essentials' ) . '</p><div data-se-maintenance-page-only><label for="se-maintenance-page">' . '<strong>' . esc_html__( 'Maintenance page:', 'site-essentials' ) . '</strong></label>';
   // Add the explicit form association to the native select without changing its options.
   $select = wp_dropdown_pages( array( 'name' => 'maintenance_page', 'id' => 'se-maintenance-page', 'selected' => $state['page'], 'option_none_value' => '0', 'show_option_none' => __( 'Choose a published page', 'site-essentials' ), 'post_status' => 'publish', 'echo' => 0 ) );
   if ( ! $select ) { $select = '<select name="maintenance_page" id="se-maintenance-page"><option value="0">' . esc_html__( 'Choose a published page', 'site-essentials' ) . '</option></select>'; }
   echo str_replace( '<select ', '<select form="se-maintenance-form" ', $select );
-  echo '<label><span><input form="se-maintenance-form" type="checkbox" name="maintenance_enabled" value="1" ' . checked( $state['enabled'] && ! $state['paused'], true, false ) . '> ' . esc_html__( 'Enable maintenance', 'site-essentials' ) . '</span></label><p>' . esc_html__( 'Use the editor configured for pages: Classic Editor or Block Editor. The selected page must be published and have no password. Its content and embedded services follow your own page configuration.', 'site-essentials' ) . '</p><div class="se-maintenance-actions"><button form="se-maintenance-form" class="button button-primary" name="operation" value="save">' . esc_html__( 'Save maintenance mode', 'site-essentials' ) . '</button><button form="se-maintenance-form" class="button" name="operation" value="create">' . esc_html__( 'Create maintenance page', 'site-essentials' ) . '</button><a class="button" target="_blank" rel="noopener" href="' . esc_url( self::preview_url() ) . '">' . esc_html__( 'Preview saved maintenance page', 'site-essentials' ) . '</a>';
-  if ( $state['page'] && current_user_can( 'edit_post', $state['page'] ) ) { echo '<a class="button" href="' . esc_url( get_edit_post_link( $state['page'], 'raw' ) ) . '">' . esc_html__( 'Edit maintenance page', 'site-essentials' ) . '</a>'; }
+  echo '</div><label><span><input form="se-maintenance-form" type="checkbox" name="maintenance_enabled" value="1" ' . checked( $state['enabled'] && ! $state['paused'], true, false ) . '> ' . esc_html__( 'Enable maintenance', 'site-essentials' ) . '</span></label><p data-se-maintenance-page-only>' . esc_html__( 'Use the editor configured for pages: Classic Editor or Block Editor. The selected page must be published and have no password. Its content and embedded services follow your own page configuration.', 'site-essentials' ) . '</p><div class="se-maintenance-actions"><button form="se-maintenance-form" class="button button-primary" name="operation" value="save">' . esc_html__( 'Save maintenance mode', 'site-essentials' ) . '</button><button form="se-maintenance-form" class="button" data-se-maintenance-page-only name="operation" value="create">' . esc_html__( 'Create maintenance page', 'site-essentials' ) . '</button><a class="button" target="_blank" rel="noopener" href="' . esc_url( self::preview_url() ) . '">' . esc_html__( 'Preview saved maintenance page', 'site-essentials' ) . '</a>';
+  if ( $state['page'] && current_user_can( 'edit_post', $state['page'] ) ) { echo '<a class="button" data-se-maintenance-page-only href="' . esc_url( get_edit_post_link( $state['page'], 'raw' ) ) . '">' . esc_html__( 'Edit maintenance page', 'site-essentials' ) . '</a>'; }
   echo '</div></div><p>' . esc_html__( 'Maintenance activation and the selected page stay on this website and are excluded from presets, imports, exports and configuration recovery. Save them separately using the maintenance button.', 'site-essentials' ) . '</p><p>' . esc_html__( 'After enabling or disabling maintenance, check the website in a private browser window. Hosting or CDN page caches may require manual clearing or bypassing even without a cache plugin.', 'site-essentials' ) . '</p>';
   if ( self::cache_detected() ) { echo '<p class="notice notice-warning inline">' . esc_html__( 'A page-cache component is configured. Clear or bypass its page cache while maintenance is active. Site Essentials does not change foreign cache settings.', 'site-essentials' ) . '</p>'; }
   echo '</div>';
+  MaintenanceLegal::panel();
   MaintenanceAccess::panel();
  }
  /** Provide the external action form only on the local settings screen.
@@ -154,7 +159,7 @@ final class Maintenance {
    if ( is_wp_error( $id ) ) { wp_die( esc_html( $id->get_error_message() ) ); }
    wp_safe_redirect( get_edit_post_link( $id, 'raw' ) ); exit;
   }
-  if ( 'save' !== $operation || ! isset( $_POST['maintenance_page'] ) || ! is_string( $_POST['maintenance_page'] ) || ! preg_match( '/^\d+$/D', $_POST['maintenance_page'] ) || ( isset( $_POST['maintenance_enabled'] ) && '1' !== $_POST['maintenance_enabled'] ) ) { wp_die( esc_html__( 'Invalid maintenance settings.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+  if ( 'save' !== $operation || ! isset( $_POST['maintenance_page'] ) || ! is_string( $_POST['maintenance_page'] ) || ! preg_match( '/^\d+$/D', $_POST['maintenance_page'] ) || ( isset( $_POST['maintenance_enabled'] ) && '1' !== $_POST['maintenance_enabled'] ) || ( isset( $_POST['maintenance_legal'] ) && '1' !== $_POST['maintenance_legal'] ) ) { wp_die( esc_html__( 'Invalid maintenance settings.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
   $mode = isset( $_POST['maintenance_mode'] ) && is_string( $_POST['maintenance_mode'] ) ? sanitize_text_field( wp_unslash( $_POST['maintenance_mode'] ) ) : self::state()['mode'];
   if ( ! is_string( $mode ) || ! in_array( $mode, array( 'standard', 'page' ), true ) ) { wp_die( esc_html__( 'Invalid maintenance settings.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
   $id = (int) $_POST['maintenance_page']; $enabled = isset( $_POST['maintenance_enabled'] );
@@ -162,7 +167,7 @@ final class Maintenance {
   if ( $id && ( ( $enabled && 'page' === $mode ) || $id !== self::state()['page'] ) && ( ! self::page( $id ) || ! current_user_can( 'edit_post', $id ) ) ) { wp_die( esc_html__( 'This maintenance page is not available to your account.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
   $old = self::state();
   $started = $enabled ? ( $old['enabled'] && ! $old['paused'] ? $old['started'] : time() ) : 0;
-  $new = array( 'mode' => $mode, 'enabled' => $enabled, 'page' => $id, 'paused' => false, 'started' => $started ); update_option( self::OPTION, $new, false );
+  $new = array( 'mode' => $mode, 'enabled' => $enabled, 'legal' => isset( $_POST['maintenance_legal'] ), 'page' => $id, 'paused' => false, 'started' => $started ); update_option( self::OPTION, $new, false );
   if ( self::state() !== $new ) { wp_die( esc_html__( 'Maintenance settings could not be saved.', 'site-essentials' ), '', array( 'response' => 500 ) ); }
   wp_safe_redirect( admin_url( 'options-general.php?page=site-essentials&se_maintenance_saved=1#se-maintenance' ) ); exit;
  }

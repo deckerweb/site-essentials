@@ -27,7 +27,7 @@ A dot in the save button and the existing status identify unsaved changes. Revie
 
 ## Multisite
 
-Activate on one site or network-wide. Each site keeps its own configuration. The limited network setting governs the login language selector; other sites are not silently reconfigured. Personal exceptions and media assignments remain website-local.
+Activate on one site or network-wide. Each site keeps its own configuration. The five login options can be enforced per network or left to each site; local values remain stored. Personal exceptions and media assignments remain website-local.
 
 Continue with [maintenance](Maintenance), [website checks](Website-checks), [settings takeover](Takeover), or [the complete FAQ](FAQ).
 

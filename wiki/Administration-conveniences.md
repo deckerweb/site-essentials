@@ -2,6 +2,8 @@
 
 [Deutsch](Verwaltungshilfen) · [Home](Home)
 
+Saving the main settings form returns to the open section. Validation errors appear there without discarding unsaved inputs.
+
 ![Copy user IDs and see the last login](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/110-users-en.png)
 
 ### Menus, without rebuilding them.
@@ -107,3 +109,26 @@ Optional title search adds **Title only** beside the list filters. Enter a searc
 An example filtered page list; use the respective column headings to sort.
 
 Step-by-step guides: [Dashboard](Dashboard), [Site icon and date formats](General-settings), [Diagnostics and command palette](Diagnostics).
+
+## Login and comments
+
+Under Login, use the existing site icon as the standard login logo. Without an icon the existing logo remains. Logo text and link destination stay separately configurable.
+
+[Comment conversations](Comment-conversations) offer an optional alternative moderation view. Visual parent/child theme labels default on; saved choices are retained.
+
+## Import menu protection
+
+While the official WordPress Importer is active on this site or network, SE keeps **Tools → Import** visible. Its hide checkbox is disabled. A saved choice is retained and applies again after deactivation. Installing an inactive importer alone does not trigger this protection. Direct access and WordPress permissions remain unchanged.
+
+
+## Multisite network policies
+
+In addition, the network can govern the SE random-redirect restriction and core update-notice suppression. Enabling the random restriction disables native random redirects; disabling that SE option does not override restrictions from other plugins. Update notices are hidden only from users without core update permission. A separate checkbox enables IDs in Network Admin → Users, with copying and native numeric sorting; local user-list settings are unchanged. Clearing network policies releases all seven enforced choices and disables the network ID column.
+
+## Export keys and counts
+
+Enable export keys under Admin interface. Tools → Export then shows each content type’s technical key and item count. Counts apply before export filters and exclude automatic drafts. Exports can include additional media; no file-size estimate is shown. Export behavior remains unchanged.
+
+![Identical content type labels distinguished by keys and counts](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/export-counts-en.png)
+
+[Network policies explained](Network-policies)

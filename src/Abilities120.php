@@ -73,7 +73,7 @@ final class Abilities120 {
    if ( ! is_array( $settings ) || array_diff_key( $settings, self::safe( Schema::defaults() ) ) ) { return new \WP_Error( 'invalid_input', __( 'Invalid settings.', 'site-essentials' ), array( 'status' => 400 ) ); }
    $clean = Settings::validate( $settings ); if ( is_wp_error( $clean ) ) { return $clean; } $candidate = array_replace( $saved, $clean );
   }
-  $effective = $candidate; if ( Settings::language_locked() ) { $effective['login_language'] = true; }
+  $effective = array_replace( $candidate, Settings::network_overrides() );
   $rules = array(); $safe = self::safe( $candidate ); $keys = $input['keys'] ?? array_keys( $safe );
   if ( ! is_array( $keys ) || count( $keys ) > 200 || array_filter( $keys, static fn( $key ) => ! is_string( $key ) || ! array_key_exists( $key, $safe ) ) ) { return new \WP_Error( 'invalid_input', __( 'Invalid settings.', 'site-essentials' ), array( 'status' => 400 ) ); }
   foreach ( $keys as $key ) {

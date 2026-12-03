@@ -1,12 +1,16 @@
+---
+layout: default
+---
+
 # Fragen nach Themen
 
-[English](FAQ.md)
+[English](FAQ.html)
 
 ## Einstieg und Konfiguration
 
 ### Verändert die Aktivierung sofort WordPress?
 
-Die ausgelieferte Konfiguration aktiviert drei Website-Hinweise nur für Administratoren: Indexierung, Datenschutzseite und Impressum. Bereinigungen und verhaltensändernde Module bleiben aus, bis sie gewählt oder über ein Preset angewendet werden. Ein ausdrücklich konfiguriertes Startpreset ist die Ausnahme.
+Die ausgelieferte Konfiguration aktiviert drei Website-Hinweise nur für Administratoren und deaktiviert zufällige WordPress-Inhaltsweiterleitungen ab WordPress 7.2. Die Random-Abschaltung wirkt auch nach einem Update, wenn noch keine ausdrückliche Auswahl gespeichert ist. Sie lässt sich unter WordPress-Funktionen ausschalten. Die visuelle Parent-/Child-Kennzeichnung ist ebenfalls standardmäßig aktiv. Andere optionale Verhaltensänderungen bleiben aus, bis sie gewählt oder über ein Preset angewendet werden. Ein ausdrücklich konfiguriertes Startpreset kann diese Auswahl ändern.
 
 ### Wie funktionieren Presets und Importe?
 
@@ -235,3 +239,21 @@ Nein. Version 1.2.0 bietet nur Erklärungen, Konfigurationsvergleiche und Preset
 ### Was passiert, wenn Zurücksetzen nicht vollständig gelingt?
 
 Site Essentials meldet einen Fehler statt vollständigen Erfolg und benennt verbleibende Datenbereiche. Bereits entfernte Bereiche werden nicht automatisch wiederhergestellt. Den Fehler prüfen und das Zurücksetzen gegebenenfalls erneut durchführen; vorab exportieren. Medien und WordPress-Inhalte bleiben erhalten.
+
+## Inhalte und Core-Funktionen übersichtlich steuern
+
+Unter Dashboard die Option Widget zur Inhaltsübersicht anzeigen aktivieren, Inhaltstypen wählen, mit den Pfeilen ordnen und auf Inhalte und Vorlagen verteilen. Gezählt werden nur veröffentlichte Einträge; Anzahlen und Links berücksichtigen die Berechtigungen des jeweiligen Benutzers. Typen ohne native Liste und derzeit fehlende Typen entfallen in der Ausgabe; ihre gespeicherte Auswahl bleibt erhalten. Unter Admin-Oberfläche macht Inhaltstyp-Kennungen beim Export anzeigen gleichnamige Einträge unterscheidbar, ohne WXR-Exporte zu verändern. Unter WordPress-Funktionen ist Zufällige Inhaltsweiterleitungen deaktivieren standardmäßig aktiviert, auch nach einem Update ohne vorhandene Auswahl. Ausschalten lässt die Core-Funktion zu. Das Preset WordPress-Standardwerte lässt Random-Weiterleitungen zu; Site Essentials zurücksetzen stellt dagegen die SE-Standardabschaltung wieder her. Vor WordPress 7.2 bleibt die Auswahl gespeichert, ohne zu wirken. Wenn WordPress eine eigene detaillierte Übersetzungsliste anbietet, bleibt die SE-Vorschauauswahl erhalten und eine doppelte Ausgabe entfällt.
+
+## Netzwerkvorgaben, Export und Wartungszugriff
+
+### Wie schalte ich Random für ein ganzes Multisite-Netzwerk ab?
+
+Site Essentials netzwerkweit aktivieren, Netzwerkverwaltung → Einstellungen → Site Essentials öffnen, Zufällige Weiterleitungen überall deaktivieren wählen und speichern. Die SE-Sperre gilt dann für alle Websites dieses Netzwerks. Zulassen hebt andere Beschränkungen nicht auf.
+
+### Was umfasst die Anzahl beim Export?
+
+Die Anzahl gilt für den Inhaltstyp vor Exportfiltern und ohne automatische Entwürfe. Zugehörige Medien können zusätzlich exportiert werden. Die Anzahl ist keine Schätzung der XML-Dateigröße.
+
+### Können Rechtsseiten im Wartungsmodus erreichbar bleiben?
+
+Ja, optional. Veröffentlichte Datenschutz- und Impressumsseiten ohne Passwort zuordnen und die Wartungsausnahme aktivieren. SE zeigt deren unterstützten statischen Text mit Formatierungen separat an. Dynamische Shortcodes und Theme-Layouts werden nicht ausgeführt. Dies ist keine rechtliche Bewertung.

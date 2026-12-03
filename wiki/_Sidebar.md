@@ -1,10 +1,12 @@
 ## English
 
 - [Home](Home)
+- [Who it is for](Plugin-profile)
 - [Getting started](Getting-started)
 - [User guide](User-guide)
 - [All features at a glance](Features)
 - [Administration conveniences](Administration-conveniences)
+- [Comment conversations](Comment-conversations)
 - [Default avatar snippets](Default-avatar-snippets)
 - [Destination editor snippet](Alternative-destination-snippet)
 - [Dashboard overview and information](Dashboard)
@@ -17,17 +19,22 @@
 - [Website checks](Website-checks)
 - [Replace Falcon and Unbloater](Takeover)
 - [Deliberate choices](Deliberate-choices)
+- [Network policies](Network-policies)
+- [WordPress 7.2](WordPress-72)
 - [FAQ by topic](FAQ)
 - [Changelog](CHANGELOG)
 - [Help and security](Help-and-security)
 
+
 ## Deutsch
 
 - [Startseite](Home-de)
+- [Für wen es ist](Plugin-Profil)
 - [Erste Schritte](Erste-Schritte)
 - [Anleitung](Anleitung)
 - [Alle Funktionen im Überblick](Funktionen)
 - [Verwaltungshilfen](Verwaltungshilfen)
+- [Kommentar-Gespräche](Kommentar-Gespraeche)
 - [Standard-Avatar per Code](Standard-Avatar-Snippets)
 - [Beitragsziel-Editor per Snippet](Beitragsziel-Snippet)
 - [Dashboard-Überblick und Informationen](Dashboard-de)
@@ -40,6 +47,8 @@
 - [Website-Prüfungen](Website-Pruefungen)
 - [Falcon und Unbloater ersetzen](Uebernahmehilfe)
 - [Bewusste Entscheidungen](Bewusste-Entscheidungen)
+- [Netzwerkvorgaben](Netzwerkvorgaben)
+- [WordPress 7.2](WordPress-72-de)
 - [Fragen nach Themen](FAQ-de)
 - [Änderungsverlauf](CHANGELOG-de)
 - [Hilfe und Sicherheit](Hilfe-und-Sicherheit)

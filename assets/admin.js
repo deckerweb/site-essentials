@@ -3,19 +3,9 @@
  const config = window.siteEssentials;
  if (!config) return;
  const form = document.getElementById('se-settings');
- let opener = null;
- function openDialog(dialog, button) {
-  opener = button || document.activeElement;
-  dialog.hidden = false;
-  try { HTMLDialogElement.prototype.showModal.call(dialog); } catch (error) { dialog.hidden = true; throw error; }
- }
- document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', event => { try { openDialog(document.getElementById(button.dataset.dialog), button); event.preventDefault(); } catch (_) { /* Native links remain usable when opening fails. */ } }));
- document.querySelectorAll('.se-dialog').forEach(dialog => {
-  dialog.querySelector('.se-close').addEventListener('click', () => HTMLDialogElement.prototype.close.call(dialog));
-  dialog.addEventListener('click', event => { if (event.target === dialog && (event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right || event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom)) HTMLDialogElement.prototype.close.call(dialog); });
-  dialog.addEventListener('close', () => { dialog.hidden = true; if (opener && opener.isConnected) opener.focus(); });
- });
+ function openDialog(dialog, button) { window.siteEssentialsDialogs.open(dialog, button); }
  if (!form) return;
+ form.classList.add('se-interactive');
  // Scope the fixed action bar to this page's actual content width, including folded menus.
  const root = form.closest('.se-root'), saveBar = form.querySelector('.se-save');
  /** Keep actions aligned and reserve space; temporarily use normal flow for a keyboard. @returns {void} */
@@ -34,6 +24,7 @@
  window.visualViewport?.addEventListener('resize', placeSaveBar);
  if (window.MutationObserver) { new MutationObserver(placeSaveBar).observe(document.body, {attributes:true,attributeFilter:['class']}); }
  const fields = config.schema;
+ const networkLocked = key => Object.hasOwn(config.networkOverrides || {}, key);
  const panels = [...form.querySelectorAll('.se-panel')];
  const nav = [...form.querySelectorAll('[data-section]')];
  const status = document.getElementById('se-status');
@@ -50,6 +41,7 @@
   const exists = panels.some(panel => panel.id === 'se-' + id);
   if (!exists) id = 'overview';
   selectedSection = id;
+  form.elements.se_section.value = id;
   Object.keys(fields).forEach(key => { if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return; form.querySelector('[data-setting="' + key + '"]').hidden = false; });
   panels.forEach(panel => { panel.hidden = panel.id !== 'se-' + id; });
   syncAvatarColumn();
@@ -58,17 +50,17 @@
   if (focus) document.getElementById('se-title-' + id).focus();
  }
  nav.forEach(link => link.addEventListener('click', event => {
-  event.preventDefault(); search.value = ''; ruleFilter.value = 'all'; document.getElementById('se-search-status').textContent = ''; selectSection(link.dataset.section, true);
+  event.preventDefault(); if (savePending) return; search.value = ''; ruleFilter.value = 'all'; document.getElementById('se-search-status').textContent = ''; selectSection(link.dataset.section, true);
   history.replaceState(null, '', link.hash);
  }));
  selectSection(location.hash.replace('#se-', ''), location.hash.startsWith('#se-'));
  window.addEventListener('hashchange', () => { search.value = ''; ruleFilter.value = 'all'; selectSection(location.hash.replace('#se-', ''), true); });
- function canonical(value) {
-  if (Array.isArray(value)) return value.slice().sort();
-  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+ function canonical(value, context = '') {
+  if (Array.isArray(value)) return context.startsWith('content_widget_') ? value.slice() : value.slice().sort();
+  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key],key)]));
   return value;
  }
- function equal(a, b) { return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b)); }
+ function equal(a, b, key = '') { return JSON.stringify(canonical(a,key)) === JSON.stringify(canonical(b,key)); }
  function controls(key) { return [...form.querySelector('[data-setting="' + key + '"]').querySelectorAll('input,select')]; }
  function read() {
   const values = structuredClone(config.defaults);
@@ -81,7 +73,7 @@
    } else if (field.type === 'text' || field.type === 'int') {
     values[key] = field.type === 'int' ? Number(inputs[0].value) : inputs[0].value;
    } else if (field.type === 'list') {
-    values[key] = inputs.filter(input => input.type === 'hidden' || input.checked).map(input => input.value);
+    values[key] = [...new Set(inputs.filter(input => input.type === 'hidden' || input.checked).map(input => input.value))];
    } else {
     values[key] = {};
     inputs.forEach(input => {
@@ -172,7 +164,33 @@
  });
  const initial = read();
  window.siteEssentialsDraft = {has: () => dirty() || profileDirty() || editDirty() || Boolean(recovery)};
- function syncAvatarColumn() { const active = document.getElementById('se-field-local_avatars')?.checked; const card = form.querySelector('[data-setting="avatar_column"]'); if (card) card.hidden = card.hidden || !active; const standard = document.getElementById('se-default-avatar-panel'); if (standard) standard.hidden = !active || Boolean(config.avatarProvider); }
+ function syncAvatarColumn() { syncDependencies(); const active = document.getElementById('se-field-local_avatars')?.checked; const card = form.querySelector('[data-setting="avatar_column"]'); if (card) card.hidden = card.hidden || !active; const standard = document.getElementById('se-default-avatar-panel'); if (standard) standard.hidden = !active || Boolean(config.avatarProvider); }
+ function syncDependencies() {
+  const values = read();
+  const conditions = {target_types:values.targets, content_widget_types:values.content_widget, content_widget_templates:values.content_widget,
+   comment_conversations:!values.comments_disabled, conversation_team:!values.comments_disabled && values.comment_conversations, comment_autolinks:!values.comments_disabled, comment_types:!values.comments_disabled, hide_comments:!values.comments_disabled && values.comment_types.length>0,
+   comment_reply:!values.comments_disabled, self_pingbacks:!values.comments_disabled};
+  ['widgets','customizer','menus'].forEach(area => {conditions['access_'+area+'_roles'] = values['access_'+area+'_mode']===2;});
+  Object.entries(conditions).forEach(([key, visible]) => {const card=form.querySelector('[data-setting="'+key+'"]'); if(card) card.hidden = card.hidden || !visible;});
+  const commentNote=document.getElementById('se-comments-disabled-note'); if(commentNote) commentNote.hidden=!values.comments_disabled;
+  document.querySelectorAll('[data-se-maintenance-legal-only]').forEach(node=>{node.hidden=!document.getElementById('se-maintenance-legal')?.checked;});
+  const pageMode=document.getElementById('se-maintenance-mode')?.value==='page';
+  document.querySelectorAll('[data-se-maintenance-page-only]').forEach(node=>{node.hidden=!pageMode;});
+  form.querySelectorAll('.se-admin-subheading').forEach(heading=>{
+   let item=heading.nextElementSibling, visible=false;
+   while(item && !item.classList.contains('se-admin-subheading')) {if(!item.hidden) visible=true; item=item.nextElementSibling;}
+   heading.hidden=!visible;
+  });
+ }
+ form.addEventListener('click', event => {
+  const button=event.target.closest('[data-se-move]'); if(!button) return;
+  const row=button.closest('.se-ordered-choice'); let sibling=button.dataset.seMove==='up'?row.previousElementSibling:row.nextElementSibling;
+  while(sibling && !sibling.classList.contains('se-ordered-choice')) sibling=button.dataset.seMove==='up'?sibling.previousElementSibling:sibling.nextElementSibling;
+  if(!sibling?.classList.contains('se-ordered-choice')) return;
+  if(button.dataset.seMove==='up') sibling.before(row); else sibling.after(row);
+  button.focus(); dirty();
+ });
+ document.getElementById('se-maintenance-mode')?.addEventListener('change',syncDependencies);
  function dirty() {
   const changed = !equal(initial, read()) || Boolean(window.siteEssentialsAccessDirty?.());
   status.textContent = changed ? config.strings.unsaved : config.strings.saved;
@@ -186,9 +204,40 @@
  }
  form.addEventListener('input', dirty);
  form.addEventListener('change', dirty);
- form.addEventListener('submit', event => { if(!retainProfile()) { event.preventDefault(); return; } submitting = true; });
+ let savePending = false;
+ form.addEventListener('submit', async event => {
+  if(!retainProfile()) { event.preventDefault(); return; }
+  if (!window.fetch) { submitting = true; return; }
+  event.preventDefault();
+  if (savePending) return;
+  savePending = true;
+  const notice = document.getElementById('se-save-error');
+  notice.hidden = true; notice.replaceChildren();
+  document.querySelectorAll('.se-root > .notice-success').forEach(previous => previous.remove());
+  const controlsBeforeSave = [...form.elements].filter(control => 'disabled' in control).map(control => [control, control.disabled]);
+  const body = new FormData(form);
+  body.set('se_section', selectedSection); body.set('se_inline_save', '1');
+  controlsBeforeSave.forEach(([control]) => { control.disabled = true; });
+  status.textContent = config.strings.saving;
+  form.setAttribute('aria-busy', 'true');
+  try {
+   const response = await fetch(form.getAttribute('action'), {method:'POST', body, credentials:'same-origin'});
+   const result = await response.json();
+   if (response.ok && result.success && typeof result.data?.url === 'string') {
+    submitting = true; history.replaceState(null, '', result.data.url); location.reload(); return;
+   }
+   throw new Error(typeof result.data?.message === 'string' ? result.data.message : config.strings.saveError);
+  } catch (failure) {
+   const message = document.createElement('p');
+   message.textContent = failure instanceof SyntaxError || failure instanceof TypeError ? config.strings.saveError : (failure.message || config.strings.saveError);
+   notice.append(message); notice.hidden = false; notice.focus();
+   submitting = false;
+  } finally {
+   if (!submitting) { savePending = false; controlsBeforeSave.forEach(([control, disabled]) => { control.disabled = disabled; }); form.removeAttribute('aria-busy'); dirty(); }
+  }
+ });
  window.addEventListener('beforeunload', event => {
-  if (!submitting && (dirty() || profileDirty() || editDirty() || recovery)) { event.preventDefault(); event.returnValue = ''; }
+  if (!submitting && (savePending || dirty() || profileDirty() || editDirty() || recovery)) { event.preventDefault(); event.returnValue = ''; }
  });
  function write(key, value) {
   if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return;
@@ -197,10 +246,10 @@
   else if (field.type === 'text' || field.type === 'int') inputs[0].value = String(value);
   else {
    const fieldset = form.querySelector('[data-setting="' + key + '"] fieldset');
-   fieldset.querySelectorAll('input[type="hidden"]').forEach(input => input.remove());
+   fieldset.querySelectorAll('input[type="hidden"]:not([data-se-preserved-import])').forEach(input => input.remove());
    const represented = new Set();
    controls(key).forEach(input => {
-    if (field.type === 'list') { input.checked = value.includes(input.value); represented.add(input.value); }
+    if (field.type === 'list') { if (!input.disabled && input.type==='checkbox') input.checked = value.includes(input.value); represented.add(input.value); }
     else {
      const match = input.name.match(/^settings\[[^\]]+\]\[([^\]]+)\]$/);
      if (match) { represented.add(match[1]); input.value = String(value[match[1]] ?? (key === 'heartbeat_types' ? 0 : -1)); }
@@ -213,6 +262,7 @@
     hidden.name = field.type === 'list' ? 'settings[' + key + '][]' : 'settings[' + key + '][' + name + ']';
     fieldset.append(hidden);
    });
+   if (field.dynamic==='content_overview') { value.forEach(name=>{const input=controls(key).find(input=>input.value===name); if(input) fieldset.append(input.closest('.se-ordered-choice') || input);}); }
   }
  }
  function validate(values) {
@@ -240,7 +290,7 @@
   Object.entries(values).forEach(([key, value]) => {
    if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return;
    if (mode === 'apply' && key === 'login_language' && controls(key).some(input => input.disabled)) return;
-   if (equal(current[key], value)) return;
+   if (equal(current[key], value, key)) return;
    pending[key] = value;
    const label = document.createElement(mode === 'draft' ? 'div' : 'label'); label.className = 'se-diff';
    const check = document.createElement('input'); check.type = 'checkbox'; check.checked = true; check.dataset.key = key; check.hidden = mode === 'draft';
@@ -358,8 +408,8 @@
   let count = 0; const only = document.getElementById('se-compare-only-differences').checked;
   Object.entries(fields).forEach(([key, field]) => {
    if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return;
-   const differs = !equal(config.local[key], baseline[key]); if (differs) count++;
-   const locked = config.networkLocked && key === 'login_language';
+   const differs = !equal(config.local[key], baseline[key], key); if (differs) count++;
+   const locked = networkLocked(key);
    if (only && !differs && !locked) return;
    const row = document.createElement('tr');
    const local = config.local[key]; const effective = config.effective[key];
@@ -384,7 +434,7 @@
  }
  function ruleState(key, values) {
   const field = fields[key], local = values[key];
-  const effective = key === 'login_language' && config.networkLocked ? true : local;
+  const effective = networkLocked(key) ? config.networkOverrides[key] : local;
   const configured = typeof effective === 'boolean' ? effective : (field.type === 'int' ? !equal(effective, field.default) : typeof effective === 'string' ? effective.trim() !== '' : Object.keys(effective).length > 0);
   let code = '';
   if (configured) {
@@ -395,24 +445,30 @@
     if (config.targetProvider) code='target_provider';
    }
    if (/^access_(widgets|customizer|menus)_roles$/.test(key) && values[key.replace('_roles','_mode')]!==2) code='roles';
+   if (key==='tools_menu' && config.importerActive && effective.length===1 && effective[0]==='core_import') code='importer';
+   if (key==='translation_preview' && config.nativeTranslations) code='native_translations';
+   if (key==='disable_random' && !config.randomAvailable) code='random_version';
+   if (['content_widget_types','content_widget_templates'].includes(key) && !values.content_widget) code='widget_off';
    if (key==='file_editors' && config.multisite) code='single';
-   if (values.comments_disabled && ['comment_types','hide_comments','comment_reply','self_pingbacks'].includes(key)) code='comments';
+   if (values.comments_disabled && ['comment_conversations','conversation_team','comment_autolinks','comment_types','hide_comments','comment_reply','self_pingbacks'].includes(key)) code='comments';
+   if(key==='conversation_team' && !values.comment_conversations && !values.comments_disabled) code='conversations_off';
    if (key==='hide_comments' && !values.comment_types.length && !values.comments_disabled) code='comment_types';
    if (key==='footer' && values.footer_text.trim()) code='footer';
    if (['post_rename','post_plural','post_singular'].includes(key) && (!values.post_rename || !values.post_plural.trim() || !values.post_singular.trim())) code='names';
    if (field.dynamic && !['roles','feed_types','feed_taxonomies'].includes(field.dynamic) && ['list','map'].includes(field.type)) {
     const types=field.type==='list'?local:Object.keys(local);
-    if(types.length && !types.some(type=>config.availableTypes.includes(type))) code='types';
+    const available=field.dynamic==='content_overview'?config.contentOverviewTypes:config.availableTypes;
+    if(types.length && !types.some(type=>available.includes(type))) code='types';
     if(key==='classic_editor_types' && values.blog_admin && types.length && types.every(type=>type==='post')) code='blog';
    }
   }
   const reason=config.statusReasons[code] || '';
-  return {local,effective,active:Boolean(configured && !reason),dormant:Boolean(configured && reason),reason,source:key === 'login_language' && config.networkLocked ? config.strings.ruleNetwork : config.strings.ruleLocal,pending:!equal(local,config.local[key])};
+  return {local,effective,active:Boolean(configured && !reason),dormant:Boolean(configured && reason),reason,source:networkLocked(key) ? config.strings.ruleNetwork : config.strings.ruleLocal,pending:!equal(local,config.local[key],key)};
  }
  function ruleView() {
   const values = read(), baseline = {...config.defaults,...(config.presets[ruleReference.value]?.settings || {})}, query = search.value.trim().toLocaleLowerCase(), mode = ruleFilter.value;
   const all = Object.entries(fields).filter(([key]) => !['widgets_admin','customizer_admin','feed_links','update_emails'].includes(key) && !( !config.classicMenusAvailable && ['access_menus_mode','access_menus_roles','menu_fields','menu_bricks','menu_duplicate','menu_visibility'].includes(key) ) && !(['local_avatars','avatar_column'].includes(key) && config.avatarProvider)).map(([key,field]) => ({key,field,...ruleState(key,values)}));
-  const matches = all.filter(row => (row.field.label + ' ' + row.field.help).toLocaleLowerCase().includes(query) && (mode === 'all' || mode === 'active' && row.active || mode === 'different' && !equal(row.local,baseline[row.key]) || mode === 'saved-different' && !equal(config.local[row.key],baseline[row.key]) || mode === 'pending' && row.pending || mode === 'dormant' && row.dormant));
+  const matches = all.filter(row => (row.field.label + ' ' + row.field.help).toLocaleLowerCase().includes(query) && (mode === 'all' || mode === 'active' && row.active || mode === 'different' && !equal(row.local,baseline[row.key],row.key) || mode === 'saved-different' && !equal(config.local[row.key],baseline[row.key],row.key) || mode === 'pending' && row.pending || mode === 'dormant' && row.dormant));
   const keys = new Set(matches.map(row => row.key));
   Object.keys(fields).forEach(key => { if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return; form.querySelector('[data-setting="'+key+'"]').hidden = !keys.has(key); });
   form.querySelectorAll('.se-field-group').forEach(group => { group.hidden = group.dataset.unavailable === '1' || !group.querySelector('[data-setting]:not([hidden])'); });
@@ -474,7 +530,7 @@
  });
  const maintenancePage = document.getElementById('se-maintenance-page');
  const maintenanceEnabled = document.querySelector('[form="se-maintenance-form"][name="maintenance_enabled"]');
- const maintenanceSnapshot = () => JSON.stringify([maintenancePage?.value, maintenanceEnabled?.checked, document.getElementById('se-maintenance-mode')?.value]);
+ const maintenanceSnapshot = () => JSON.stringify([maintenancePage?.value, maintenanceEnabled?.checked, document.getElementById('se-maintenance-legal')?.checked, document.getElementById('se-maintenance-mode')?.value]);
  const maintenanceInitial = maintenanceSnapshot();
  let maintenanceSubmitting = false;
  const maintenanceDirty = () => maintenancePage && maintenanceSnapshot() !== maintenanceInitial;

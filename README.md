@@ -6,11 +6,13 @@
 
 ## About
 
-Your WordPress. Your settings. Site Essentials brings focused settings and practical tools together for a WordPress website that fits your needs. Simplify administration, control WordPress features and reuse proven configurations across websites. Built for everyday site care and client handover, with support for single installations and individual sites in a Multisite network.
+Site Essentials makes everyday work with WordPress easier. It brings useful tools together, clearly presents important website information, and helps you focus on the essentials of site management. You choose which features to use, saving steps and shaping the WordPress interface around the way you work.
 
-**1.2.0 · WordPress 7.1+ · PHP 8.2+**
+**1.3.0 · WordPress 7.1+ · PHP 8.2+**
 
 [Plugin website](https://deckerwebplugins.com/en/plugins/site-essentials/) · [Documentation](https://deckerweb.github.io/site-essentials/) · [FAQ by topic](FAQ.md)
+
+[Who it is for and how it helps](https://github.com/deckerweb/site-essentials/wiki/Plugin-profile)
 
 ## Contents
 
@@ -49,11 +51,28 @@ Your WordPress. Your settings. Site Essentials brings focused settings and pract
 
 [Browse features by task](https://github.com/deckerweb/site-essentials/wiki/Features), including requirements and limitations.
 
-![Review presets and choose your settings](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-overview-en.jpg)
+![Site Health dashboard with grouped status information](assets-github/screenshots/health-dashboard-en.png)
+
+## Content and core controls
+
+**Content overview:** Choose and order content types under Dashboard, with separate Content and Templates groups. The dedicated widget shows published counts and direct list links according to user permissions.
+
+**Export:** Technical keys and item counts distinguish content types with identical names. Counts apply before export filters; WXR export behavior remains unchanged.
+
+**WordPress 7.2:** Random content redirects are restricted by default. Turn off the SE restriction to allow them. Multisite supports explicit network policies. [Details and limits](https://github.com/deckerweb/site-essentials/wiki/WordPress-72).
+
+
+## Comment conversations
+
+Read and moderate questions and replies together under **Comments → Conversations**. The native WordPress list remains available for bulk actions. The feature is optional; each moderator chooses their own view.
+
+![Comment conversations with moderation actions](assets-github/screenshots/comment-conversations-en.png)
+
+[Usage and limits](https://github.com/deckerweb/site-essentials/wiki/Comment-conversations)
 
 ## Installation
 
-Upload the ZIP through Plugins → Add Plugin → Upload Plugin and activate it. Open Settings → Site Essentials. Choose a preset, review the changes and save all settings. No cleanup is enabled by default; three administrator-only website reminders are enabled.
+Upload the ZIP through Plugins → Add Plugin → Upload Plugin and activate it. Open Settings → Site Essentials. Choose a preset, review the changes and save all settings. Three administrator-only reminders and the WordPress 7.2 random-redirect restriction are enabled by default.
 
 ## Feature highlights
 
@@ -77,7 +96,7 @@ Design your maintenance page in the configured Block or Classic Editor. Visitors
 
 Identify reliable sources, choose individual checks and limit copied diagnostic reports. The optional Dashboard widget shows saved results with a timestamp and links to both health views. Disabling a check does not fix its cause.
 
-![Site Health at a glance](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-widget-en.jpg)
+![Site Health at a glance](assets-github/screenshots/health-dashboard-en.png)
 
 ### Local avatars instead of external Gravatar requests.
 
@@ -142,7 +161,7 @@ This does not promise full feature parity. Guided settings takeover applies spec
 
 ## Configuration
 
-Presets and configuration-file imports modify the draft, not the site. Save all settings applies that draft. The separate Falcon/Unbloater takeover saves explicitly selected settings after confirmation. Export downloads saved local settings, not unsaved changes. WordPress defaults can be reviewed as a preset. System behavior remains unchanged unless explicitly configured. Manual changes have an optional read-only review before saving. Preset names and notes are explicitly entered and included in exports; no site domains or user data are gathered automatically. Diagnostics omit preset notes and custom footer text. Clearing local data removes local avatar assignments, presets and rollback history while keeping neutral defaults to prevent startup presets from returning; network clearing releases only the current network policy.
+Presets and configuration-file imports modify the draft, not the site. Save all settings applies that draft. The separate Falcon/Unbloater takeover saves explicitly selected settings after confirmation. Export downloads saved local settings, not unsaved changes. WordPress defaults can be reviewed as a preset. Apart from the default WordPress 7.2 random-redirect restriction, behavior changes require an explicit selection. Manual changes have an optional read-only review before saving. Preset names and notes are explicitly entered and included in exports; no site domains or user data are gathered automatically. Diagnostics omit preset notes and custom footer text. Clearing local data removes local avatar assignments, presets and rollback history while keeping SE defaults, including the random-redirect restriction, to prevent startup presets from returning; network clearing releases only the current network policy.
 
 ## Behavior and limits
 
@@ -152,7 +171,9 @@ Template editing is blocked, but existing templates still render. jQuery Migrate
 
 ## Multisite
 
-Activate on one site or network-wide. Sites retain independent options, including sites created after activation. Network Admin → Settings → Site Essentials can hide the login language selector on every site or leave it to local settings. No other network policy is imposed.
+Activate on one site or network-wide. Sites retain independent settings. Network Admin → Settings → Site Essentials offers five independent login policies: hide the language selector, skip regular administrator email confirmation, use the site icon as logo, use the site name as logo text, and link the logo to the site. Each option can be inherited, enabled or disabled across this network. Local choices stay stored; each website supplies its own icon, name and link. Existing language-only policies are preserved.
+
+In addition, the network can govern the SE random-redirect restriction and core update-notice suppression. Enabling the random restriction disables native random redirects; disabling that SE option does not override restrictions from other plugins. Update notices are hidden only from users without core update permission. A separate checkbox enables IDs in Network Admin → Users, with copying and native numeric sorting; local user-list settings are unchanged. Clearing network policies releases all seven enforced choices and disables the network ID column.
 
 ## Preconfigured installation
 
@@ -170,7 +191,9 @@ Includes deckerweb Library 1.3.0 and deckerweb GitHub Release Updater 2.4.0, GPL
 
 ## Site Health and maintenance
 
-![Source labels on native WordPress checks](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-status-en.jpg)
+Optional published privacy/imprint text pages remain accessible during maintenance. The active official WordPress Importer keeps Tools → Import visible while preserving your hide choice.
+
+![Source labels on native WordPress checks](assets-github/screenshots/release120-health-status-en.jpg)
 
 - **Site Health:** Identify reliable origins, disable selected checks and omit selected information only from copied reports. Optional and transparent.
 - **Dashboard website overview:** Stored WordPress results, update notices, maintenance and indexing preferences, with timestamps and no live monitoring.
@@ -228,7 +251,7 @@ The key views already appear above alongside their features. More illustrated gu
 
 ### Does activation immediately change WordPress?
 
-The shipped configuration enables three administrator-only website reminders: indexing, privacy page and imprint. Cleanup and behavior-changing modules remain off until selected or a preset is applied. An explicitly configured startup preset is an exception.
+The shipped configuration enables three administrator-only website reminders and disables WordPress random content redirects on WordPress 7.2. The random restriction also applies after an update if no explicit choice was saved. You can turn it off under WordPress features. Visual parent/child theme labels are also enabled by default. Other optional behavior changes remain off until selected or a preset is applied. An explicitly configured startup preset can change these choices.
 
 ### How do presets and imports work?
 
@@ -248,7 +271,7 @@ Core avatar HTML and URLs use locally served profile images or a local placehold
 
 ### Does it support Multisite?
 
-Yes. Local activation, network activation, independent site settings and a network login-language policy are supported.
+Yes. Local/network activation and independent site settings are supported. The five login options have optional network-wide on/off policies; by default each site decides. Removing the policies releases the stored local choices.
 
 ### What happens when I uninstall it?
 
@@ -257,6 +280,35 @@ Own settings, named local presets, previous configuration and network policy rem
 [FAQ by topic](FAQ.md)
 
 ## Changelog
+
+### 1.3.0
+
+- **New:** Random content redirects are disabled by default on WordPress 7.2. A saved choice is preserved; turn off the SE restriction to allow the core feature.
+- **New:** Optional content overview widget with selectable, ordered content types, published counts and direct list links.
+- **New:** Optional technical content type keys and item counts on Tools → Export distinguish identical labels without changing the export.
+- **New:** Parent/child theme labels identify the active child theme and its required parent. Enabled by default; saved choices are preserved.
+- **New:** Optional comment conversations bring questions, replies and moderation together while keeping the native WordPress list available.
+- **New:** Optional use of the site icon as the logo on the standard WordPress login screen.
+- **New:** Optional published privacy and imprint pages remain accessible as formatted static text during maintenance.
+- **New:** Five independent network login policies use each website’s icon, name and logo target while preserving local settings.
+- **New:** Network policy to disable random redirects on every website or leave the choice to each website.
+- **New:** Network policy to hide core update notices from users without update permission. Notices for authorized users remain.
+- **New:** Optional user IDs with copying and numeric sorting in the network user list, independent of local user-list settings.
+- **Improved:** Site Health dashboard with grouped information, clear update counts and a permanently visible configuration icon.
+- **Improved:** More reliable identification of plugin sections in Site Health reports; ambiguous sources remain unmarked.
+- **Improved:** Network choices describe their actual effect instead of generic on/off states.
+- **Improved:** Related settings are grouped by purpose; hidden dependent controls retain their saved values.
+- **Improved:** PDF preview settings are grouped with the Media Library tools.
+- **Improved:** Documentation and changelog links appear in the left part of the admin footer.
+- **Fixed:** Import stays visible while the official WordPress Importer is active; the saved hide choice is retained.
+- **Fixed:** The maintenance notice uses a consistent page background in light and dark mode.
+- **Fixed:** Toolbar greeting controls support the WordPress 7.2 user menu without replacing native SVG icons.
+- **Fixed:** SE translation previews yield to the native detailed translation-update list when available.
+- **Fixed:** Video-upload checks no longer trigger PHP 8.5 deprecation warnings.
+- **Fixed:** Saving and validation errors keep the current settings section open; validation errors preserve unsaved inputs.
+- **Fixed:** Settings controls remain stable while saving and regain their previous availability after an error.
+- **Fixed:** System information includes the shared documentation and changelog footer.
+- **Fixed:** Reset confirmations accurately describe the Site Essentials defaults.
 
 ### 1.2.0 · 2026-11-10
 
@@ -311,10 +363,6 @@ Own settings, named local presets, previous configuration and network policy rem
 - **New:** Optional comment shutdown, local avatars, appearance access, media tools and alternative post destinations.
 - **Improved:** Local avatars defer to a compatible active provider; controls and profile forms are hidden while saved settings and assignments are retained.
 - **Fixed:** Update packages are checked against the plugin identity, offered version and WordPress/PHP requirements before replacement.
-
-### 0.1.0–0.8.0 · 2026-10-09–2026-10-12
-
-- **Misc:** Core controls, administration layout, permissions and Multisite support developed and refined.
 
 ## Project
 

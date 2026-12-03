@@ -14,7 +14,7 @@ Unter **Einstellungen → Site Essentials → Website-Zustand** die Herkunftsken
 
 ![Core- und Plugin-Bereiche im technischen Bericht](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-report-de.jpg)
 
-Der Abgleich nutzt registrierte Prüfungen und lokale WordPress-Metadaten. Ein Plugin-Titel allein genügt nicht: Titel, technischer Abschnittsname und ein eindeutig zuordenbares aktives Plugin müssen zusammenpassen. Es werden keine externen Zuordnungsdienste aufgerufen.
+Der Abgleich nutzt registrierte Prüfungen und lokale WordPress-Metadaten. Bei Berichten werden eindeutige Namen und technische Abschnittsschlüssel mit aktiven Plugins abgeglichen. Abweichende Titel oder Kurzschlüssel lassen sich zuordnen, wenn zusätzlich ein registrierter Berichts-Callback aus dem passenden Plugin-Ordner stammt. Mehrdeutige Zuordnungen bleiben ungekennzeichnet. Das gilt auch für netzwerkweit aktive Plugins. Es werden keine externen Zuordnungsdienste aufgerufen.
 
 ## 2. Prüfungen gezielt verwalten
 

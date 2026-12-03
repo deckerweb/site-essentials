@@ -25,3 +25,7 @@ Die Aufnahme zeigt fünf tatsächlich anstehende Pakete einer neutralen Testwebs
 Der native Button **Übersetzungen aktualisieren** aktualisiert die von WordPress vorgesehenen Pakete gemeinsam. Site Essentials bietet keine Einzelauswahl und ändert keine automatischen Updates.
 
 [Website-Zustand](Website-Zustand) · [Dashboard-Überblick](Dashboard-de)
+
+## WordPress 7.2
+
+Eine native detaillierte Übersetzungsliste hat Vorrang. SE zeigt dann keine zusätzliche Liste an; die SE-Auswahl bleibt gespeichert.

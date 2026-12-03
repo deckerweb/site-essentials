@@ -53,7 +53,8 @@ final class Admin {
  public function assets( string $hook ): void {
   if ( ! in_array( $hook, array( 'settings_page_site-essentials', 'settings_page_site-essentials-network' ), true ) ) { return; }
   wp_enqueue_style( 'site-essentials-admin', plugins_url( 'assets/admin.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION );
-  wp_enqueue_script( 'site-essentials-admin', plugins_url( 'assets/admin.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION, true );
+  wp_enqueue_script( 'site-essentials-dialogs', plugins_url( 'assets/dialogs.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION, true );
+  wp_enqueue_script( 'site-essentials-admin', plugins_url( 'assets/admin.js', SITE_ESSENTIALS_FILE ), array( 'site-essentials-dialogs' ), SITE_ESSENTIALS_ASSET_VERSION, true );
   if ( 'settings_page_site-essentials' === $hook ) {
    wp_enqueue_script( 'site-essentials-access', plugins_url( 'assets/access.js', SITE_ESSENTIALS_FILE ), array( 'site-essentials-admin' ), SITE_ESSENTIALS_VERSION, true );
    wp_localize_script( 'site-essentials-access', 'siteEssentialsAccess', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( self::nonce_action( 'site_essentials_access_search' ) ), 'searching' => __( 'Searching site users…', 'site-essentials' ), 'empty' => __( 'No matching site users found.', 'site-essentials' ), 'failed' => __( 'User lookup failed. Try again.', 'site-essentials' ), 'short' => __( 'Enter at least two characters.', 'site-essentials' ) ) );
@@ -74,7 +75,7 @@ final class Admin {
    ) ) );
   }
   wp_localize_script( 'site-essentials-admin', 'siteEssentials', array(
-   'profileStorageKey' => 'site-essentials-profile-' . get_current_blog_id() . '-' . wp_create_nonce( 'site_essentials_profile_draft' ), 'previous' => null === Settings::previous() ? null : Settings::portable( Settings::previous() ), 'reportUrl' => admin_url( 'admin-ajax.php' ), 'reportNonce' => wp_create_nonce( self::nonce_action( 'site_essentials_diagnostic' ) ), 'schema' => Schema::fields(), 'multisite' => is_multisite(), 'availableTypes' => array_values( get_post_types() ), 'groups' => Schema::groups(), 'defaults' => Settings::portable( Schema::defaults() ), 'presets' => Presets::portable(), 'local' => Settings::portable( Settings::local() ), 'effective' => Settings::portable( Settings::effective() ), 'availableTargetTypes' => array_values( array_diff( get_post_types( array( 'public' => true, 'show_ui' => true ) ), array( 'attachment', 'revision', 'nav_menu_item' ) ) ), 'targetProvider' => AlternativeTargets::provider(), 'avatarProvider' => Avatars::external_provider(), 'statusReasons' => RuleStatus::reasons(), 'basProvider' => Essentials110::bas_provider(), 'classicMenusAvailable' => Menus110::available(), 'feedTypesAvailable' => array_keys( get_post_types( array( 'public' => true ) ) ), 'feedTaxonomiesAvailable' => array_keys( get_taxonomies( array( 'public' => true ) ) ), 'networkLocked' => Settings::language_locked(),
+   'profileStorageKey' => 'site-essentials-profile-' . get_current_blog_id() . '-' . wp_create_nonce( 'site_essentials_profile_draft' ), 'previous' => null === Settings::previous() ? null : Settings::portable( Settings::previous() ), 'reportUrl' => admin_url( 'admin-ajax.php' ), 'reportNonce' => wp_create_nonce( self::nonce_action( 'site_essentials_diagnostic' ) ), 'schema' => Schema::fields(), 'multisite' => is_multisite(), 'availableTypes' => array_values( get_post_types() ), 'contentOverviewTypes' => array_keys( ContentOverview::types() ), 'groups' => Schema::groups(), 'defaults' => Settings::portable( Schema::defaults() ), 'presets' => Presets::portable(), 'local' => Settings::portable( Settings::local() ), 'effective' => Settings::portable( Settings::effective() ), 'availableTargetTypes' => array_values( array_diff( get_post_types( array( 'public' => true, 'show_ui' => true ) ), array( 'attachment', 'revision', 'nav_menu_item' ) ) ), 'targetProvider' => AlternativeTargets::provider(), 'avatarProvider' => Avatars::external_provider(), 'importerActive' => Runtime::importer_active(), 'statusReasons' => RuleStatus::reasons(), 'basProvider' => Essentials110::bas_provider(), 'classicMenusAvailable' => Menus110::available(), 'randomAvailable' => function_exists( 'wp_is_random_content_redirect_enabled' ), 'nativeTranslations' => Features130::native_translations(), 'feedTypesAvailable' => array_keys( get_post_types( array( 'public' => true ) ) ), 'feedTaxonomiesAvailable' => array_keys( get_taxonomies( array( 'public' => true ) ) ), 'networkOverrides' => Settings::network_overrides(),
    'strings' => array(
     /* translators: ruleCounts: %1$d active rules, %2$d stored inactive rules, %3$d unsaved changes. ruleMatches: %d matching settings. */
     'ruleTargetOff' => __( 'Alternative destination processing is disabled or has no public content types.', 'site-essentials' ), 'ruleTargetProvider' => __( 'Page Links To manages destinations. Your choice is retained.', 'site-essentials' ), 'ruleActive' => __( 'Active', 'site-essentials' ), 'ruleOff' => __( 'Off or neutral', 'site-essentials' ), 'ruleDormant' => __( 'Saved; currently without effect', 'site-essentials' ), 'ruleNetwork' => __( 'Network policy', 'site-essentials' ), 'ruleLocal' => __( 'Local setting', 'site-essentials' ), 'ruleSingle' => __( 'Single-site only', 'site-essentials' ), 'ruleComments' => __( 'Overridden by complete comment shutdown', 'site-essentials' ), 'ruleNames' => __( 'Requires enabled renaming and both names', 'site-essentials' ), 'ruleTypes' => __( 'Selected content types are currently unavailable', 'site-essentials' ), 'ruleFooter' => __( 'Custom footer text takes priority', 'site-essentials' ), 'ruleCommentTypes' => __( 'Requires selected comment content types', 'site-essentials' ), 'ruleBlog' => __( 'Native post management is disabled', 'site-essentials' ), 'ruleCounts' => __( '%1$d active · %2$d stored but not applied · %3$d unsaved changes', 'site-essentials' ), 'ruleMatches' => __( '%d matching settings', 'site-essentials' ), 'ruleSaved' => __( 'Saved', 'site-essentials' ), 'ruleDraft' => __( 'Draft', 'site-essentials' ), 'ruleJump' => __( 'Open setting', 'site-essentials' ),
@@ -92,7 +93,7 @@ final class Admin {
     'saveMaintenanceFirst' => __( 'Save or undo your unsaved maintenance changes before using another action.', 'site-essentials' ),
     'resultsCopied' => __( 'Results copied.', 'site-essentials' ), 'resultsCopyFallback' => __( 'Results selected. Copy them manually.', 'site-essentials' ), 'saveBeforeOperation' => __( 'Save or discard your unsaved configuration changes before using this separate action.', 'site-essentials' ),
     'addressCopied' => __( 'Address copied.', 'site-essentials' ), 'addressCopyFallback' => __( 'Address selected. Copy it manually.', 'site-essentials' ),
-    'copySuccess' => __( 'Report copied.', 'site-essentials' ), 'reportError' => __( 'The report could not be loaded. Reload the page and try again.', 'site-essentials' ), 'copyFallback' => __( 'Select and copy the report text manually.', 'site-essentials' ),
+    'copySuccess' => __( 'Report copied.', 'site-essentials' ), 'reportError' => __( 'The report could not be loaded. Reload the page and try again.', 'site-essentials' ), 'saving' => __( 'Saving settings…', 'site-essentials' ), 'saveError' => __( 'The save result could not be confirmed. Reload the page to check the saved settings.', 'site-essentials' ), 'copyFallback' => __( 'Select and copy the report text manually.', 'site-essentials' ),
     'searchNone' => __( 'No settings match this search.', 'site-essentials' ),
     'presetSaved' => __( 'Saved site settings only; save your draft first.', 'site-essentials' ),
     'removePreset' => __( 'Remove this preset? Site settings will stay unchanged.', 'site-essentials' ),
@@ -127,41 +128,68 @@ final class Admin {
  /** Reject stale browser forms before replacing settings changed elsewhere. @return void */
  private function check_revision(): void {
   $revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? wp_unslash( $_POST['revision'] ) : '';
-  if ( ! hash_equals( hash( 'sha256', wp_json_encode( Settings::local() ) ), $revision ) ) { wp_die( esc_html__( 'Settings changed in another session. Reload this page before saving.', 'site-essentials' ), '', array( 'response' => 409 ) ); }
+  if ( ! hash_equals( hash( 'sha256', wp_json_encode( Settings::local() ) ), $revision ) ) { $this->save_error( __( 'Settings changed in another session. Reload this page before saving.', 'site-essentials' ), 409 ); }
+ }
+ /** Whether this is the enhanced main settings save, never another operation.
+  * @return bool Whether a JSON response was explicitly requested.
+  */
+ private function inline_save(): bool {
+  return isset( $_POST['action'], $_POST['se_inline_save'] ) && 'site_essentials_save' === $_POST['action'] && '1' === $_POST['se_inline_save'];
+ }
+ /** Keep correctable errors in the current browser form without saving invalid values.
+  * @param string $message Plain error message.
+  * @param int $status HTTP error status.
+  * @return never
+  */
+ private function save_error( string $message, int $status ): never {
+  if ( $this->inline_save() ) { wp_send_json_error( array( 'message' => $message ), absint( $status ) ); }
+  wp_die( esc_html( $message ), '', array( 'response' => absint( $status ), 'back_link' => true ) );
+ }
+ /** Validate the local navigation target; never accept a submitted redirect URL.
+  * @return string Known settings section, or the overview fallback.
+  */
+ private function save_section(): string {
+  $section = isset( $_POST['se_section'] ) && is_string( $_POST['se_section'] ) ? sanitize_key( wp_unslash( $_POST['se_section'] ) ) : '';
+  return array_key_exists( $section, Schema::groups() ) ? $section : 'overview';
  }
  /** Validate the submitted form and save only known local settings. @return void */
  public function save(): void {
   $this->authorize( 'site_essentials_save' ); $this->check_revision();
-  if ( isset( $_POST['exceptions_revision'] ) && '1' !== ( $_POST['se_form_complete'] ?? null ) ) { wp_die( esc_html__( 'The settings form was incomplete. Increase the input limit or reduce the selected entries, then retry.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+  if ( isset( $_POST['exceptions_revision'] ) && '1' !== ( $_POST['se_form_complete'] ?? null ) ) { $this->save_error( __( 'The settings form was incomplete. Increase the input limit or reduce the selected entries, then retry.', 'site-essentials' ), 400 ); }
   $input = isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
   foreach ( array( 'widgets', 'customizer' ) as $area ) { if ( isset( $input[ 'access_' . $area . '_mode' ] ) && is_scalar( $input[ 'access_' . $area . '_mode' ] ) ) { $input[ $area . '_admin' ] = '1' === (string) $input[ 'access_' . $area . '_mode' ]; } }
-  if ( isset( $_POST['exceptions'] ) && ! is_array( $_POST['exceptions'] ) ) { wp_die( esc_html__( 'Use valid personal access exceptions.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+  if ( isset( $_POST['exceptions'] ) && ! is_array( $_POST['exceptions'] ) ) { $this->save_error( __( 'Use valid personal access exceptions.', 'site-essentials' ), 400 ); }
   $exceptions = isset( $_POST['exceptions'] ) && is_array( $_POST['exceptions'] ) ? wp_unslash( $_POST['exceptions'] ) : null;
   $old_personal = get_option( Access::OPTION, false );
   $personal = Access::exceptions();
   if ( null !== $exceptions ) {
    $revision = $_POST['exceptions_revision'] ?? '';
-   if ( ! is_string( $revision ) || ! hash_equals( Access::revision(), wp_unslash( $revision ) ) ) { wp_die( esc_html__( 'Personal exceptions changed elsewhere. Reload before saving.', 'site-essentials' ), '', array( 'response' => 409 ) ); }
-   if ( array_diff( array_keys( $exceptions ), array( 'widgets', 'customizer', 'menus' ) ) ) { wp_die( esc_html__( 'Use valid personal access exceptions.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+   if ( ! is_string( $revision ) || ! hash_equals( Access::revision(), wp_unslash( $revision ) ) ) { $this->save_error( __( 'Personal exceptions changed elsewhere. Reload before saving.', 'site-essentials' ), 409 ); }
+   if ( array_diff( array_keys( $exceptions ), array( 'widgets', 'customizer', 'menus' ) ) ) { $this->save_error( __( 'Use valid personal access exceptions.', 'site-essentials' ), 400 ); }
    foreach ( array( 'widgets', 'customizer', 'menus' ) as $area ) {
-    if ( ! is_array( $exceptions[ $area ] ?? null ) ) { wp_die( esc_html__( 'Use valid personal access exceptions.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+    if ( ! is_array( $exceptions[ $area ] ?? null ) ) { $this->save_error( __( 'Use valid personal access exceptions.', 'site-essentials' ), 400 ); }
     $personal[ $area ] = Access::validate_users( $exceptions[ $area ] );
-    if ( is_wp_error( $personal[ $area ] ) ) { wp_die( esc_html( $personal[ $area ]->get_error_message() ), '', array( 'response' => 400 ) ); }
+    if ( is_wp_error( $personal[ $area ] ) ) { $this->save_error( $personal[ $area ]->get_error_message(), 400 ); }
    }
   }
   $clean = Settings::validate( $input );
-  if ( is_wp_error( $clean ) ) { wp_die( esc_html( $clean->get_error_message() ), '', array( 'response' => 400 ) ); }
+  if ( is_wp_error( $clean ) ) { $this->save_error( $clean->get_error_message(), 400 ); }
   $values = array_replace( Schema::defaults(), $clean );
-  if ( Settings::language_locked() ) { $values['login_language'] = Settings::local()['login_language']; }
+  // Preserve the disabled Import choice, including stale clients and preset submissions.
+  if ( Runtime::importer_active() ) {
+   $values['tools_menu'] = array_values( array_diff( $values['tools_menu'], array( 'core_import' ) ) );
+   if ( in_array( 'core_import', Settings::local()['tools_menu'], true ) ) { $values['tools_menu'][] = 'core_import'; }
+  }
+  foreach ( Settings::network_overrides() as $key => $forced ) { $values[ $key ] = Settings::local()[ $key ]; }
   // Hidden avatar controls must not be reset by unrelated saves or a stale client.
   if ( Avatars::external_provider() || ! array_key_exists( 'local_avatars', $input ) ) { $values['local_avatars'] = Settings::local()['local_avatars']; }
   $old_settings = get_option( Settings::OPTION, false ); $old_previous = get_option( Settings::PREVIOUS, false );
-  if ( ! Settings::save( $values ) ) { wp_die( esc_html__( 'Settings could not be saved. Your previous configuration is retained.', 'site-essentials' ), '', array( 'response' => 500 ) ); }
+  if ( ! Settings::save( $values ) ) { $this->save_error( __( 'Settings could not be saved. Your previous configuration is retained.', 'site-essentials' ), 500 ); }
   if ( null !== $exceptions ) {
    update_option( Access::OPTION, $personal, false );
    if ( get_option( Access::OPTION ) !== $personal ) {
     foreach ( array( Settings::OPTION => $old_settings, Settings::PREVIOUS => $old_previous, Access::OPTION => $old_personal ) as $option => $old ) { false === $old ? delete_option( $option ) : update_option( $option, $old, false ); }
-    wp_die( esc_html__( 'Personal exceptions could not be saved. Reload to verify the retained configuration.', 'site-essentials' ), '', array( 'response' => 500 ) );
+    $this->save_error( __( 'Personal exceptions could not be saved. Reload to verify the retained configuration.', 'site-essentials' ), 500 );
    }
   }
   $this->redirect( 'saved' );
@@ -183,14 +211,24 @@ final class Admin {
  }
  /** Change the network login policy without touching any local settings. @return void */
  public function network_save(): void {
-  $this->authorize( 'site_essentials_network', true );
+  // Keep the native authorization boundary beside the network form inputs.
+  if ( ! current_user_can( 'manage_network_options' ) ) { wp_die( esc_html__( 'You do not have permission to change these settings.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
+  if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) { wp_die( esc_html__( 'Use the settings form to perform this action.', 'site-essentials' ), '', array( 'response' => 405 ) ); }
+  if ( ! is_string( $_REQUEST['_wpnonce'] ?? null ) ) { wp_die( esc_html__( 'The request could not be verified. Reload the page and try again.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
+  check_admin_referer( self::nonce_action( 'site_essentials_network', true ) );
+  WriteLock::require_lock();
   if ( ! Settings::network_active() ) { wp_die( esc_html__( 'Network activation is required for network policies.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
-  $mode = isset( $_POST['language_policy'] ) && is_string( $_POST['language_policy'] ) ? wp_unslash( $_POST['language_policy'] ) : '';
-  if ( ! in_array( $mode, array( 'inherit', 'hide' ), true ) ) { wp_die( esc_html__( 'Invalid network policy.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
+  $policy = isset( $_POST['login_policy'] ) && is_array( $_POST['login_policy'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['login_policy'] ) ) : array();
+  $valid = count( $policy ) === count( Settings::network_keys() ) && ! array_diff( array_keys( $policy ), Settings::network_keys() );
+  foreach ( Settings::network_keys() as $key ) { if ( ! in_array( $policy[ $key ] ?? null, array( 'inherit', 'enable', 'disable' ), true ) ) { $valid = false; } }
+  $ids = isset( $_POST['network_user_ids'] ) ? ( is_string( $_POST['network_user_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['network_user_ids'] ) ) : '' ) : '0';
+  if ( ! is_string( $ids ) || ! in_array( $ids, array( '0', '1' ), true ) ) { $valid = false; }
+  if ( ! $valid ) { wp_die( esc_html__( 'Invalid network policy.', 'site-essentials' ), '', array( 'response' => 400 ) ); }
   $revision = $_POST['policy_revision'] ?? '';
   if ( ! is_string( $revision ) || ! hash_equals( hash( 'sha256', wp_json_encode( get_site_option( Settings::NETWORK, 'inherit' ) ) ), wp_unslash( $revision ) ) ) { wp_die( esc_html__( 'Network policy changed. Reload before changing it.', 'site-essentials' ), '', array( 'response' => 409 ) ); }
-  update_site_option( Settings::NETWORK, $mode );
-  if ( get_site_option( Settings::NETWORK ) !== $mode ) { wp_die( esc_html__( 'Network policy could not be saved.', 'site-essentials' ), '', array( 'response' => 500 ) ); }
+  $policy['network_user_ids'] = '1' === $ids;
+  update_site_option( Settings::NETWORK, $policy );
+  if ( get_site_option( Settings::NETWORK ) !== $policy ) { wp_die( esc_html__( 'Network policy could not be saved.', 'site-essentials' ), '', array( 'response' => 500 ) ); }
   $this->redirect( 'saved', true );
  }
  /** Redirect after a mutation to avoid duplicate submissions/notices.
@@ -204,13 +242,18 @@ final class Admin {
   // This receipt binds tab-draft acknowledgement to a successful POST; it grants no permission.
   $receipt = isset( $_POST['draft_receipt'] ) && is_string( $_POST['draft_receipt'] ) ? wp_unslash( $_POST['draft_receipt'] ) : '';
   if ( in_array( $result, array( 'preset_saved', 'preset_edited' ), true ) && preg_match( '/^[a-f0-9]{32}$/D', $receipt ) ) { $args['se_receipt'] = $receipt; }
-  wp_safe_redirect( add_query_arg( $args, $url ) ); exit;
+  $target = add_query_arg( $args, $url );
+  if ( 'saved' === $result && ! $network ) {
+   $target .= '#se-' . $this->save_section();
+   if ( $this->inline_save() ) { wp_send_json_success( array( 'url' => $target ) ); }
+  }
+  wp_safe_redirect( $target ); exit;
  }
  /** Render the header and exactly one plugin action result. @return void */
  private function header(): void {
   echo '<header class="se-header"><img class="se-brand-icon" src="' . esc_url( plugins_url( 'assets/images/icon.svg', SITE_ESSENTIALS_FILE ) ) . '" width="56" height="56" alt="" aria-hidden="true"><div><h1>Site Essentials <small>' . esc_html( SITE_ESSENTIALS_VERSION ) . '</small></h1><p>' . esc_html__( 'Your WordPress. Your settings.', 'site-essentials' ) . '</p></div></header><hr class="wp-header-end">';
   $code = isset( $_GET['se_result'] ) && is_string( $_GET['se_result'] ) ? sanitize_key( wp_unslash( $_GET['se_result'] ) ) : '';
-  $messages = array( 'widget_saved' => __( 'Dashboard information saved.', 'site-essentials' ), 'widget_imported' => __( 'Widget title and text imported. Visibility is unchanged.', 'site-essentials' ), 'default_avatar_saved' => __( 'Default avatar saved for this site.', 'site-essentials' ), 'saved' => __( 'Settings saved.', 'site-essentials' ), 'restore_failed' => __( 'The previous configuration could not be restored. Reload to check the saved state.', 'site-essentials' ), 'restored' => __( 'Previous configuration restored.', 'site-essentials' ), 'no_snapshot' => __( 'No previous configuration is available.', 'site-essentials' ), 'preset_saved' => __( 'Custom preset saved. Site settings are unchanged.', 'site-essentials' ), 'preset_edited' => __( 'Preset name and note updated. Site settings are unchanged.', 'site-essentials' ), 'collection_imported' => __( 'Selected preset copies imported. Active settings are unchanged.', 'site-essentials' ), 'preset_removed' => __( 'Custom preset removed. Site settings are unchanged.', 'site-essentials' ), 'local_cleared' => __( 'Local data cleared. WordPress defaults are active; network policy is unchanged.', 'site-essentials' ), 'access_saved' => __( 'Personal access exceptions saved. Portable role settings are unchanged.', 'site-essentials' ), 'network_cleared' => __( 'Network policy cleared. Each site keeps its local configuration.', 'site-essentials' ) );
+  $messages = array( 'widget_saved' => __( 'Dashboard information saved.', 'site-essentials' ), 'widget_imported' => __( 'Widget title and text imported. Visibility is unchanged.', 'site-essentials' ), 'default_avatar_saved' => __( 'Default avatar saved for this site.', 'site-essentials' ), 'saved' => __( 'Settings saved.', 'site-essentials' ), 'restore_failed' => __( 'The previous configuration could not be restored. Reload to check the saved state.', 'site-essentials' ), 'restored' => __( 'Previous configuration restored.', 'site-essentials' ), 'no_snapshot' => __( 'No previous configuration is available.', 'site-essentials' ), 'preset_saved' => __( 'Custom preset saved. Site settings are unchanged.', 'site-essentials' ), 'preset_edited' => __( 'Preset name and note updated. Site settings are unchanged.', 'site-essentials' ), 'collection_imported' => __( 'Selected preset copies imported. Active settings are unchanged.', 'site-essentials' ), 'preset_removed' => __( 'Custom preset removed. Site settings are unchanged.', 'site-essentials' ), 'local_cleared' => __( 'Site Essentials reset to its defaults. Network policy is unchanged.', 'site-essentials' ), 'access_saved' => __( 'Personal access exceptions saved. Portable role settings are unchanged.', 'site-essentials' ), 'network_cleared' => __( 'Network policies cleared. Each site keeps its local configuration.', 'site-essentials' ) );
   if ( isset( $messages[ $code ] ) ) { echo '<div class="notice inline notice-' . ( 'restore_failed' === $code ? 'error' : ( 'no_snapshot' === $code ? 'warning' : 'success' ) ) . '"><p>' . esc_html( $messages[ $code ] ) . '</p></div>'; }
  }
  /** Render all local controls in one progressively enhanced form. @return void */
@@ -220,9 +263,10 @@ final class Admin {
   if ( Avatars::external_provider() ) { unset( $groups['avatars'] ); }
   echo '<div class="wrap se-root">'; $this->header();
   if ( Avatars::external_provider() ) { echo '<p class="se-provider-note">' . esc_html( RuleStatus::reasons()['avatars'] ) . '</p>'; }
+  echo '<div id="se-save-error" class="notice inline notice-error" role="alert" tabindex="-1" hidden></div>';
   echo '<form id="se-settings" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
   wp_nonce_field( self::nonce_action( 'site_essentials_save' ) );
-  echo '<input type="hidden" name="exceptions_revision" value="' . esc_attr( Access::revision() ) . '"><input type="hidden" name="action" value="site_essentials_save"><input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', wp_json_encode( $local ) ) ) . '">';
+  echo '<input type="hidden" name="se_section" value="overview"><input type="hidden" name="exceptions_revision" value="' . esc_attr( Access::revision() ) . '"><input type="hidden" name="action" value="site_essentials_save"><input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', wp_json_encode( $local ) ) ) . '">';
   echo '<div class="se-layout"><nav class="se-nav" aria-label="' . esc_attr__( 'Settings sections', 'site-essentials' ) . '">';
   echo '<h3 class="se-nav-heading">' . esc_html__( 'View and filters', 'site-essentials' ) . '</h3>';
   echo '<label for="se-search">' . esc_html__( 'Search settings', 'site-essentials' ) . '</label><input type="search" id="se-search" autocomplete="off" placeholder="' . esc_attr__( 'Search settings…', 'site-essentials' ) . '"><p id="se-search-status" role="status"></p>';
@@ -237,16 +281,21 @@ final class Admin {
    if ( 'overview' === $group ) { $this->overview(); }
    elseif ( 'maintenance' === $group ) { Maintenance::panel(); }
    elseif ( 'reports' === $group ) { $this->reports(); }
-   elseif ( 'avatars' === $group ) { foreach ( array( 'local_avatars', 'avatar_column' ) as $key ) { $this->field( $key, Schema::fields()[ $key ], $local[ $key ] ); } DefaultAvatar::panel(); echo '<p><a href="' . esc_url( admin_url( 'profile.php' ) ) . '">' . esc_html__( 'Assign an avatar in my profile', 'site-essentials' ) . '</a></p>'; }
+   elseif ( 'avatars' === $group ) { foreach ( array( 'local_avatars', 'avatar_column' ) as $key ) { $this->field( $key, Schema::fields()[ $key ], $local[ $key ] ); } DefaultAvatar::panel(); echo '<p><a href="' . esc_url( admin_url( 'profile.php' ) ) . '">' . esc_html__( 'Open my profile (avatar controls require enabled local avatars)', 'site-essentials' ) . '</a></p>'; }
    elseif ( 'data' === $group ) { $this->data_controls(); echo '<p>' . esc_html__( 'Content destinations remain stored when site configuration is cleared; change them in the content editor.', 'site-essentials' ) . '</p>'; }
    elseif ( 'collections' === $group ) { $this->collections(); }
    elseif ( 'transfer' === $group ) { $this->transfer(); }
    elseif ( 'media' === $group ) {
-    foreach ( array( 'media_size', 'media_size_sort', 'media_types', 'video_uploads', 'storage_diagnosis', 'media_trash_help', 'image_variants', 'upload_lowercase' ) as $key ) { $this->field( $key, Schema::fields()[ $key ], $local[ $key ] ); }
+    foreach ( array( 'media_size', 'media_size_sort', 'media_types', 'video_uploads', 'storage_diagnosis', 'media_trash_help', 'image_variants', 'pdf_previews', 'upload_lowercase' ) as $key ) { $this->field( $key, Schema::fields()[ $key ], $local[ $key ] ); }
    }
-   else { foreach ( Schema::fields() as $key => $field ) {
-    if ( $field['group'] !== $group || in_array( $key, array( 'menu_duplicate', 'menu_visibility', 'menu_fields', 'feed_comments', 'feed_terms', 'feed_authors', 'feed_search', 'feed_types', 'feed_taxonomies', 'update_email_plugins', 'update_email_themes', 'post_plural', 'post_singular', 'heartbeat_admin', 'heartbeat_editor', 'heartbeat_types', 'revision_types', 'classic_widgets', 'core_widgets', 'access_widgets_mode', 'access_widgets_roles', 'access_customizer_roles', 'access_menus_roles', 'menu_bricks', 'target_types' ), true ) ) { continue; }
-    if ( 'feed_blog' === $key ) { $this->grouped_fields( 'feed_references', __( 'Hide feed references in the page source', 'site-essentials' ), array( 'feed_blog', 'feed_comments', 'feed_terms', 'feed_authors', 'feed_search', 'feed_types', 'feed_taxonomies' ), $local ); }
+   else { $admin_section = ''; $ordered_fields = Schema::fields(); if ( 'admin' === $group ) { uksort( $ordered_fields, static fn( $a, $b ) => self::admin_category( $a ) <=> self::admin_category( $b ) ); } foreach ( $ordered_fields as $key => $field ) {
+    if ( $field['group'] !== $group || in_array( $key, array( 'content_widget_types', 'content_widget_templates', 'menu_duplicate', 'menu_visibility', 'menu_fields', 'feed_comments', 'feed_terms', 'feed_authors', 'feed_search', 'feed_types', 'feed_taxonomies', 'update_email_plugins', 'update_email_themes', 'post_plural', 'post_singular', 'heartbeat_admin', 'heartbeat_editor', 'heartbeat_types', 'revision_types', 'classic_widgets', 'core_widgets', 'access_widgets_mode', 'access_widgets_roles', 'access_customizer_roles', 'access_menus_roles', 'menu_bricks', 'target_types' ), true ) ) { continue; }
+    if ( 'admin' === $group ) {
+     $section = array( __( 'Content and user lists', 'site-essentials' ), __( 'Toolbar and footer', 'site-essentials' ), __( 'Admin tools and navigation', 'site-essentials' ), __( 'Update notices', 'site-essentials' ) )[ self::admin_category( $key ) ];
+     if ( $section !== $admin_section ) { echo '<h3 class="se-admin-subheading">' . esc_html( $section ) . '</h3>'; $admin_section = $section; }
+    }
+    if ( 'content_widget' === $key ) { $this->grouped_fields( 'content_overview', __( 'Content at a glance', 'site-essentials' ), array( 'content_widget', 'content_widget_types', 'content_widget_templates' ), $local ); }
+    elseif ( 'feed_blog' === $key ) { $this->grouped_fields( 'feed_references', __( 'Hide feed references in the page source', 'site-essentials' ), array( 'feed_blog', 'feed_comments', 'feed_terms', 'feed_authors', 'feed_search', 'feed_types', 'feed_taxonomies' ), $local ); }
     elseif ( 'update_email_core' === $key ) { $this->grouped_fields( 'update_emails', __( 'Automatic update emails', 'site-essentials' ), array( 'update_email_core', 'update_email_plugins', 'update_email_themes' ), $local ); }
     elseif ( 'targets' === $key ) { $this->grouped_fields( 'targets', __( 'Alternative post destinations', 'site-essentials' ), array( 'targets', 'target_types' ), $local ); }
     elseif ( 'post_rename' === $key ) {
@@ -434,12 +483,21 @@ final class Admin {
   */
  private function grouped_fields( string $id, string $title, array $keys, array $values ): void {
   echo '<div class="se-card se-field-group" data-field-group="' . esc_attr( $id ) . '"' . ( 'menus' === $id && ! Menus110::available() ? ' data-unavailable="1" hidden' : '' ) . ' aria-labelledby="se-group-' . esc_attr( $id ) . '"><h3 id="se-group-' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h3>';
-  $notes = array( 'menus' => __( 'For classic WordPress menus under Appearance → Menus. Navigation blocks in the Site Editor or block editor are not changed.', 'site-essentials' ), 'widgets' => __( 'Classic Widgets are traditional widget types, not standalone block widgets. The classic widget editor changes the editing interface only.', 'site-essentials' ), 'feed_references' => __( 'These are automatic discovery links in the invisible page source. Feeds remain readable and existing subscriptions keep working unless feeds are disabled separately.', 'site-essentials' ), 'update_emails' => __( 'Only emails after successful automatic updates are suppressed. Failure notifications remain allowed.', 'site-essentials' ) );
+  $notes = array( 'targets' => __( 'Link a post or page to another address instead of its own public URL. Visitors follow that destination; the original content stays stored.', 'site-essentials' ), 'menus' => __( 'For classic WordPress menus under Appearance → Menus. Navigation blocks in the Site Editor or block editor are not changed.', 'site-essentials' ), 'widgets' => __( 'Classic Widgets are traditional widget types, not standalone block widgets. The classic widget editor changes the editing interface only.', 'site-essentials' ), 'feed_references' => __( 'These are automatic discovery links in the invisible page source. Feeds remain readable and existing subscriptions keep working unless feeds are disabled separately.', 'site-essentials' ), 'update_emails' => __( 'Only emails after successful automatic updates are suppressed. Failure notifications remain allowed.', 'site-essentials' ) );
   if ( isset( $notes[ $id ] ) ) { echo '<p class="description">' . esc_html( $notes[ $id ] ) . '</p>'; }
-  foreach ( $keys as $key ) { $this->field( $key, Schema::fields()[ $key ], $values[ $key ], true, 4 ); }
+  foreach ( $keys as $key ) { $definition = Schema::fields()[ $key ]; if ( 'targets' === $key ) { $definition['label'] = __( 'Enable custom destinations', 'site-essentials' ); $definition['help'] = __( 'Page Links To takes precedence. Destinations stay on this website and are excluded from configuration exports.', 'site-essentials' ); } $this->field( $key, $definition, $values[ $key ], true, 4 ); }
   if ( in_array( $id, array( 'widgets', 'customizer', 'menus' ), true ) ) { $this->access_panel( $id ); }
   if ( 'menus' === $id ) { Menus110::panel(); }
   echo '</div>';
+ }
+ /** Place existing admin settings in a small set of semantic subgroups.
+  * @param string $key Stable setting key.
+  * @return int Stable display category, without changing stored keys.
+  */
+ private static function admin_category( string $key ): int {
+  if ( in_array( $key, array( 'admin_title_search', 'extra_columns', 'content_ids', 'last_login', 'profile_fields', 'user_ids' ), true ) ) { return 0; }
+  if ( preg_match( '/toolbar|adminbar|footer|environment|greeting|howdy/', $key ) ) { return 1; }
+  return str_contains( $key, 'update' ) || 'translation_preview' === $key ? 3 : 2;
  }
  /** Render an accessible control card with stable identifiers.
   * @param string $key Setting identifier.
@@ -450,15 +508,16 @@ final class Admin {
   * @return void
   */
  private function field( string $key, array $field, $value, bool $nested = false, int $level = 3 ): void {
-  $name = 'settings[' . $key . ']'; $id = 'se-field-' . $key; $locked = 'login_language' === $key && Settings::language_locked();
+  $name = 'settings[' . $key . ']'; $id = 'se-field-' . $key; $locked = Settings::network_locked( $key );
   $heading = 4 === $level ? 'h4' : 'h3';
   echo '<div class="' . ( $nested ? 'se-subfield' : 'se-card' ) . ( in_array( $key, array( 'widgets_admin', 'customizer_admin', 'feed_links', 'update_emails' ), true ) ? ' se-legacy-setting' : '' ) . '" data-setting="' . esc_attr( $key ) . '"><' . esc_html( $heading ) . ' id="' . esc_attr( $id ) . '-title">';
   if ( in_array( $field['type'], array( 'list', 'map' ), true ) ) { echo esc_html( $field['label'] ); }
   else { echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label>'; }
   echo '</' . esc_html( $heading ) . '>';
   if ( 'bool' === $field['type'] ) {
-   echo '<div class="se-checkbox-row"><input type="hidden" name="' . esc_attr( $name ) . '" value="0"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $locked || $value, true, false ) . ( $locked ? ' disabled' : '' ) . ' aria-labelledby="' . esc_attr( $id ) . '-title" aria-describedby="' . esc_attr( $id ) . '-help"><label class="description" id="' . esc_attr( $id ) . '-help" for="' . esc_attr( $id ) . '">' . esc_html( $field['help'] ) . '</label></div>';
-   if ( $locked ) { echo '<p class="se-policy">' . esc_html__( 'Required by the network. Your local choice is preserved.', 'site-essentials' ) . '</p>'; }
+   echo '<div class="se-checkbox-row"><input type="hidden" name="' . esc_attr( $name ) . '" value="0"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $locked ? Settings::get( $key ) : $value, true, false ) . ( $locked ? ' disabled' : '' ) . ' aria-labelledby="' . esc_attr( $id ) . '-title" aria-describedby="' . esc_attr( $id ) . '-help"><label class="description" id="' . esc_attr( $id ) . '-help" for="' . esc_attr( $id ) . '">' . esc_html( $field['help'] ) . '</label></div>';
+   if ( 'comments_disabled' === $key ) { echo '<p class="description" id="se-comments-disabled-note" hidden>' . esc_html__( 'Comments and pingbacks are completely disabled. Your individual settings stay stored and reappear when you turn off complete disabling.', 'site-essentials' ) . '</p>'; }
+   if ( $locked ) { echo '<p class="se-policy">' . esc_html( $this->network_choice_labels( $key )[ Settings::get( $key ) ? 'enable' : 'disable' ] . '. ' . __( 'Enforced by the network. Your local choice stays stored.', 'site-essentials' ) ) . '</p>'; }
   } elseif ( 'text' === $field['type'] ) {
    echo '<input type="text" maxlength="' . esc_attr( $field['max_chars'] ?? 500 ) . '" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
   } elseif ( 'int' === $field['type'] ) {
@@ -471,6 +530,7 @@ final class Admin {
    $choices = $field['choices'] ?? array();
    if ( 'roles' === ( $field['dynamic'] ?? '' ) ) { $choices = array_keys( wp_roles()->roles ); }
    elseif ( in_array( $field['dynamic'] ?? '', array( 'feed_types', 'feed_taxonomies' ), true ) ) { $choices = array_merge( array( '_all' ), 'feed_types' === $field['dynamic'] ? array_keys( get_post_types( array( 'public' => true, 'has_archive' => true ) ) ) : array_diff( array_keys( get_taxonomies( array( 'public' => true ) ) ), array( 'category', 'post_tag', 'post_format' ) ) ); }
+   elseif ( 'content_overview' === ( $field['dynamic'] ?? '' ) ) { $choices = array_keys( ContentOverview::types() ); $choices = array_values( array_unique( array_merge( $value, $choices ) ) ); }
    elseif ( isset( $field['dynamic'] ) ) {
     $objects = get_post_types( array( 'show_ui' => true ), 'objects' );
     foreach ( $objects as $type => $object ) {
@@ -484,14 +544,24 @@ final class Admin {
    echo '<fieldset aria-describedby="' . esc_attr( $id ) . '-help" id="' . esc_attr( $id ) . '"><legend class="screen-reader-text">' . esc_html( $field['label'] ) . '</legend>';
    foreach ( $choices as $choice ) {
     $object = 'feed_taxonomies' === ( $field['dynamic'] ?? '' ) ? get_taxonomy( $choice ) : get_post_type_object( $choice ); $label = 'roles' === ( $field['dynamic'] ?? '' ) ? translate_user_role( wp_roles()->role_names[ $choice ] ?? $choice ) : ( isset( $field['dynamic'] ) && $object ? $object->labels->name : ( $choice_labels[ $choice ] ?? ( $object ? $object->labels->name : $choice ) ) );
-    echo '<label class="se-choice">';
-    if ( 'list' === $field['type'] ) { echo '<input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $choice ) . '" ' . checked( in_array( $choice, $value, true ), true, false ) . '> ' . esc_html( $label ); }
+    $ordered = 'content_overview' === ( $field['dynamic'] ?? '' );
+    if ( $ordered && ! isset( ContentOverview::types()[ $choice ] ) ) { echo '<input type="hidden" name="' . esc_attr( $name . '[]' ) . '" value="' . esc_attr( $choice ) . '">'; continue; }
+    $import_locked = 'tools_menu' === $key && 'core_import' === $choice && Runtime::importer_active();
+    echo $ordered ? '<div class="se-ordered-choice"><label class="se-choice">' : '<label class="se-choice' . ( $import_locked ? ' se-choice-disabled' : '' ) . '">';
+    if ( 'list' === $field['type'] ) { echo '<input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $choice ) . '" ' . checked( in_array( $choice, $value, true ), true, false ) . disabled( $import_locked, true, false ) . '> ' . esc_html( $label ); }
     else {
      echo '<span>' . esc_html( $label ) . '</span> ';
      if ( 'heartbeat' === $field['dynamic'] ) { $this->interval( $id . '-' . $choice, $name . '[' . $choice . ']', $value[ $choice ] ?? 0 ); }
      else { echo '<input aria-label="' . esc_attr( $label ) . '" type="number" min="-1" max="100" name="' . esc_attr( $name . '[' . $choice . ']' ) . '" value="' . esc_attr( $value[ $choice ] ?? -1 ) . '">'; }
     }
+    if ( $ordered ) { echo ' <code>' . esc_html( $choice ) . '</code>'; }
     echo '</label>';
+    if ( $import_locked ) {
+     if ( in_array( $choice, $value, true ) ) { echo '<input data-se-preserved-import type="hidden" name="' . esc_attr( $name . '[]' ) . '" value="core_import">'; }
+     echo '<p class="description">' . esc_html__( 'WordPress Importer is active, so Import remains visible. Your saved hide choice is retained and applies again after deactivation.', 'site-essentials' ) . '</p>';
+    }
+    /* translators: %s: content type label. */
+    if ( $ordered ) { echo '<span class="se-reorder"><button type="button" class="button" data-se-move="up" aria-label="' . esc_attr( sprintf( __( 'Move %s up', 'site-essentials' ), $label ) ) . '">↑</button><button type="button" class="button" data-se-move="down" aria-label="' . esc_attr( sprintf( __( 'Move %s down', 'site-essentials' ), $label ) ) . '">↓</button></span></div>'; }
    }
    // Keep settings for content types not currently registered, without exposing controls for them.
    foreach ( $value as $choice => $stored ) {
@@ -530,7 +600,8 @@ final class Admin {
   update_option( Settings::OPTION, Schema::defaults(), false );
   foreach ( $options as $option ) { delete_option( $option ); }
   Storage110::clear();
-  $meta_keys = array( Essentials110::login_key(), '_site_essentials_avatar_uploads_' . get_current_blog_id() );
+  Conversations::invalidate();
+  $meta_keys = array( Essentials110::login_key(), '_site_essentials_avatar_uploads_' . get_current_blog_id(), Conversations::meta_key( 'view' ), Conversations::meta_key( 'baseline' ), Conversations::meta_key( 'seen' ) );
   foreach ( $meta_keys as $meta_key ) { delete_metadata( 'user', 0, $meta_key, '', true ); }
   $avatars_cleared = Avatars::clear(); $media_cleared = Media::clear();
   // Clear stale option caches before verifying storage, including already absent/false values.
@@ -547,7 +618,7 @@ final class Admin {
    }
   }
   global $wpdb;
-  $meta_count = $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE meta_key IN (%s, %s)', $wpdb->usermeta, $meta_keys[0], $meta_keys[1] ) );
+  $meta_count = $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE meta_key IN (%s, %s, %s, %s, %s)', $wpdb->usermeta, $meta_keys[0], $meta_keys[1], $meta_keys[2], $meta_keys[3], $meta_keys[4] ) );
   if ( null === $meta_count || 0 !== (int) $meta_count || ! $avatars_cleared ) { $remaining[] = __( 'User data', 'site-essentials' ); }
   if ( ! $media_cleared ) { $remaining[] = __( 'Media data', 'site-essentials' ); }
   if ( wp_next_scheduled( Storage110::EVENT ) ) { $remaining[] = __( 'Scheduled storage measurement', 'site-essentials' ); }
@@ -582,11 +653,11 @@ final class Admin {
  }
  /** Present local clearing controls without touching other sites or network policy. @return void */
  private function data_controls(): void {
-  echo '<div class="se-card"><h3>' . esc_html__( 'Reset Site Essentials', 'site-essentials' ) . '</h3><p>' . esc_html__( 'Remove this site’s custom presets and previous configuration, and replace its saved settings with neutral WordPress defaults. This cannot be undone. Export first if needed. Other sites, network policies and WordPress content stay unchanged.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Local avatar assignments and maintenance settings are also removed; uploaded media files and the maintenance page stay in WordPress.', 'site-essentials' ) . ' ' . esc_html__( 'Website check assignments and confirmations are also cleared; WordPress visibility and privacy settings stay unchanged.', 'site-essentials' ) . ' ' . esc_html__( 'Recorded last-login timestamps and the cached storage diagnosis are also removed.', 'site-essentials' ) . ' ' . esc_html__( 'Reset also removes the dashboard widget content/audience, default-avatar selection, maintenance access links and Site Health choices. Media files remain in WordPress.', 'site-essentials' ) . '</p><p>' . esc_html__( 'A neutral default configuration remains while the plugin is active, preventing a startup preset from returning. Normal uninstall still retains your configuration.', 'site-essentials' ) . '</p><div class="se-control-row"><label for="se-confirm-local">' . esc_html__( 'Type RESET to confirm', 'site-essentials' ) . '</label> <input id="se-confirm-local" name="confirm_clear" form="se-clear-local-form" autocomplete="off" required pattern="RESET"> <button type="submit" form="se-clear-local-form" class="button">' . esc_html__( 'Reset Site Essentials', 'site-essentials' ) . '</button></div><p id="se-clear-draft-note" role="status" tabindex="-1"></p></div>';
+  echo '<div class="se-card"><h3>' . esc_html__( 'Reset Site Essentials', 'site-essentials' ) . '</h3><p>' . esc_html__( 'Remove this site’s custom presets and previous configuration, and replace its saved settings with Site Essentials defaults, including the random-redirect restriction. This cannot be undone. Export first if needed. Other sites, network policies and WordPress content stay unchanged.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Local avatar assignments and maintenance settings are also removed; uploaded media files and the maintenance page stay in WordPress.', 'site-essentials' ) . ' ' . esc_html__( 'Website check assignments and confirmations are also cleared; WordPress visibility and privacy settings stay unchanged.', 'site-essentials' ) . ' ' . esc_html__( 'Recorded last-login timestamps and the cached storage diagnosis are also removed.', 'site-essentials' ) . ' ' . esc_html__( 'Reset also removes the dashboard widget content/audience, default-avatar selection, maintenance access links and Site Health choices. Media files remain in WordPress.', 'site-essentials' ) . '</p><p>' . esc_html__( 'The default configuration remains while the plugin is active, preventing a startup preset from returning. Normal uninstall still retains your configuration.', 'site-essentials' ) . '</p><div class="se-control-row"><label for="se-confirm-local">' . esc_html__( 'Type RESET to confirm', 'site-essentials' ) . '</label> <input id="se-confirm-local" name="confirm_clear" form="se-clear-local-form" autocomplete="off" required pattern="RESET"> <button type="submit" form="se-clear-local-form" class="button">' . esc_html__( 'Reset Site Essentials', 'site-essentials' ) . '</button></div><p id="se-clear-draft-note" role="status" tabindex="-1"></p></div>';
  }
  /** Present a separate current-network policy clearing action. @return void */
  private function network_data_controls(): void {
-  echo '<div class="se-card"><h3>' . esc_html__( 'Clear current network policy', 'site-essentials' ) . '</h3><p>' . esc_html__( 'Release the login language policy for this network. Local site settings and other networks stay unchanged.', 'site-essentials' ) . '</p><div class="se-control-row"><label for="se-confirm-network">' . esc_html__( 'Type RESET to confirm', 'site-essentials' ) . '</label> <input id="se-confirm-network" name="confirm_clear" form="se-clear-network-form" required pattern="RESET" autocomplete="off"> <button type="submit" form="se-clear-network-form" class="button">' . esc_html__( 'Clear network policy', 'site-essentials' ) . '</button></div></div>';
+  echo '<div class="se-card"><h3>' . esc_html__( 'Clear current network policies', 'site-essentials' ) . '</h3><p>' . esc_html__( 'Release all policies and the user-ID display for this network. Local site settings and other networks stay unchanged.', 'site-essentials' ) . '</p><div class="se-control-row"><label for="se-confirm-network">' . esc_html__( 'Type RESET to confirm', 'site-essentials' ) . '</label> <input type="text" class="regular-text" id="se-confirm-network" name="confirm_clear" form="se-clear-network-form" required pattern="RESET" autocomplete="off"> <button type="submit" form="se-clear-network-form" class="button">' . esc_html__( 'Clear network policies', 'site-essentials' ) . '</button></div></div>';
  }
  /** Render on-demand diagnosis and a read-only customer handover. @return void */
  private function reports(): void {
@@ -618,25 +689,53 @@ final class Admin {
   if ( 'restore' === $action ) { echo '<input type="hidden" name="snapshot_revision" value="' . esc_attr( hash( 'sha256', wp_json_encode( get_option( Settings::PREVIOUS, false ) ) ) ) . '">'; }
   echo '<button class="button" type="submit"' . ( 'restore' === $action && null === Settings::previous() ? ' disabled' : '' ) . '>' . esc_html( $label ) . '</button></form>';
  }
- /** Render the one supported policy in Network Admin. @return void */
- public function network_page(): void {
-  if ( ! current_user_can( 'manage_network_options' ) ) { return; }
-  echo '<div class="wrap se-root">'; $this->header();
-  if ( Avatars::external_provider() ) { echo '<p class="se-provider-note">' . esc_html( RuleStatus::reasons()['avatars'] ) . '</p>'; }
-  echo '<div class="se-card"><h2>' . esc_html__( 'Network login policy', 'site-essentials' ) . '</h2><p>' . esc_html__( 'All other settings remain local to each site. Network activation does not apply a shared preset.', 'site-essentials' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-  wp_nonce_field( self::nonce_action( 'site_essentials_network', true ) );
-  echo '<input type="hidden" name="policy_revision" value="' . esc_attr( hash( 'sha256', wp_json_encode( get_site_option( Settings::NETWORK, 'inherit' ) ) ) ) . '">';
-  echo '<input type="hidden" name="action" value="site_essentials_network"><label for="se-language-policy">' . esc_html__( 'Login language selector', 'site-essentials' ) . '</label> <select id="se-language-policy" name="language_policy">';
-  foreach ( array( 'inherit' => __( 'Let each site decide', 'site-essentials' ), 'hide' => __( 'Hide on every site', 'site-essentials' ) ) as $mode => $label ) { echo '<option value="' . esc_attr( $mode ) . '" ' . selected( get_site_option( Settings::NETWORK, 'inherit' ), $mode, false ) . '>' . esc_html( $label ) . '</option>'; }
-  echo '</select>'; submit_button( __( 'Save network policy', 'site-essentials' ) ); echo '</form></div>';
-  $this->network_data_controls(); $this->clear_form( true ); $this->footer(); echo '</div>';
+ /** Describe the actual outcome of each enforced network choice.
+  * @param string $key Eligible setting identifier.
+  * @return array<string,string> Translated labels keyed by stored policy mode.
+  */
+ private function network_choice_labels( string $key ): array {
+  $choices = array(
+   'login_language' => array( 'enable' => __( 'Hide the language selector on every site', 'site-essentials' ), 'disable' => __( 'Show the language selector on every site', 'site-essentials' ) ),
+   'admin_email' => array( 'enable' => __( 'Skip admin email confirmation on every site', 'site-essentials' ), 'disable' => __( 'Keep admin email confirmation on every site', 'site-essentials' ) ),
+   'login_site_icon' => array( 'enable' => __( 'Use each site’s icon as its login logo', 'site-essentials' ), 'disable' => __( 'Keep the default login logo on every site', 'site-essentials' ) ),
+   'login_logo_text' => array( 'enable' => __( 'Use each site’s name as its login logo text', 'site-essentials' ), 'disable' => __( 'Keep the default login logo text on every site', 'site-essentials' ) ),
+   'login_logo_url' => array( 'enable' => __( 'Link each login logo to its site’s homepage', 'site-essentials' ), 'disable' => __( 'Keep the default login logo link on every site', 'site-essentials' ) ),
+   'disable_random' => array( 'enable' => __( 'Disable random redirects on every site', 'site-essentials' ), 'disable' => __( 'Allow random redirects on every site', 'site-essentials' ) ),
+   'update_notice' => array( 'enable' => __( 'Hide core update notices without update permission on every site', 'site-essentials' ), 'disable' => __( 'Keep core update notices on every site', 'site-essentials' ) ),
+  );
+  return array( 'inherit' => __( 'Use the site setting', 'site-essentials' ) ) + ( $choices[ $key ] ?? array() );
  }
- /** Render local documentation and a structured keyboard-accessible changelog. @return void */
- public function footer(): void {
-  echo '<footer class="se-footer"><div><strong>Site Essentials</strong> ' . esc_html( SITE_ESSENTIALS_VERSION ) . '<p>' . esc_html__( 'Your WordPress. Your settings.', 'site-essentials' ) . '</p></div><div><a class="button-link" href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://github.com/deckerweb/site-essentials/wiki/Home-de' : 'https://github.com/deckerweb/site-essentials/wiki/Home' ) . '" data-dialog="se-documentation">' . esc_html__( 'Documentation', 'site-essentials' ) . '</a> · <a class="button-link" href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://github.com/deckerweb/site-essentials/blob/main/CHANGELOG-de.md' : 'https://github.com/deckerweb/site-essentials/blob/main/CHANGELOG.md' ) . '" data-dialog="se-history">' . esc_html__( 'Changelog', 'site-essentials' ) . '</a> · <a href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://deckerwebplugins.com/de/plugins/site-essentials/' : 'https://deckerwebplugins.com/en/plugins/site-essentials/' ) . '">' . esc_html__( 'Plugin website', 'site-essentials' ) . '</a><p>© 2026 <a href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://deckerwebplugins.com/de/' : 'https://deckerwebplugins.com/en/' ) . '">David Decker – DECKERWEB</a></p></div></footer>';
-  foreach ( array( 'se-documentation' => __( 'Documentation', 'site-essentials' ), 'se-history' => __( 'Changelog', 'site-essentials' ), 'se-preview' => __( 'Review changes', 'site-essentials' ) ) as $id => $title ) {
+ /** Render selected network policies and the independent user-list preference. @return void */
+ public function network_page(): void {
+  if ( ! current_user_can( 'manage_network_options' ) || ! Settings::network_active() ) { return; }
+  $policy = Settings::network_policy(); $fields = Schema::fields();
+  echo '<div class="wrap se-root se-network-root">'; $this->header();
+  echo '<div class="se-card"><h2>' . esc_html__( 'Network policies', 'site-essentials' ) . '</h2><p>' . esc_html__( 'Choose which Site Essentials options are enforced on every website in this network. By default, each website decides. Local choices stay stored and apply again when a policy is released.', 'site-essentials' ) . '</p><p>' . esc_html__( 'The site icon, site name and logo link always come from the respective website. Other settings remain local; network activation does not apply a shared preset.', 'site-essentials' ) . '</p></div><form id="se-network-settings" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+  wp_nonce_field( self::nonce_action( 'site_essentials_network', true ) );
+  echo '<input type="hidden" name="policy_revision" value="' . esc_attr( hash( 'sha256', wp_json_encode( get_site_option( Settings::NETWORK, 'inherit' ) ) ) ) . '"><input type="hidden" name="action" value="site_essentials_network">';
+  foreach ( Settings::network_keys() as $key ) {
+   if ( 'login_language' === $key ) { echo '<h2>' . esc_html__( 'Login', 'site-essentials' ) . '</h2>'; }
+   if ( 'disable_random' === $key ) { echo '<h2>' . esc_html__( 'WordPress features', 'site-essentials' ) . '</h2>'; }
+   $id = 'se-network-' . $key;
+   echo '<section class="se-card se-network-policy" aria-labelledby="' . esc_attr( $id ) . '-title"><h3 id="' . esc_attr( $id ) . '-title"><label for="' . esc_attr( $id ) . '">' . esc_html( $fields[ $key ]['label'] ) . '</label></h3><p id="' . esc_attr( $id ) . '-help">' . esc_html( 'disable_random' === $key ? __( 'On WordPress 7.2 or later. Allowing redirects removes only the Site Essentials restriction; other restrictions still apply.', 'site-essentials' ) : $fields[ $key ]['help'] ) . '</p><select id="' . esc_attr( $id ) . '" name="login_policy[' . esc_attr( $key ) . ']" aria-describedby="' . esc_attr( $id ) . '-help">';
+   foreach ( $this->network_choice_labels( $key ) as $mode => $label ) { echo '<option value="' . esc_attr( $mode ) . '" ' . selected( $policy[ $key ], $mode, false ) . '>' . esc_html( $label ) . '</option>'; }
+   echo '</select><p class="description">' . esc_html__( 'This policy applies to every website in this network. Local settings stay stored.', 'site-essentials' ) . '</p></section>';
+  }
+  echo '<section class="se-card"><h3><label for="se-network-user-ids">' . esc_html__( 'User IDs in the network user list', 'site-essentials' ) . '</label></h3><input type="hidden" name="network_user_ids" value="0"><label class="se-choice"><input id="se-network-user-ids" type="checkbox" name="network_user_ids" value="1" ' . checked( Settings::network_user_ids(), true, false ) . '> ' . esc_html__( 'Show IDs with copying and native numeric sorting in Network Admin → Users. Local user-list choices remain unchanged. No roles or memberships are changed.', 'site-essentials' ) . '</label></section>';
+  submit_button( __( 'Save network policies', 'site-essentials' ) ); echo '</form>';
+  $this->network_data_controls(); $this->clear_form( true ); $this->footer( false ); echo '</div>';
+ }
+ /** Render local documentation and a structured keyboard-accessible changelog.
+  * @param bool $preview Whether the settings comparison dialog is required.
+  * @return void
+  */
+ public function footer( bool $preview = true ): void {
+  echo '<footer class="se-footer"><div><strong>Site Essentials</strong> ' . esc_html( SITE_ESSENTIALS_VERSION ) . '<p>' . esc_html__( 'Your WordPress. Your settings.', 'site-essentials' ) . '</p><p><a class="button-link" href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://github.com/deckerweb/site-essentials/wiki/Home-de' : 'https://github.com/deckerweb/site-essentials/wiki/Home' ) . '" data-dialog="se-documentation">' . esc_html__( 'Documentation', 'site-essentials' ) . '</a> · <a class="button-link" href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://github.com/deckerweb/site-essentials/blob/main/CHANGELOG-de.md' : 'https://github.com/deckerweb/site-essentials/blob/main/CHANGELOG.md' ) . '" data-dialog="se-history">' . esc_html__( 'Changelog', 'site-essentials' ) . '</a> · <a href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://deckerwebplugins.com/de/plugins/site-essentials/' : 'https://deckerwebplugins.com/en/plugins/site-essentials/' ) . '">' . esc_html__( 'Plugin website', 'site-essentials' ) . '</a></p></div><div><p>© 2026 <a href="' . esc_url( str_starts_with( determine_locale(), 'de' ) ? 'https://deckerwebplugins.com/de/' : 'https://deckerwebplugins.com/en/' ) . '">David Decker – DECKERWEB</a></p></div></footer>';
+  $dialogs = array( 'se-documentation' => __( 'Documentation', 'site-essentials' ), 'se-history' => __( 'Changelog', 'site-essentials' ) );
+  if ( $preview ) { $dialogs['se-preview'] = __( 'Review changes', 'site-essentials' ); }
+  $content = json_decode( (string) file_get_contents( dirname( SITE_ESSENTIALS_FILE ) . '/content.json' ), true );
+  foreach ( $dialogs as $id => $title ) {
    echo '<dialog hidden class="se-dialog" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title"><header><h2 id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2><form method="dialog"><button type="submit" class="button se-close">' . esc_html__( 'Close', 'site-essentials' ) . '</button></form></header><div class="se-dialog-body" tabindex="0">';
-   $content = json_decode( (string) file_get_contents( dirname( SITE_ESSENTIALS_FILE ) . '/content.json' ), true );
    if ( 'se-history' === $id ) {
     foreach ( $content['history'] as $release ) {
      echo '<h3>' . esc_html( $release['version'] ) . '</h3><p>' . esc_html( $release['date'] ) . '</p>';

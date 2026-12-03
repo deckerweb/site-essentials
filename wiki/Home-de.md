@@ -6,11 +6,15 @@
 
 **Dein WordPress. Deine Einstellungen.**
 
-Dein WordPress. Deine Einstellungen. Site Essentials bündelt gezielte Einstellungen und praktische Werkzeuge für eine passend eingerichtete WordPress-Website. Vereinfache die Verwaltung, steuere WordPress-Funktionen und übertrage bewährte Konfigurationen auf weitere Websites. Entwickelt für die tägliche Betreuung und die Übergabe an Kunden, mit Unterstützung für Einzelinstallationen und einzelne Websites einer Multisite.
+Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 
 **WordPress 7.1+ · PHP 8.2+**
 
-![Website-Zustand auf einen Blick](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-widget-de.jpg)
+![Website-Zustand auf einen Blick](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/health-dashboard-de.png)
+
+## Highlights
+
+[Inhaltsübersicht](Dashboard-de) · [Kommentar-Gespräche](Kommentar-Gespraeche) · [Netzwerkvorgaben](Netzwerkvorgaben) · [WordPress 7.2](WordPress-72-de)
 
 ## Neu in 1.2.0
 
@@ -37,3 +41,5 @@ Ein Preset wählen, Änderungen prüfen und bewusst speichern. Wartung besitzt e
 - [Website-Icon, Datum und Uhrzeit verstehen](Allgemeine-Einstellungen)
 - [Konfiguration und Befehlspalette prüfen](Diagnose)
 - [Inhaltslisten und Titelsuche](Verwaltungshilfen)
+
+[Für wen ist Site Essentials?](Plugin-Profil)

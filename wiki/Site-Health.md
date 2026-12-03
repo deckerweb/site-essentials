@@ -14,7 +14,7 @@ Under **Settings → Site Essentials → Site Health**, enable source labels and
 
 ![Core and plugin sections in the technical report](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-health-report-en.jpg)
 
-Attribution uses registered checks and local WordPress metadata. A plugin title alone is insufficient: the title, technical section ID and a uniquely identified active plugin must agree. No external attribution service is queried.
+Attribution uses registered checks and local WordPress metadata. Report sections are matched to active plugins through unique names and technical section IDs. Different titles or short section IDs can be matched when a registered report callback also comes from the corresponding plugin directory. Ambiguous matches remain unlabeled. Network-active plugins are included. No external attribution service is queried.
 
 ## 2. Manage individual checks
 

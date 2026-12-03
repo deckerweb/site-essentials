@@ -17,7 +17,7 @@ final class PhpInfo {
   * @param string $hook Admin hook suffix.
   * @return void
   */
- public function assets( string $hook ): void { if ( 'tools_page_site-essentials-php' === $hook ) { wp_enqueue_style( 'site-essentials-admin', plugins_url( 'assets/admin.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION ); } }
+ public function assets( string $hook ): void { if ( 'tools_page_site-essentials-php' === $hook ) { wp_enqueue_style( 'site-essentials-admin', plugins_url( 'assets/admin.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION ); wp_enqueue_script( 'site-essentials-dialogs', plugins_url( 'assets/dialogs.js', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION, true ); } }
  /** Read one explicitly selected directive; unavailable is distinct from zero.
   * @param string $key Allowlisted directive.
   * @return string
@@ -97,6 +97,7 @@ final class PhpInfo {
   echo '</details><details><summary>' . esc_html__( 'Cache support', 'site-essentials' ) . '</summary><p>' . esc_html__( 'An available client extension does not mean that a cache service is connected. WP_CACHE does not prove that page caching works. No cache connections, resets or configuration changes are performed.', 'site-essentials' ) . '</p>'; $this->table( $data['caches'] );
   echo '</details>';
   echo '<details><summary>Suhosin</summary><p>' . esc_html__( 'Reported only when the runtime exposes these legacy hardening directives. Missing values mean unavailable, not unlimited. Menu input limits are distinct from recursion or PHP execution limits.', 'site-essentials' ) . '</p>'; $this->table( $data['suhosin'] ); echo '</details>';
-  echo '</section><p><a href="' . esc_url( admin_url( 'site-health.php?tab=debug' ) ) . '">' . esc_html__( 'Open native Site Health information', 'site-essentials' ) . '</a></p></div>';
+  echo '</section><p><a href="' . esc_url( admin_url( 'site-health.php?tab=debug' ) ) . '">' . esc_html__( 'Open native Site Health information', 'site-essentials' ) . '</a></p>';
+  ( new Admin() )->footer( false ); echo '</div>';
  }
 }

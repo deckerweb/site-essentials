@@ -6,6 +6,10 @@ defined( 'ABSPATH' ) || exit;
 final class RuleStatus {
  /** Stable reason identifiers with translated descriptions. @return array<string,string> */
  public static function reasons(): array { return array(
+  'importer' => __( 'WordPress Importer keeps Import visible. The saved choice is retained.', 'site-essentials' ),
+  'native_translations' => __( 'WordPress already displays individual translation updates. The saved SE preview choice is retained.', 'site-essentials' ),
+  'random_version' => __( 'Requires WordPress 7.2; the saved choice will apply after upgrading WordPress.', 'site-essentials' ),
+  'widget_off' => __( 'The content overview widget is disabled; its selection is retained.', 'site-essentials' ),
   'avatars' => __( 'Another provider manages local avatars. Your settings and image assignments are retained.', 'site-essentials' ),
   'avatar_off' => __( 'The local avatar module is disabled', 'site-essentials' ),
   'bas' => __( 'Brand Admin Schemes manages the environment indicator. Your choice is retained.', 'site-essentials' ),
@@ -13,6 +17,7 @@ final class RuleStatus {
   'target_off' => __( 'Alternative destinations require an enabled module and available content types.', 'site-essentials' ),
   'roles' => __( 'Allowed roles apply only when selected-role access is enabled.', 'site-essentials' ),
   'single' => __( 'The site-local file-editor setting does not apply on Multisite', 'site-essentials' ),
+  'conversations_off' => __( 'Requires the comment conversation view; the saved choice is retained.', 'site-essentials' ),
   'comments' => __( 'Overridden by complete comment shutdown', 'site-essentials' ),
   'comment_types' => __( 'No content types selected for comment restrictions', 'site-essentials' ),
   'footer' => __( 'Custom footer text takes priority', 'site-essentials' ),
@@ -26,6 +31,11 @@ final class RuleStatus {
   * @return string Stable reason, never a safety verdict.
   */
  public static function code( string $key, array $values ): string {
+  if ( 'tools_menu' === $key && array( 'core_import' ) === $values[ $key ] && Runtime::importer_active() ) { return 'importer'; }
+  if ( 'translation_preview' === $key && Features130::native_translations() ) { return 'native_translations'; }
+  if ( 'disable_random' === $key && ! function_exists( 'wp_is_random_content_redirect_enabled' ) ) { return 'random_version'; }
+  if ( in_array( $key, array( 'content_widget_types', 'content_widget_templates' ), true ) && ! $values['content_widget'] ) { return 'widget_off'; }
+  if ( in_array( $key, array( 'content_widget_types', 'content_widget_templates' ), true ) && $values[ $key ] && ! array_intersect( $values[ $key ], array_keys( ContentOverview::types() ) ) ) { return 'types'; }
   if ( in_array( $key, array( 'local_avatars', 'avatar_column' ), true ) && Avatars::external_provider() ) { return 'avatars'; }
   if ( 'environment_badge' === $key && Essentials110::bas_provider() ) { return 'bas'; }
   if ( 'avatar_column' === $key && ! $values['local_avatars'] ) { return 'avatar_off'; }
@@ -35,7 +45,8 @@ final class RuleStatus {
   }
   if ( preg_match( '/^access_(widgets|customizer|menus)_roles$/', $key ) && 2 !== $values[ str_replace( '_roles', '_mode', $key ) ] ) { return 'roles'; }
   if ( 'file_editors' === $key && is_multisite() ) { return 'single'; }
-  if ( $values['comments_disabled'] && in_array( $key, array( 'comment_types', 'hide_comments', 'comment_reply', 'self_pingbacks' ), true ) ) { return 'comments'; }
+  if ( $values['comments_disabled'] && in_array( $key, array( 'comment_conversations', 'conversation_team', 'comment_autolinks', 'comment_types', 'hide_comments', 'comment_reply', 'self_pingbacks' ), true ) ) { return 'comments'; }
+  if ( 'conversation_team' === $key && ! $values['comment_conversations'] ) { return 'conversations_off'; }
   if ( 'hide_comments' === $key && ! $values['comment_types'] ) { return 'comment_types'; }
   if ( 'footer' === $key && trim( $values['footer_text'] ) ) { return 'footer'; }
   if ( in_array( $key, array( 'post_rename', 'post_plural', 'post_singular' ), true ) && ( ! $values['post_rename'] || ! trim( $values['post_plural'] ) || ! trim( $values['post_singular'] ) ) ) { return 'names'; }

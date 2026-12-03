@@ -2,7 +2,7 @@
 
 [English](Features) · [Anleitung](Anleitung) · [Startseite](Home-de)
 
-Stand: **Site Essentials 1.2.0**. Nach Aufgaben gegliederte Funktionen und ihre Grenzen.
+Stand: **Site Essentials 1.3.0**. Nach Aufgaben gegliederte Funktionen und ihre Grenzen.
 
 Alle Funktionen im Überblick – nach Aufgaben sortiert. Du entscheidest, was für deine Website aktiv wird. Die drei Administrator-Prüfhinweise sind ab Werk eingeschaltet; andere optionale Module aktivierst du bewusst. Einzelne Funktionen haben die unten genannten Grenzen.
 
@@ -107,7 +107,7 @@ Alle Funktionen im Überblick – nach Aufgaben sortiert. Du entscheidest, was f
 - Eine druckbare Leseansicht für die Website-Übergabe nutzen.
 - Konfigurationsinformationen im Website-Zustand und kontextabhängige native Navigationsbefehle nutzen.
 - Datums- und Zeitformatbeispiele, Hinweise zum Website-Icon und einen breiteren CSS-Editor im Customizer nutzen.
-- Single-Site und Multisite unterstützen; Einstellungen bleiben je Website, eine Netzwerkvorgabe betrifft die Login-Sprachauswahl.
+- Single-Site und Multisite unterstützen; lokale Einstellungen bleiben erhalten. Für fünf Login-Optionen sind unabhängige Netzwerkvorgaben möglich.
 - Falcon-/Unbloater-Einstellungen nach Konfliktprüfung übernehmen; eigene lokale und Netzwerkdaten getrennt bereinigen.
 
 ## Grenzen und weitere Details
@@ -123,3 +123,14 @@ Die [Anleitung](Anleitung), die [bebilderten Verwaltungshilfen](Verwaltungshilfe
 - [Wartung](Wartungsmodus): mitgelieferter Hinweis oder eigene Seite, zugelassene Rollen, widerrufbare befristete Besucherlinks und separate optionale REST-Einschränkung.
 - [Übersetzungsupdates](Uebersetzungsupdates): anstehende Sprachpakete vor der gemeinsamen Aktualisierung sehen.
 - [Abilities](Abilities-de): Konfigurationen erklären, vergleichen und vorab prüfen; ausschließlich lesend.
+
+## Enthalten in 1.3.0
+
+Inhaltsübersicht mit geordneten Gruppen, technische Exportkennungen und standardmäßige Abschaltung zufälliger Inhaltsweiterleitungen. [WordPress 7.2 und Random](WordPress-72-de) · [Dashboard](Dashboard-de)
+
+
+## Weitere Komfortfunktionen
+
+- Optionales Website-Icon als Logo der regulären Anmeldung, mit unverändertem Rückfall ohne Icon.
+- Standardmäßig aktive Parent-/Child-Theme-Kennzeichnung; vorhandene Auswahlen werden erhalten.
+- [Kommentar-Gespräche](Kommentar-Gespraeche) mit persönlicher Ansicht und nativen Moderationsaktionen.

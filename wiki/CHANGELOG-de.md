@@ -1,6 +1,35 @@
 # Änderungsverlauf
 
-[English](CHANGELOG) · [Startseite](Home-de)
+[English](CHANGELOG.md)
+
+### 1.3.0
+
+- **Neu:** Zufällige Inhaltsweiterleitungen sind unter WordPress 7.2 standardmäßig deaktiviert. Gespeicherte Auswahlen bleiben erhalten; zum Zulassen der Core-Funktion die SE-Sperre ausschalten.
+- **Neu:** Optionales Inhaltsübersichts-Widget mit auswählbaren, sortierbaren Inhaltstypen, Anzahl veröffentlichter Inhalte und direkten Listenlinks.
+- **Neu:** Optionale technische Inhaltstyp-Kennungen und Anzahlen unter Werkzeuge → Export unterscheiden gleiche Bezeichnungen, ohne den Export zu verändern.
+- **Neu:** Parent-/Child-Theme-Kennzeichnungen zeigen das aktive Child-Theme und sein benötigtes Parent-Theme. Standardmäßig aktiviert; gespeicherte Auswahlen bleiben erhalten.
+- **Neu:** Optionale Kommentar-Gespräche verbinden Fragen, Antworten und Moderation; die native WordPress-Liste bleibt verfügbar.
+- **Neu:** Optional das Website-Icon als Logo auf der regulären WordPress-Anmeldeseite verwenden.
+- **Neu:** Optionale veröffentlichte Datenschutz- und Impressumsseiten bleiben im Wartungsmodus als formatierter statischer Text erreichbar.
+- **Neu:** Fünf unabhängige Netzwerkvorgaben für den Login verwenden Icon, Name und Logo-Ziel der jeweiligen Website; lokale Einstellungen bleiben gespeichert.
+- **Neu:** Netzwerkvorgabe zum Abschalten zufälliger Weiterleitungen auf allen Websites oder zur Entscheidung je Website.
+- **Neu:** Netzwerkvorgabe zum Ausblenden der Core-Updatehinweise bei fehlender Updateberechtigung. Hinweise für berechtigte Benutzer bleiben erhalten.
+- **Neu:** Optionale Benutzer-IDs mit Kopierfunktion und numerischer Sortierung im Netzwerkbenutzerverzeichnis, unabhängig von lokalen Benutzerlisten-Einstellungen.
+- **Verbessert:** Website-Zustands-Widget mit gruppierten Informationen, übersichtlichen Updatezahlen und dauerhaft sichtbarem Konfigurationssymbol.
+- **Verbessert:** Zuverlässigere Zuordnung von Plugin-Bereichen im Website-Zustandsbericht; uneindeutige Quellen bleiben ungekennzeichnet.
+- **Verbessert:** Netzwerkauswahlen beschreiben ihre konkrete Wirkung statt pauschaler Ein-/Aus-Zustände.
+- **Verbessert:** Zusammengehörige Einstellungen sind nach Zweck gruppiert; ausgeblendete abhängige Optionen behalten ihre gespeicherten Werte.
+- **Verbessert:** PDF-Vorschau-Einstellungen sind bei den Mediathek-Werkzeugen eingeordnet.
+- **Verbessert:** Dokumentations- und Changelog-Links stehen im linken Bereich des Admin-Footers.
+- **Behoben:** Importieren bleibt sichtbar, solange der offizielle WordPress Importer aktiv ist; die gespeicherte Ausblendauswahl bleibt erhalten.
+- **Behoben:** Der Wartungshinweis verwendet im hellen und dunklen Design einen durchgängigen Seitenhintergrund.
+- **Behoben:** Toolbar-Begrüßungen unterstützen das WordPress-7.2-Benutzermenü, ohne native SVG-Symbole zu ersetzen.
+- **Behoben:** Die SE-Übersetzungsvorschau lässt der nativen detaillierten Übersetzungsupdate-Liste den Vorrang, wenn diese verfügbar ist.
+- **Behoben:** Video-Upload-Prüfungen lösen unter PHP 8.5 keine Veraltet-Warnungen mehr aus.
+- **Behoben:** Speichern und Validierungsfehler behalten den aktuellen Einstellungsbereich bei; bei Validierungsfehlern bleiben ungespeicherte Eingaben erhalten.
+- **Behoben:** Einstellungsfelder bleiben beim Speichern stabil und erhalten nach einem Fehler ihre bisherige Bedienbarkeit zurück.
+- **Behoben:** Die Systeminformationen enthalten den gemeinsamen Dokumentations- und Changelog-Footer.
+- **Behoben:** Reset-Bestätigungen beschreiben die Site-Essentials-Standardwerte korrekt.
 
 ### 1.2.0 · 2026-11-10
 

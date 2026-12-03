@@ -34,4 +34,12 @@ Nach dem Ein- und Ausschalten ein privates Browserfenster verwenden. Abgemeldete
 
 Wartung ist kein vollständiger Zugriffsschutz und kein Coming-Soon-Modus. HTTP 503 ist für eine vorübergehende Unterbrechung vorgesehen. Eine längerfristige Ankündigungsseite hat andere Anforderungen an Erreichbarkeit und Suchmaschinen. [Warum wir das bewusst trennen](Bewusste-Entscheidungen).
 
+## Öffentliche Rechtsseiten im Wartungsmodus
+
+Unter **Wartungsmodus → Öffentliche Rechtsseiten im Wartungsmodus** lassen sich die vorhandenen Datenschutz- und Impressumsseiten optional zugänglich halten. Mit **Wartungsmodus speichern** übernehmen. Die Seitenzuordnung bleibt ausschließlich unter **Website-Prüfungen**.
+
+Nur veröffentlichte Seiten ohne Passwort mit gespeichertem Text sind geeignet. Sie liefern HTTP 200 in einer reduzierten Ansicht mit Formatierungen, Links und Systemschrift; andere Besucher erhalten HTTP 503. Theme-Layouts, Builder-Ausgabe, Shortcodes und eingebettete Dienste werden nicht ausgeführt. Vor der Aktivierung den vollständigen Text mit der geschützten Vorschau prüfen. Leere oder nicht verfügbare Seiten bleiben gesperrt. Die Funktion ist eine technische Hilfe und enthält keine rechtliche Bewertung.
+
+Die mitgelieferte Wartungsanzeige ergänzt die verfügbaren Links automatisch. Auf einer eigenen Wartungsseite die in der Option angegebenen öffentlichen Links selbst einfügen. Sie verwenden bewusst die native `page_id`-Adresse, damit alternative Beitragsziele sie nicht umschreiben. Die Option wirkt nur im Wartungsmodus von Site Essentials, bleibt lokal und ist von Presets und Konfigurationsexporten ausgeschlossen. Hosting-/CDN-Seitencaches leeren oder umgehen und ohne Administrator-Anmeldung testen.
+
 [Website-Zustand](Website-Zustand) · [Website-Prüfungen](Website-Pruefungen) · [FAQ](FAQ-de)

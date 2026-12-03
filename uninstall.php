@@ -25,6 +25,8 @@ do {
  foreach ( $site_essentials_cleanup_sites as $site_essentials_site_id ) {
   if ( is_multisite() ) { switch_to_blog( (int) $site_essentials_site_id ); }
   \Deckerweb\SiteEssentials\Storage110::clear();
+  delete_option( 'site_essentials_random_state' );
+  delete_transient( 'site_essentials_conversation_index' );
   delete_metadata( 'user', 0, '_site_essentials_avatar_uploads_' . get_current_blog_id(), '', true );
   delete_metadata( 'user', 0, '_site_essentials_last_login_' . get_current_blog_id(), '', true );
   if ( is_multisite() ) { restore_current_blog(); }

@@ -2,6 +2,8 @@
 
 [English](Administration-conveniences) · [Startseite](Home-de)
 
+Beim Speichern der allgemeinen Einstellungen bleibt der geöffnete Bereich erhalten. Validierungsfehler erscheinen dort, ohne noch nicht gespeicherte Eingaben zu verwerfen.
+
 ![Benutzer-IDs kopieren und letzte Anmeldung anzeigen](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/110-users-de.png)
 
 ### Menüs weiterverwenden statt neu aufbauen.
@@ -110,3 +112,26 @@ Schrittweise Anleitungen: [Dashboard](Dashboard-de), [Website-Icon und Datumsfor
 
 
 Konten ohne Mediathek-Uploadberechtigung können ihr eigenes Avatarbild weiterhin hochladen. Dieser begrenzte Profil-Upload erlaubt höchstens drei Verarbeitungsversuche pro Stunde und 20 aufbewahrte SE-Avatar-Uploads je ausführendem Konto und Website, einschließlich Papierkorb. Es werden nur kleine Avatar-Vorschaubilder erzeugt. Beim Ersetzen bleiben alte Bilder erhalten; ein Administrator kann ungenutzte Medien prüfen und entfernen. Native Mediathek-Uploadrechte und Netzwerkquoten bleiben unverändert. Bilder mit unzulässigem Veröffentlichungsstatus oder nicht öffentlichen Elterninhalten werden nicht als Avatar ausgegeben.
+
+## Login und Kommentare
+
+Das vorhandene Website-Icon lässt sich unter Login als Logo der regulären Anmeldung verwenden. Ohne Website-Icon bleibt das bestehende Logo erhalten. Beschriftung und Linkziel bleiben getrennt einstellbar.
+
+[Kommentar-Gespräche](Kommentar-Gespraeche) sind eine zusätzliche optionale Moderationsansicht. Die rein visuelle Parent-/Child-Theme-Kennzeichnung ist standardmäßig aktiv, gespeicherte Entscheidungen bleiben erhalten.
+
+## Import-Menüpunkt bei aktivem Importer
+
+Solange der offizielle WordPress Importer auf dieser Website oder netzwerkweit aktiv ist, hält SE **Werkzeuge → Import** sichtbar. Die zugehörige Ausblenden-Checkbox ist ausgegraut. Eine gespeicherte Auswahl bleibt erhalten und wirkt nach der Deaktivierung wieder. Die bloße Installation ohne Aktivierung löst den Schutz nicht aus. Direkter Zugriff und WordPress-Berechtigungen bleiben unverändert.
+
+
+## Multisite-Netzwerkvorgaben
+
+Zusätzlich kann das Netzwerk die SE-Random-Abschaltung und das Ausblenden der Core-Updatehinweise vorgeben. Die eingeschaltete Random-Abschaltung deaktiviert native Zufallsweiterleitungen; das Ausschalten dieser SE-Option hebt fremde Beschränkungen nicht auf. Updatehinweise werden nur bei fehlender Core-Updateberechtigung ausgeblendet. Eine eigene Checkbox aktiviert IDs unter Netzwerkverwaltung → Benutzer mit Kopierfunktion und nativer numerischer Sortierung; lokale Benutzerlisten-Einstellungen bleiben unverändert. Das Entfernen der Netzwerkvorgaben hebt alle sieben erzwungenen Auswahlen auf und schaltet die Netzwerk-ID-Spalte aus.
+
+## Exportkennungen und Anzahl
+
+Unter Admin-Oberfläche die Exportkennungen aktivieren. Werkzeuge → Export zeigt dann das technische Kürzel und die Anzahl je Inhaltstyp. Die Anzahl gilt vor Exportfiltern und ohne automatische Entwürfe. Zusätzliche Medien können im Export enthalten sein; eine Dateigröße wird nicht geschätzt. Der eigentliche Export bleibt unverändert.
+
+![Gleichnamige Inhaltstypen mit Kennung und Anzahl](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/export-counts-de.png)
+
+[Netzwerkvorgaben ausführlich erklärt](Netzwerkvorgaben)
