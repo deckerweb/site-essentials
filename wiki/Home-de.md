@@ -8,15 +8,15 @@
 
 Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 
-**WordPress 7.1+ · PHP 8.2+**
+**Site Essentials 1.3.0 · WordPress 7.1+ · PHP 8.2+**
 
 ![Website-Zustand auf einen Blick](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/health-dashboard-de.png)
 
-## Highlights
+## Neu in 1.3.0
 
 [Inhaltsübersicht](Dashboard-de) · [Kommentar-Gespräche](Kommentar-Gespraeche) · [Netzwerkvorgaben](Netzwerkvorgaben) · [WordPress 7.2](WordPress-72-de)
 
-## Neu in 1.2.0
+## Weitere Anleitungen
 
 [Website-Zustand verständlich nutzen](Website-Zustand) · [Dashboard-Überblick](Dashboard-de) · [Wartungszugriff](Wartungsmodus) · [Übersetzungsvorschau](Uebersetzungsupdates) · [Abilities](Abilities-de)
 
