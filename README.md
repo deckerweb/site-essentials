@@ -18,6 +18,7 @@ Site Essentials makes everyday work with WordPress easier. It brings useful tool
 
 - [At a glance](#at-a-glance)
 - [Installation](#installation)
+- [Video walkthroughs](#video-walkthroughs)
 - [Feature highlights](#feature-highlights)
 - [WordPress features](#wordpress-features)
 - [Configuration](#configuration)
@@ -69,6 +70,17 @@ Read and moderate questions and replies together under **Comments → Conversati
 ![Comment conversations with moderation actions](assets-github/screenshots/comment-conversations-en.png)
 
 [Usage and limits](https://github.com/deckerweb/site-essentials/wiki/Comment-conversations)
+
+
+## Video walkthroughs
+
+### Plugin tour: A better WordPress client handover
+
+[![Plugin tour: A better WordPress client handover](assets-github/video-preview-tour-en.svg)](https://www.youtube.com/watch?v=Nx0ZDHw-Bko)
+
+### Maintenance mode: Set up and reopen
+
+[![Maintenance mode: Set up and reopen](assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
 
 ## Installation
 

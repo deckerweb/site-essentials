@@ -15,3 +15,13 @@ Site Essentials makes everyday work with WordPress easier. It brings useful tool
 
 
 [Deliberate choices](https://github.com/deckerweb/site-essentials/wiki/Deliberate-choices) · [Site Health](https://github.com/deckerweb/site-essentials/wiki/Site-Health) · [Translation updates](https://github.com/deckerweb/site-essentials/wiki/Translation-updates)
+
+## Video walkthroughs
+
+### Plugin tour: A better WordPress client handover
+
+[![Plugin tour: A better WordPress client handover](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/video-preview-tour-en.svg)](https://www.youtube.com/watch?v=Nx0ZDHw-Bko)
+
+### Maintenance mode: Set up and reopen
+
+[![Maintenance mode: Set up and reopen](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)

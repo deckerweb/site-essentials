@@ -18,6 +18,7 @@ Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin b
 
 - [Auf einen Blick](#auf-einen-blick)
 - [Installation](#installation)
+- [Video-Anleitungen](#video-anleitungen-englisch)
 - [Feature-Highlights](#feature-highlights)
 - [WordPress-Funktionen](#wordpress-funktionen)
 - [Konfiguration](#konfiguration)
@@ -69,6 +70,17 @@ Fragen und Antworten unter **Kommentare → Gespräche** zusammenhängend lesen 
 ![Kommentar-Gespräche mit Moderationsaktionen](assets-github/screenshots/comment-conversations-de.png)
 
 [Bedienung und Grenzen](https://github.com/deckerweb/site-essentials/wiki/Kommentar-Gespraeche)
+
+
+## Video-Anleitungen (Englisch)
+
+### Plugin-Tour: WordPress für die Kundenübergabe vorbereiten
+
+[![Plugin-Tour: WordPress für die Kundenübergabe vorbereiten](assets-github/video-preview-tour-en.svg)](https://www.youtube.com/watch?v=Nx0ZDHw-Bko)
+
+### Wartungsmodus einrichten und Website wieder öffnen
+
+[![Wartungsmodus einrichten und Website wieder öffnen](assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
 
 ## Installation
 
