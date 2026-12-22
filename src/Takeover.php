@@ -12,11 +12,11 @@ final class Takeover {
  }
  /** Register the linked review page without another permanent navigation entry. @return void */
  public function menu(): void {
-  $hook = add_submenu_page( null, __( 'Review Falcon and Unbloater settings', 'site-essentials' ), 'Site Essentials', 'manage_options', 'site-essentials-takeover', array( $this, 'page' ) );
+  $hook = add_submenu_page( null, __( 'Review settings from other plugins', 'site-essentials' ), 'Site Essentials', 'manage_options', 'site-essentials-takeover', array( $this, 'page' ) );
   if ( $hook ) { add_action( 'load-' . $hook, array( $this, 'title' ) ); }
  }
  /** Supply the document title for the hidden, directly linked WordPress screen. @return void */
- public function title(): void { $GLOBALS['title'] = __( 'Review Falcon and Unbloater settings', 'site-essentials' ); }
+ public function title(): void { $GLOBALS['title'] = __( 'Review settings from other plugins', 'site-essentials' ); }
  /** Load existing local styling only on the review page.
   * @param string $hook Current admin screen suffix.
   * @return void
@@ -37,22 +37,49 @@ final class Takeover {
   $plugins = get_plugins(); $result = array();
   foreach ( array( 'falcon' => array( 'falcon/falcon.php', 'Falcon', '2.12.0', 'falcon' ), 'unbloater' => array( 'unbloater/unbloater.php', 'Unbloater', '1.7.0', 'unbloater_settings' ) ) as $id => $spec ) {
    list( $file, $name, $tested, $option ) = $spec;
-   if ( ! isset( $plugins[ $file ] ) ) { continue; }
    $network = 'unbloater' === $id && is_plugin_active_for_network( $file );
    $allowed = ! $network || current_user_can( 'manage_network_options' );
    $raw = $allowed ? ( $network ? get_site_option( $option, null ) : get_option( $option, null ) ) : null;
-   $version = (string) ( $plugins[ $file ]['Version'] ?? '' );
-   $valid = null === $raw || is_array( $raw ) || ( 'unbloater' === $id && '' === $raw );
+   if ( 'unbloater' === $id && null === $raw && current_user_can( 'manage_network_options' ) && is_array( get_site_option( $option, null ) ) ) { $network = true; $raw = get_site_option( $option ); }
+   if ( ! isset( $plugins[ $file ] ) && null === $raw ) { continue; }
+   $active = isset( $plugins[ $file ] ) && is_plugin_active( $file );
+   if ( null === $raw && ! $active ) { continue; }
+   $version = (string) ( $plugins[ $file ]['Version'] ?? __( 'Not installed; stored data', 'site-essentials' ) );
+   $valid = ( null === $raw && 'falcon' === $id ) || is_array( $raw ) || ( 'unbloater' === $id && '' === $raw );
    if ( 'falcon' === $id && is_array( $raw ) && isset( $raw['features'] ) ) {
     $valid = is_array( $raw['features'] ) && count( $raw['features'] ) <= 200;
     if ( $valid ) { foreach ( $raw['features'] as $value ) { if ( ! is_string( $value ) || strlen( $value ) > 100 ) { $valid = false; break; } } }
    }
    if ( 'unbloater' === $id && is_array( $raw ) ) {
-    $valid = count( $raw ) <= 200;
-    if ( $valid ) { foreach ( $raw as $key => $value ) { if ( ! is_string( $key ) || strlen( $key ) > 100 || ! in_array( $value, array( '1', '0', 1, 0, true, false, '' ), true ) ) { $valid = false; break; } } }
+    $valid = count( $raw ) <= 500;
+    if ( $valid ) { foreach ( $raw as $key => $value ) { if ( ! is_string( $key ) || strlen( $key ) > 100  ) { $valid = false; break; } } }
    }
-   $result[ $id ] = array( 'name' => $name, 'version' => $version, 'active' => is_plugin_active( $file ), 'network' => $network, 'raw' => $raw, 'defaulted' => null === $raw && 'falcon' === $id,
-    'error' => ! $allowed ? __( 'Network settings require a network administrator. No network values are read.', 'site-essentials' ) : ( $version !== $tested ? __( 'This source version has not been verified. No settings are offered for takeover.', 'site-essentials' ) : ( ! $valid ? __( 'The source settings have an unexpected format. No settings are offered for takeover.', 'site-essentials' ) : '' ) ) );
+
+   if ( null === $raw && 'falcon' === $id && ! in_array( $version, array( '2.12.0', '2.12.1', '2.12.2', '2.13.0' ), true ) ) { $valid = false; }
+   $result[ $id ] = array( 'name' => $name, 'version' => $version, 'active' => $active, 'network' => $network, 'raw' => $raw, 'defaulted' => null === $raw && 'falcon' === $id,
+    'error' => ! $allowed ? __( 'Network settings require a network administrator. No network values are read.', 'site-essentials' ) : ( ! $valid ? __( 'The source settings have an unexpected format. No settings are offered for takeover.', 'site-essentials' ) : '' ) );
+  }
+  $avatar = get_option( 'wp_user_avatar_disable_gravatar', null );
+  if ( in_array( $avatar, array( '0', '1', 0, 1, true, false ), true ) ) {
+   $result['oua'] = array( 'name' => 'One User Avatar', 'version' => $plugins['one-user-avatar/one-user-avatar.php']['Version'] ?? __( 'Stored data', 'site-essentials' ), 'active' => is_plugin_active( 'one-user-avatar/one-user-avatar.php' ), 'network' => false, 'raw' => array( 'disable_gravatar' => $avatar ), 'defaulted' => false, 'error' => '' );
+  }
+  $dc = get_option( 'disable_comments_options', null );
+  $dc_network = false;
+  if ( is_multisite() && current_user_can( 'manage_network_options' ) ) {
+   $net = get_site_option( 'disable_comments_options', null );
+   $active = isset( get_site_option( 'active_sitewide_plugins', array() )['disable-comments/disable-comments.php'] );
+   $per_site = in_array( get_site_option( 'disable_comments_sitewide_settings', false ), array( true, 1, '1' ), true );
+   if ( is_array( $net ) && ( ( $active && ( ! $per_site || ! is_array( $dc ) || empty( $dc['settings_saved'] ) ) ) || null === $dc ) ) {
+    $dc = $net; $dc_network = true;
+    if ( $active && ! $per_site && isset( $dc['disabled_sites'][ 'site_' . get_current_blog_id() ] ) && ! $dc['disabled_sites'][ 'site_' . get_current_blog_id() ] ) { $dc = array( 'remove_everywhere' => false, 'disabled_post_types' => array(), 'show_existing_comments' => true ); }
+   }
+  }
+  if ( is_array( $dc ) && ( array_key_exists( 'remove_everywhere', $dc ) || array_key_exists( 'disabled_post_types', $dc ) ) ) {
+   $valid = true; $clean = array();
+   foreach ( array( 'remove_everywhere', 'show_existing_comments' ) as $key ) { if ( array_key_exists( $key, $dc ) ) { if ( ! in_array( $dc[ $key ], array( true, false, 1, 0, '1', '0' ), true ) ) { $valid = false; } else { $clean[ $key ] = $dc[ $key ]; } } }
+   if ( isset( $dc['disabled_post_types'] ) ) { $valid = $valid && is_array( $dc['disabled_post_types'] ) && count( $dc['disabled_post_types'] ) <= 100; if ( $valid ) { foreach ( $dc['disabled_post_types'] as $type ) { if ( ! is_string( $type ) || ! preg_match( '/^[a-z0-9_-]{1,80}$/D', $type ) ) { $valid = false; break; } } } if ( $valid ) { $clean['disabled_post_types'] = array_values( array_unique( $dc['disabled_post_types'] ) ); } }
+   $network = is_multisite() && isset( get_site_option( 'active_sitewide_plugins', array() )['disable-comments/disable-comments.php'] );
+   $result['dc'] = array( 'name' => 'Disable Comments', 'version' => $plugins['disable-comments/disable-comments.php']['Version'] ?? __( 'Stored data', 'site-essentials' ), 'active' => is_plugin_active( 'disable-comments/disable-comments.php' ), 'network' => $dc_network, 'raw' => $clean, 'defaulted' => false, 'error' => $network && ! current_user_can( 'manage_network_options' ) ? __( 'Disable Comments is network active. Network site-selection rules must be reviewed before local settings can be transferred.', 'site-essentials' ) : ( $valid ? '' : __( 'The source settings have an unexpected format. No settings are offered for takeover.', 'site-essentials' ) ) );
   }
   return $result;
  }
@@ -63,9 +90,11 @@ final class Takeover {
   * @return bool Source behavior, including Falcon's unsaved defaults.
   */
  private static function enabled( string $id, array $source, string $key ): bool {
-  if ( 'unbloater' === $id ) { return ( $source['raw'][ $key ] ?? null ) === '1'; }
+  if ( 'oua' === $id ) { return in_array( $source['raw'][ $key ] ?? false, array( true, 1, '1' ), true ); }
+  if ( 'dc' === $id ) { return in_array( $source['raw'][ $key ] ?? false, array( true, 1, '1' ), true ); }
+  if ( 'unbloater' === $id ) { return in_array( $source['raw'][ $key ] ?? null, array( '1', 1, true ), true ); }
   if ( null !== $source['raw'] ) { return in_array( $key, $source['raw']['features'] ?? array(), true ); }
-  return ! in_array( $key, array( 'no_gutenberg', 'no_cron', 'no_external_requests', 'no_comments', 'no_thumbnails', 'search_posts_only', 'block_ai_bots', 'limit_logins', 'maintenance_mode', 'force_login', 'smtp', 'cache', 'no_ai_features' ), true );
+  return ! in_array( $key, array( 'no_gutenberg', 'no_cron', 'no_external_requests', 'no_comments', 'no_thumbnails', 'search_posts_only', 'block_ai_bots', 'limit_logins', 'maintenance_mode', 'force_login', 'smtp', 'cache', 'no_ai_features', 'no_block_patterns' ), true );
  }
  /** Declare exact source identifiers and explicit differences in target behavior.
   * @param string $id Known source identifier.
@@ -75,7 +104,14 @@ final class Takeover {
   $jquery = __( 'Site Essentials retains jQuery Migrate for signed-in sessions and administrators.', 'site-essentials' );
   $xml = __( 'Site Essentials blocks XML-RPC requests with HTTP 403; test external publishing before removing the source plugin.', 'site-essentials' );
   $notes = __( 'Review the Site Essentials effect description; the source implementation is not copied.', 'site-essentials' );
+  if ( 'oua' === $id ) { return array( 'local_avatars' => array( array( 'disable_gravatar' ), 'bool', __( 'Site Essentials uses local images without Gravatar. Source upload permissions, shortcodes and resizing are not copied. Review image assignments separately.', 'site-essentials' ) ) ); }
+  if ( 'dc' === $id ) { return array(
+   'comments_disabled' => array( array( 'remove_everywhere' ), 'bool', $notes ),
+   'comment_types' => array( array( 'disabled_post_types' ), 'dc_types', $notes ),
+   'hide_comments' => array( array( 'show_existing_comments' ), 'dc_hide', $notes ),
+  ); }
   if ( 'falcon' === $id ) { return array(
+   'core_patterns' => array( array( 'no_block_patterns' ), 'bool', $notes ), 'remote_patterns' => array( array( 'no_block_patterns' ), 'bool', $notes ),
    'feed_links' => array( array( 'no_feed_links' ), 'bool', '' ), 'rsd' => array( array( 'no_rsd_link' ), 'bool', '' ), 'wlw' => array( array( 'no_wlwmanifest_link' ), 'bool', '' ),
    'shortlink' => array( array( 'no_shortlink' ), 'bool', '' ), 'rest_discovery' => array( array( 'no_rest_link' ), 'bool', '' ),
    'admin_email' => array( array( 'no_admin_email_confirm' ), 'bool', '' ), 'self_pingbacks' => array( array( 'no_self_pings' ), 'bool', '' ), 'emoji' => array( array( 'no_emojis' ), 'bool', '' ),
@@ -89,6 +125,7 @@ final class Takeover {
    'dashboard' => array( array( 'no_dashboard_widgets' ), 'dashboard', __( 'Only the six supported core dashboard widgets are transferred. Third-party and obsolete widgets are not removed.', 'site-essentials' ) ),
   ); }
   return array(
+   'command_palette_link' => array( array( 'remove_command_palette_admin_bar_item' ), 'bool', '' ),
    'login_language' => array( array( 'disable_login_language_dropdown' ), 'bool', '' ), 'admin_email' => array( array( 'disable_admin_email_confirmation' ), 'bool', '' ),
    'login_logo_url' => array( array( 'normalize_login_logo_url' ), 'bool', '' ), 'login_logo_text' => array( array( 'normalize_login_logo_title' ), 'bool', '' ),
    'fullscreen' => array( array( 'block_editor_autoexit_fullscreen_mode' ), 'bool', '' ), 'welcome' => array( array( 'block_editor_autoclose_welcome_guide' ), 'bool', $notes ),
@@ -118,10 +155,14 @@ final class Takeover {
    $handled = array();
    foreach ( self::mappings( $id ) as $target => $spec ) {
     list( $keys, $mode, $note ) = $spec;
+    if ( 'unbloater' === $id && array_filter( $keys, static fn( $source_key ) => array_key_exists( $source_key, is_array( $source['raw'] ) ? $source['raw'] : array() ) && ! in_array( $source['raw'][ $source_key ], array( '1', '0', 1, 0, true, false, '' ), true ) ) ) { foreach ( $keys as $skipped_key ) { $skipped[ $id ][] = $skipped_key; } continue; }
+    if ( 'dc' === $id && ! array_key_exists( $keys[0], $source['raw'] ) ) { continue; }
     $states = array_map( static fn( string $key ): bool => self::enabled( $id, $source, $key ), $keys );
     $on = in_array( true, $states, true );
     if ( ( 'both' === $mode && count( array_unique( $states ) ) > 1 ) || ( 'file_editors' === $target && is_multisite() ) || Settings::network_locked( $target ) || ( 'footer' === $target && '' !== $local['footer_text'] ) ) { continue; }
     $value = $on;
+    if ( 'dc_types' === $mode ) { $value = $source['raw']['disabled_post_types']; }
+    if ( 'dc_hide' === $mode ) { if ( ! isset( $source['raw']['disabled_post_types'] ) || ! $source['raw']['disabled_post_types'] ) { continue; } $value = ! $on; }
     if ( in_array( $mode, array( 'interval', 'revisions_zero', 'revisions_five' ), true ) ) { $value = $on ? ( 'interval' === $mode ? 60 : ( 'revisions_five' === $mode ? 5 : 0 ) ) : ( 'interval' === $mode ? 0 : -1 ); }
     if ( 'editors' === $mode ) {
      $items = array_values( get_post_types( array( 'show_ui' => true ) ) );
@@ -219,17 +260,18 @@ final class Takeover {
  public function page(): void {
   if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) { return; }
   $review = self::review();
-  echo '<div class="wrap se-root se-takeover"><header class="se-header"><img class="se-brand-icon" src="' . esc_url( plugins_url( 'assets/images/icon-128.png', SITE_ESSENTIALS_FILE ) ) . '" width="56" height="56" alt=""><div><h1>Site Essentials</h1><p>' . esc_html__( 'Review Falcon and Unbloater settings', 'site-essentials' ) . '</p></div></header><div class="wp-header-end"></div>';
+  echo '<div class="wrap se-root se-takeover"><header class="se-header"><img class="se-brand-icon" src="' . esc_url( plugins_url( 'assets/images/icon-128.png', SITE_ESSENTIALS_FILE ) ) . '" width="56" height="56" alt=""><div><h1>Site Essentials</h1><p>' . esc_html__( 'Review settings from other plugins', 'site-essentials' ) . '</p></div></header><div class="wp-header-end"></div>';
   if ( 'saved' === ( $_GET['se_takeover'] ?? null ) ) { echo '<div class="notice inline notice-success"><p>' . esc_html__( 'Selected settings taken over. The previous Site Essentials configuration is available for restoration.', 'site-essentials' ) . '</p></div>'; }
   if ( 'unchanged' === ( $_GET['se_takeover'] ?? null ) ) { echo '<div class="notice inline notice-info"><p>' . esc_html__( 'No settings changed. The previous configuration is unchanged.', 'site-essentials' ) . '</p></div>'; }
-  echo '<p><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-transfer' ) ) . '">' . esc_html__( 'Back to Site Essentials', 'site-essentials' ) . '</a></p><div class="se-card"><h2>' . esc_html__( 'One-time settings takeover', 'site-essentials' ) . '</h2><p>' . esc_html__( 'Only selected local settings change. Source plugins, source settings, network policies, personal exceptions and content stay unchanged. Remove the old plugins yourself after checking the result.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Every choice starts with Keep current. Choose a source explicitly for each setting, including conflicts. This is a translation to Site Essentials behavior, not a full copy of another plugin.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Verified source versions: Falcon 2.12.0 and Unbloater 1.7.0. Other versions are detected but not imported.', 'site-essentials' ) . '</p>';
+  echo '<p><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-transfer' ) ) . '">' . esc_html__( 'Back to Site Essentials', 'site-essentials' ) . '</a></p><div class="se-card"><h2>' . esc_html__( 'One-time settings takeover', 'site-essentials' ) . '</h2><p>' . esc_html__( 'Only selected local settings change. Source plugins, source settings, network policies, personal exceptions and content stay unchanged. Remove the old plugins yourself after checking the result.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Every choice starts with Keep current. Choose a source explicitly for each setting, including conflicts. This is a translation to Site Essentials behavior, not a full copy of another plugin.', 'site-essentials' ) . '</p><p>' . esc_html__( 'Recognizable stored settings are reviewed independently of the plugin version. Missing values are interpreted only when their meaning is known. Source plugins may be inactive or removed.', 'site-essentials' ) . '</p>';
   foreach ( $review['sources'] as $source ) {
    echo '<h3>' . esc_html( $source['name'] . ' ' . $source['version'] ) . '</h3><p>' . esc_html( $source['active'] ? __( 'Active: overlapping functions may still be controlled by the source plugin until you deactivate it.', 'site-essentials' ) : __( 'Installed but inactive: stored settings can be reviewed.', 'site-essentials' ) ) . '</p><p>' . esc_html( $source['network'] ? __( 'Network source; takeover applies only to this website.', 'site-essentials' ) : __( 'Source settings belong to this website.', 'site-essentials' ) ) . '</p>';
    if ( $source['defaulted'] && ! $source['error'] ) { echo '<p>' . esc_html__( 'Falcon has no saved configuration; its verified built-in defaults are shown.', 'site-essentials' ) . '</p>'; }
    if ( $source['error'] ) { echo '<p role="status">' . esc_html( $source['error'] ) . '</p>'; }
   }
-  if ( ! $review['sources'] ) { echo '<p>' . esc_html__( 'Neither Falcon nor Unbloater is installed in its standard plugin directory.', 'site-essentials' ) . '</p>'; }
+  if ( ! $review['sources'] ) { echo '<p>' . esc_html__( 'No recognizable source settings were found.', 'site-essentials' ) . '</p>'; }
   echo '</div>';
+  echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=se-avatar-takeover' ) ) . '">' . esc_html__( 'Review One User Avatar assignments', 'site-essentials' ) . '</a></p>';
   if ( $review['rows'] ) {
    echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="site_essentials_takeover"><input type="hidden" name="revision" value="' . esc_attr( $review['revision'] ) . '">';
    wp_nonce_field( Admin::nonce_action( 'site_essentials_takeover' ) );
@@ -259,6 +301,7 @@ final class Takeover {
   $policy_keys = array( 'disable_login_language_dropdown' => 'login_language', 'disable_admin_email_confirmation' => 'admin_email', 'no_admin_email_confirm' => 'admin_email', 'normalize_login_logo_url' => 'login_logo_url', 'normalize_login_logo_title' => 'login_logo_text', 'no_update_nags' => 'update_notice', 'remove_update_available_notice' => 'update_notice' );
   if ( isset( $policy_keys[ $key ] ) && Settings::network_locked( $policy_keys[ $key ] ) ) { return __( 'This option is controlled by network policy. Its local choice is retained.', 'site-essentials' ); }
   $labels = array(
+   'disable_command_palette' => __( 'Complete command palette shutdown is not transferred. Site Essentials can hide only its toolbar entry.', 'site-essentials' ),
    'no_heartbeat' => __( 'Complete Heartbeat shutdown: no equivalent; configure intervals separately if needed.', 'site-essentials' ),
    'no_gutenberg' => __( 'Removal of frontend block styles: not transferred; editor choices are offered above.', 'site-essentials' ),
    'no_dashboard_widgets' => __( 'Third-party dashboard widget removal: not transferred; supported core widgets are offered above.', 'site-essentials' ),
@@ -286,7 +329,7 @@ final class Takeover {
    'no_cron' => __( 'Disabling WordPress Cron is not transferred.', 'site-essentials' ),
    'no_external_requests' => __( 'Blocking all external requests is not transferred.', 'site-essentials' ),
    'force_login' => __( 'Requiring login for all visitors has no equivalent in Site Essentials.', 'site-essentials' ),
-   'maintenance_mode' => __( 'Maintenance mode has no equivalent in Site Essentials.', 'site-essentials' ),
+   'maintenance_mode' => __( 'Site Essentials provides maintenance mode, but this source configuration is not transferred automatically.', 'site-essentials' ),
   );
   return $labels[ $key ] ?? __( 'Source function without a safe matching takeover.', 'site-essentials' );
  }

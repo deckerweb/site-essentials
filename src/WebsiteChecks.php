@@ -7,6 +7,7 @@ final class WebsiteChecks {
  const OPTION = 'site_essentials_checks';
  /** Register visibility acknowledgement invalidation and protected admin actions. @return void */
  public function boot(): void {
+  add_action( 'admin_post_se_check_notice', array( $this, 'notice_action' ) );
   add_action( 'update_option_blog_public', array( $this, 'index_changed' ), 10, 2 );
   if ( is_admin() ) {
    add_action( 'admin_notices', array( $this, 'notice' ) );
@@ -95,20 +96,82 @@ final class WebsiteChecks {
   * @return string
   */
  public function revision( array $status ): string { return hash( 'sha256', wp_json_encode( array( self::state(), get_option( 'blog_public' ), get_option( 'wp_page_for_privacy_policy' ), $status ) ) ); }
- /** Render one compact warning for authorized local administrators only. @return void */
+ /** Return only enabled findings, excluding consciously confirmed settings.
+  * @return array<string,string> Stable structural identities without page content.
+  */
+ public function findings(): array {
+  if ( ! Settings::get( 'check_indexing' ) && ! Settings::get( 'check_privacy' ) && ! Settings::get( 'check_imprint' ) ) { return array(); }
+  $status = $this->status(); $issues = array();
+  if ( Settings::get( 'check_indexing' ) && 'discouraged' === $status['indexing'] ) { $issues['indexing'] = 'discouraged'; }
+  foreach ( array( 'privacy', 'imprint' ) as $kind ) {
+   if ( Settings::get( 'check_' . $kind ) && ! in_array( $status[ $kind ]['status'], array( 'present', 'confirmed' ), true ) ) { $issues[ $kind ] = $status[ $kind ]['status'] . ':' . $status[ $kind ]['id']; }
+  }
+  return $issues;
+ }
+ /** Scope personal notice preferences to the current website.
+  * @return string
+  */
+ public static function notice_key(): string { return '_site_essentials_check_notice_' . get_current_blog_id(); }
+ /** Render one informational summary on the dashboard or SE settings, never work screens.
+  * @return void
+  */
  public function notice(): void {
   if ( is_network_admin() || ! current_user_can( 'manage_options' ) ) { return; }
-  if ( isset( $_GET['se_check_done'] ) && '1' === $_GET['se_check_done'] ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'Website check decision saved.', 'site-essentials' ) . '</p></div>'; }
-  if ( ! Settings::get( 'check_indexing' ) && ! Settings::get( 'check_privacy' ) && ! Settings::get( 'check_imprint' ) ) { return; }
-  $status = $this->status(); $issues = array();
-  if ( Settings::get( 'check_indexing' ) && 'discouraged' === $status['indexing'] ) { $issues[] = 'indexing'; }
-  foreach ( array( 'privacy', 'imprint' ) as $kind ) { if ( Settings::get( 'check_' . $kind ) && ! in_array( $status[ $kind ]['status'], array( 'present', 'confirmed' ), true ) ) { $issues[] = $kind; } }
-  if ( ! $issues ) { return; }
-  echo '<div class="notice notice-warning" id="se-website-check-notice"><p><strong>' . esc_html__( 'Site Essentials: website checks', 'site-essentials' ) . '</strong></p><ul>';
-  foreach ( $issues as $kind ) { echo '<li>' . esc_html( $this->message( $kind, $status ) ) . '</li>'; }
-  echo '</ul><p><a class="button" href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-checks' ) ) . '">' . esc_html__( 'Review website checks', 'site-essentials' ) . '</a></p>';
-  if ( in_array( 'indexing', $issues, true ) ) { $this->action_form( 'keep_indexing', $this->revision( $status ), __( 'Intentionally discouraged: keep this setting', 'site-essentials' ) ); $this->action_form( 'enable_indexing', $this->revision( $status ), __( 'Allow search engine indexing', 'site-essentials' ), true ); }
-  echo '</div>';
+  $screen = get_current_screen();
+  if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'settings_page_site-essentials' ), true ) ) { return; }
+  if ( 'settings_page_site-essentials' === $screen->id && isset( $_GET['se_check_done'] ) && '1' === $_GET['se_check_done'] ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'Website check decision saved.', 'site-essentials' ) . '</p></div>'; }
+  $issues = $this->findings(); $user = get_current_user_id();
+  if ( ! $issues ) { if ( get_user_meta( $user, self::notice_key(), true ) ) { delete_user_meta( $user, self::notice_key() ); } return; }
+  $signature = hash( 'sha256', wp_json_encode( $issues ) ); $stored = get_user_meta( $user, self::notice_key(), true );
+  $known = is_array( $stored ) && is_array( $stored['findings'] ?? null ) ? $stored['findings'] : array();
+  if ( is_array( $stored ) && ! array_diff_assoc( $issues, $known ) && ( 0 === (int) ( $stored['until'] ?? 0 ) || (int) $stored['until'] > time() ) ) {
+   // Resolving a finding must not re-notify unchanged remaining findings.
+   if ( $known !== $issues ) { update_user_meta( $user, self::notice_key(), array( 'signature' => $signature, 'findings' => $issues, 'until' => (int) ( $stored['until'] ?? 0 ) ) ); }
+   return;
+  }
+  /* translators: %s: number of current website-check findings. */
+  echo '<div class="notice notice-info" id="se-website-check-notice"><p><strong>' . esc_html( sprintf( _n( 'Website checks: %s open notice.', 'Website checks: %s open notices.', count( $issues ), 'site-essentials' ), number_format_i18n( count( $issues ) ) ) ) . '</strong> <a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-checks' ) ) . '">' . esc_html__( 'Review website checks', 'site-essentials' ) . '</a> ';
+  echo '</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px">';
+  foreach ( array( 'later' => __( 'Remind me in 7 days', 'site-essentials' ), 'dismiss' => __( 'Dismiss for me', 'site-essentials' ) ) as $operation => $label ) {
+   echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0"><input type="hidden" name="action" value="se_check_notice"><input type="hidden" name="notice_screen" value="' . esc_attr( $screen->id ) . '"><input type="hidden" name="notice_operation" value="' . esc_attr( $operation ) . '"><input type="hidden" name="notice_signature" value="' . esc_attr( $signature ) . '">';
+   wp_nonce_field( 'se_check_notice_' . get_current_blog_id(), 'se_check_notice_nonce' );
+   echo '<button class="button-link" type="submit">' . esc_html( $label ) . '</button></form>';
+  }
+  echo '</div></div>';
+  // Personal display history only; check settings and confirmations are unchanged.
+  update_user_meta( $user, self::notice_key(), array( 'signature' => $signature, 'findings' => $issues, 'until' => 0 ) );
+ }
+ /** Validate a personal dismissal/reminder without changing any website setting.
+  * @param array $request Submitted fields.
+  * @return bool Whether a valid preference was stored.
+  */
+ public function save_notice( array $request ): bool {
+  if ( is_network_admin() || ! current_user_can( 'manage_options' ) || ! is_string( $request['se_check_notice_nonce'] ?? null ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $request['se_check_notice_nonce'] ) ), 'se_check_notice_' . get_current_blog_id() ) ) { return false; }
+  $operation = $request['notice_operation'] ?? ''; $signature = $request['notice_signature'] ?? '';
+  if ( ! is_string( $operation ) || ! in_array( $operation, array( 'later', 'dismiss' ), true ) || ! is_string( $signature ) || ! hash_equals( hash( 'sha256', wp_json_encode( $this->findings() ) ), sanitize_text_field( wp_unslash( $signature ) ) ) ) { return false; }
+  $value = array( 'signature' => sanitize_text_field( wp_unslash( $signature ) ), 'findings' => $this->findings(), 'until' => 'later' === $operation ? time() + 7 * DAY_IN_SECONDS : 0 );
+  update_user_meta( get_current_user_id(), self::notice_key(), $value );
+  return get_user_meta( get_current_user_id(), self::notice_key(), true ) === $value;
+ }
+ /** Handle POST-only preferences and return to a fixed dashboard URL.
+  * @return void
+  */
+ public function notice_action(): void {
+  $method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+  if ( 'post' !== $method || ! is_string( $_REQUEST['se_check_notice_nonce'] ?? null ) ) { wp_die( esc_html__( 'The request could not be verified. Reload the page and try again.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
+  check_admin_referer( 'se_check_notice_' . get_current_blog_id(), 'se_check_notice_nonce' );
+  if ( ! $this->save_notice( $_POST ) ) { wp_die( esc_html__( 'The request could not be verified. Reload the page and try again.', 'site-essentials' ), '', array( 'response' => 403 ) ); }
+  $screen = isset( $_POST['notice_screen'] ) && is_string( $_POST['notice_screen'] ) ? sanitize_key( wp_unslash( $_POST['notice_screen'] ) ) : '';
+  wp_safe_redirect( admin_url( 'settings_page_site-essentials' === $screen ? 'options-general.php?page=site-essentials#se-checks' : 'index.php' ) ); exit;
+ }
+ /** Keep a persistent, compact entry in the existing SE dashboard widget.
+  * @return void
+  */
+ public static function widget_summary(): void {
+  if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) { return; }
+  $count = count( ( new self() )->findings() ); if ( ! $count ) { return; }
+  /* translators: %s: number of current website-check findings. */
+  echo '<p><a href="' . esc_url( admin_url( 'options-general.php?page=site-essentials#se-checks' ) ) . '">' . esc_html( sprintf( _n( 'Review %s website notice', 'Review %s website notices', $count, 'site-essentials' ), number_format_i18n( $count ) ) ) . '</a></p>';
  }
  /** Explain structural status without claiming legal compliance.
   * @param string $kind Check identifier.
@@ -147,6 +210,9 @@ final class WebsiteChecks {
   $status = $this->status();
   echo '<div class="se-card"><h3>' . esc_html__( 'Review website checks', 'site-essentials' ) . '</h3><p>' . esc_html__( 'These checks verify visibility, publication and recognizable content. They do not assess legal text quality. Page assignments and confirmations stay on this site and are not exported.', 'site-essentials' ) . '</p>';
   echo '<p>' . esc_html__( 'Indexing decision', 'site-essentials' ) . ': ' . esc_html( 'confirmed' === $status['indexing'] ? __( 'Intentionally discouraged', 'site-essentials' ) : ( 'allowed' === $status['indexing'] ? __( 'Indexing allowed', 'site-essentials' ) : __( 'Decision needed', 'site-essentials' ) ) ) . '</p>';
+  if ( 'discouraged' === $status['indexing'] ) {
+   echo '<p><button class="button" type="submit" form="se-check-keep-indexing-form">' . esc_html__( 'Intentionally discouraged: keep this setting', 'site-essentials' ) . '</button></p><p><label><input type="checkbox" form="se-check-enable-indexing-form" name="confirm_indexing" value="1" required> ' . esc_html__( 'I want to change the WordPress visibility setting to allow indexing.', 'site-essentials' ) . '</label></p><p><button class="button" type="submit" form="se-check-enable-indexing-form">' . esc_html__( 'Allow search engine indexing', 'site-essentials' ) . '</button></p>';
+  }
   echo '<p class="se-control-row"><label for="se-imprint-page">' . esc_html__( 'Explicit imprint page', 'site-essentials' ) . '</label> ';
   $dropdown = wp_dropdown_pages( array( 'name' => 'imprint_page', 'id' => 'se-imprint-page', 'selected' => (int) ( self::state()['imprint_page'] ?? 0 ), 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'show_option_none' => __( 'Detect Impressum or Imprint automatically', 'site-essentials' ), 'option_none_value' => '0', 'echo' => 0 ) );
   echo str_replace( '<select ', '<select form="se-check-assignment-form" ', $dropdown );
@@ -186,7 +252,7 @@ final class WebsiteChecks {
  public function forms(): void {
   if ( is_network_admin() || ! current_user_can( 'manage_options' ) || 'site-essentials' !== ( $_GET['page'] ?? '' ) ) { return; }
   $revision = $this->revision( $this->status() );
-  foreach ( array( 'assignment' => 'assign_imprint', 'confirm-privacy' => 'confirm_privacy', 'confirm-imprint' => 'confirm_imprint', 'reset' => 'reset' ) as $id => $operation ) { echo '<form id="se-check-' . esc_attr( $id ) . '-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'; $this->hidden( $operation, $revision ); echo '</form>'; }
+  foreach ( array( 'keep-indexing' => 'keep_indexing', 'enable-indexing' => 'enable_indexing', 'assignment' => 'assign_imprint', 'confirm-privacy' => 'confirm_privacy', 'confirm-imprint' => 'confirm_imprint', 'reset' => 'reset' ) as $id => $operation ) { echo '<form id="se-check-' . esc_attr( $id ) . '-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'; $this->hidden( $operation, $revision ); echo '</form>'; }
  }
  /** Validate and apply a local administrator decision without altering page content. @return void */
  public function action(): void {

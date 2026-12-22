@@ -23,3 +23,7 @@ Die fünf Loginvorgaben betreffen Sprachauswahl, Bestätigung der Administrator-
 Die separate ID-Option ergänzt die Netzwerkbenutzerliste um Kopieren und numerische Sortierung. Sie verändert weder Rollen noch die Auswahl lokaler Benutzerlisten.
 
 Netzwerkvorgaben überschreiben lokale Einstellungen nicht. Sie bestimmen deren wirksames Ergebnis und sperren das lokale Feld. Beim Aufheben gelten wieder die gespeicherten lokalen Werte. Der Netzwerk-Reset entfernt alle sieben Vorgaben und schaltet die Netzwerk-ID-Spalte aus; lokale Einstellungen bleiben erhalten.
+
+## Neue Websites, Supportinformationen und Diagnose
+
+Netzwerkadministratoren können ein Startpreset für neue Websites wählen. Vorhandene Websites und Einstellungen werden nicht geändert. Gemeinsame Supportinformationen lassen sich für ausgewählte Rollen anbieten; ein separat gespeichertes lokales Informationswidget hat Vorrang, auch bei lokaler Abschaltung. Die paginierte Netzwerkübersicht liest gespeicherte Diagnoseergebnisse und native Uploadquoten. Sie durchsucht keine Dateien, ändert keine Quoten und bewertet keine rechtliche Eignung. Diese Hilfen sind von erzwungenen Login-/Core-Vorgaben getrennt.

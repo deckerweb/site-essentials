@@ -2,9 +2,9 @@
 Contributors: daveshine
 Tags: admin, settings, multisite, cleanup
 Requires at least: 7.1
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Site Essentials makes everyday work with WordPress easier. It brings useful tool
 Set up WordPress to suit your website. Clear options and prepared presets make configuration easier. You decide which settings apply and which features are active. Review a preset before applying it, save your choices and reuse proven configurations through import and export.
 
 = Bring your existing settings along. =
-Already using Unbloater, Falcon or both? The guided one-time takeover previews matching settings and highlights conflicts before you confirm changes. Configuration recovery remains available until a later settings save replaces the previous snapshot. You deactivate and remove the old plugins yourself. Guided settings takeover is provided specifically for Falcon and Unbloater.
+Already using Unbloater, Falcon or both? The guided one-time takeover previews matching settings and highlights conflicts before you confirm changes. Configuration recovery remains available until a later settings save replaces the previous snapshot. You deactivate and remove the old plugins yourself. Recognizable stored settings from Falcon, Unbloater and Disable Comments can be reviewed even after deactivation. One User Avatar image assignments and its default image have a separate, selected-copy review. Unknown or ambiguous data is not guessed.
 
 = Administration your clients can work with. =
 Hide rarely needed areas and make important settings easier to understand. Control access to menus, widgets and the Customizer by role, with local exceptions for individual users. These personal exceptions stay on the website and are excluded from exports.
@@ -35,7 +35,7 @@ Use your own user images from the Media Library. When enabled, the local avatar 
 Get administrator reminders when search indexing is discouraged, and confirm an intentional decision. Also check for missing, unpublished or detectably empty privacy and imprint pages. These checks do not assess legal compliance or the quality of legal text.
 
 = Several tasks. One shared place. =
-Depending on the functions you need, Site Essentials can replace individual plugins: disable comments completely or selectively (Disable Comments and similar); use local avatars (One User Avatar and similar); set alternative post destinations and selectively copy existing Page Links To targets; or display a native WordPress maintenance page. This does not promise full feature parity. Page Links To target copying is separate from the Falcon/Unbloater settings takeover; other plugins' data is not automatically migrated.
+Depending on the functions you need, Site Essentials can replace individual plugins: disable comments completely or selectively (Disable Comments and similar); use local avatars (One User Avatar and similar); set alternative post destinations and selectively copy existing Page Links To targets; or display a native WordPress maintenance page. This does not promise full feature parity. Page Links To target copying is separate from the Falcon/Unbloater settings takeover; other plugins’ data is copied only through the supported, explicitly confirmed reviews.
 
 = Site Health you can understand =
 Identify reliable sources, choose individual checks and omit selected information only from copied reports. The optional Dashboard overview shows cached results with a timestamp. Disabling a check does not fix its cause.
@@ -150,6 +150,52 @@ Own settings, named local presets, previous configuration and network policy rem
 Full FAQ: https://github.com/deckerweb/site-essentials/blob/main/FAQ.md
 
 == Changelog ==
+
+= 1.4.0 =
+
+* New: Independent post-author and moderation-team labels for the admin conversation view and frontend, with site defaults and administrator-controlled profile overrides.
+* New: Optional Gravatar takeover for registered users and guest comment authors, with separate authorization and local storage.
+* New: Local initials and geometric patterns as avatar replacements; personal images retain priority.
+* New: Optional native page excerpts without automatic frontend output.
+* New: Concise section help in Site Health.
+* New: Optional website time and time zone in the Site Health dashboard widget.
+* New: Start presets for newly created network sites.
+* New: Shared network support information with local overrides.
+* New: Paginated overview of stored network diagnostics and native upload quotas.
+* New: Optional automatic-save interval.
+* New: Optional trash retention period.
+* New: Prevent installation of newly bundled themes during core upgrades.
+* New: Hide only the command palette toolbar entry.
+* New: Optional controls for the native comment website field and author link.
+* New: Choose recipients for native comment notifications.
+* New: Optional contact address in account-change messages.
+* New: Consistent new upload filenames with preserved existing settings and files.
+* New: Remove only empty cron containers during native schedule writes.
+* New: Disable Comments settings takeover.
+* New: Review and copy One User Avatar assignments and default image.
+* Improved: On/off switches for independent binary settings; selection and confirmation checkboxes retain their purpose.
+* Improved: Comment labels share one responsive group with separate admin/frontend choices and paired label fields.
+* Improved: Website-check notices are compact and personal, with reminders; work screens stay clear and full results remain on the review page.
+* Improved: The narrow featured-image column appears before the title, links to the editor and preserves native mobile row actions.
+* Improved: Compact conversation entries with a bounded scrolling list, persistent page controls and direct page selection.
+* Improved: Conversations link to native spam review when Antispam Bee is active.
+* Improved: Settings takeover recognizes stored data independently of exact source versions.
+* Improved: Clearer XML-RPC integration warnings.
+* Improved: German translations include native PHP translation files.
+* Fixed: FluentComments direct comment queries, shortcode and block respect SE comment visibility rules.
+* Fixed: Automatic conversation read marking uses the form action URL reliably.
+* Fixed: Local avatars in the admin account toolbar and optional SE user column remain visible when frontend avatars are disabled.
+* Fixed: Dashboard widget settings retain appropriate inner spacing.
+* Fixed: Conversation spam and trash actions preserve native moderation hooks and restore metadata.
+* Fixed: Legacy Antispam Bee 2 spam reasons remain readable with Antispam Bee 3.
+* Fixed: Conversation replies report pending or spam status instead of a generic success message.
+* Fixed: Avatar replacement settings fit narrow screens, including long translated choices.
+* Fixed: Automatic maintenance pausing preserves concurrent administrator changes.
+* Fixed: Failed configuration saves preserve the active settings and previous rollback state, with recovery after interrupted writes.
+* Fixed: Update package verification uses the active WordPress filesystem adapter.
+* Fixed: Gravatar import jobs and attempts are indexed for targeted cleanup with persistent object caches.
+* Fixed: Administrative write locks avoid scanning guest-avatar assignments.
+* Fixed: The RESET confirmation field uses the native WordPress input height.
 
 = 1.3.0 =
 * New: Random content redirects are disabled by default on WordPress 7.2. A saved choice is preserved; turn off the SE restriction to allow the core feature.

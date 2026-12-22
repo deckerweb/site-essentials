@@ -6,11 +6,12 @@ defined( 'ABSPATH' ) || exit;
 final class MediaComfort {
  /** Register cheap gated native hooks. @return void */
  public function boot(): void {
-  add_filter( 'sanitize_file_name', array( $this, 'filename' ), 20 );
+  add_filter( 'sanitize_file_name', array( $this, 'filename' ), 20, 2 );
   add_action( 'restrict_manage_posts', array( $this, 'search_control' ) );
   add_action( 'pre_get_posts', array( $this, 'search_query' ) );
   add_filter( 'query_vars', array( $this, 'query_vars' ) );
   add_action( 'add_meta_boxes_attachment', array( $this, 'image_box' ) );
+  add_action( 'admin_enqueue_scripts', array( $this, 'column_assets' ) );
   add_action( 'current_screen', array( $this, 'columns' ) );
   add_filter( 'manage_users_columns', array( $this, 'user_columns' ) );
   add_filter( 'manage_users_custom_column', array( $this, 'user_value' ), 10, 3 );
@@ -21,7 +22,28 @@ final class MediaComfort {
   * @param string $name Sanitized candidate filename.
   * @return string Filename for native uniqueness checks.
   */
- public function filename( string $name ): string { return Settings::get( 'upload_lowercase' ) ? ( function_exists( 'mb_strtolower' ) ? mb_strtolower( $name, 'UTF-8' ) : strtolower( $name ) ) : $name; }
+ public function filename( string $name, string $raw = '' ): string {
+  static $normalizing = false;
+  if ( $normalizing ) { return $name; }
+  $mode = (int) Settings::get( 'upload_filename_mode' );
+  if ( 0 === $mode ) { return $name; }
+  if ( 2 === $mode ) {
+   // Work on the already sanitized name; retain WordPress's extension defenses.
+   $ext = pathinfo( $name, PATHINFO_EXTENSION );
+   $source = wp_basename( '' !== $raw ? $raw : $name );
+   $raw_ext = pathinfo( $source, PATHINFO_EXTENSION );
+   $base = '' === $raw_ext ? $source : substr( $source, 0, -strlen( $raw_ext ) - 1 );
+   $base = remove_accents( $base );
+   $base = preg_replace( '/[^\p{L}\p{N}]+/u', '-', $base );
+   $base = trim( (string) $base, '-' );
+   if ( '' !== $base ) {
+    $normalizing = true;
+    try { $name = sanitize_file_name( $base . ( '' === $ext ? '' : '.' . $ext ) ); } finally { $normalizing = false; }
+   }
+  }
+  return function_exists( 'mb_strtolower' ) ? mb_strtolower( $name, 'UTF-8' ) : strtolower( $name );
+ }
+
  /** Native title-only search choice, isolated from frontend and media grids. @return void */
  public function search_control(): void {
   $screen = get_current_screen(); $type = $screen && $screen->post_type ? get_post_type_object( $screen->post_type ) : null;
@@ -83,8 +105,18 @@ final class MediaComfort {
   $type = get_post_type_object( $screen->post_type );
   if ( ! $type || ! $type->public || ! current_user_can( $type->cap->edit_posts ) ) { return; }
   add_filter( 'manage_edit-' . $type->name . '_sortable_columns', array( $this, 'sortable' ) );
-  add_filter( 'manage_' . $type->name . '_posts_columns', array( $this, 'content_columns' ) );
+  add_filter( 'manage_' . $type->name . '_posts_columns', array( $this, 'content_columns' ), 99 );
   add_action( 'manage_' . $type->name . '_posts_custom_column', array( $this, 'content_value' ), 10, 2 );
+ }
+ /** Load narrow, column-specific styles only where the image column can appear.
+  * @param string $hook Current admin screen hook.
+  * @return void
+  */
+ public function column_assets( string $hook ): void {
+  if ( 'edit.php' !== $hook || ! in_array( 'image', Settings::get( 'extra_columns' ), true ) || is_network_admin() ) { return; }
+  $screen = get_current_screen(); $type = $screen && $screen->post_type ? get_post_type_object( $screen->post_type ) : null;
+  if ( ! $screen || 'edit' !== $screen->base || ! $type || ! $type->public || ! current_user_can( $type->cap->edit_posts ) ) { return; }
+  wp_enqueue_style( 'se-featured-image-column', plugins_url( 'assets/featured-image-column.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_ASSET_VERSION );
  }
  /** Add only the selected optional columns.
   * @param array $columns Existing columns.
@@ -92,7 +124,15 @@ final class MediaComfort {
   */
  public function content_columns( array $columns ): array {
   $selected = Settings::get( 'extra_columns' );
-  if ( in_array( 'image', $selected, true ) ) { $columns['se_featured_image'] = __( 'Featured image', 'site-essentials' ); }
+  if ( in_array( 'image', $selected, true ) ) {
+   unset( $columns['se_featured_image'] ); $ordered = array();
+   foreach ( $columns as $key => $label ) {
+    if ( 'title' === $key ) { $ordered['se_featured_image'] = '<abbr title="' . esc_attr__( 'Featured image', 'site-essentials' ) . '" aria-label="' . esc_attr__( 'Featured image', 'site-essentials' ) . '">' . esc_html__( 'Image', 'site-essentials' ) . '</abbr>'; }
+    $ordered[ $key ] = $label;
+   }
+   if ( ! isset( $ordered['se_featured_image'] ) ) { $ordered['se_featured_image'] = '<abbr title="' . esc_attr__( 'Featured image', 'site-essentials' ) . '" aria-label="' . esc_attr__( 'Featured image', 'site-essentials' ) . '">' . esc_html__( 'Image', 'site-essentials' ) . '</abbr>'; }
+   $columns = $ordered;
+  }
   if ( in_array( 'modified', $selected, true ) ) { $columns['se_modified'] = __( 'Last modified', 'site-essentials' ); }
   return $columns;
  }
@@ -108,7 +148,14 @@ final class MediaComfort {
   */
  public function content_value( string $column, int $id ): void {
   if ( ! current_user_can( 'edit_post', $id ) ) { return; }
-  if ( 'se_featured_image' === $column ) { echo wp_kses_post( get_the_post_thumbnail( $id, array( 48, 48 ) ) ); }
+  if ( 'se_featured_image' === $column ) {
+   $image = get_the_post_thumbnail( $id, array( 48, 48 ) ); $url = get_edit_post_link( $id, 'raw' );
+   if ( $image && $url ) {
+    /* translators: %s: post title. */
+    echo '<a href="' . esc_url( $url ) . '" aria-label="' . esc_attr( sprintf( __( 'Edit: %s', 'site-essentials' ), get_the_title( $id ) ) ) . '">' . wp_kses_post( $image ) . '</a>';
+   } elseif ( $image ) { echo wp_kses_post( $image ); }
+   else { echo '<span aria-hidden="true">&mdash;</span><span class="screen-reader-text">' . esc_html__( 'No featured image', 'site-essentials' ) . '</span>'; }
+  }
   if ( 'se_modified' === $column ) { /* translators: Native WordPress date-column format: 1: date, 2: time. */
    $core = get_translations_for_domain( 'default' );
    echo esc_html( sprintf( $core->translate( '%1$s at %2$s' ), get_post_modified_time( $core->translate( 'Y/m/d' ), false, $id, true ), get_post_modified_time( $core->translate( 'g:i a' ), false, $id, true ) ) ); }

@@ -19,12 +19,14 @@ if ( is_multisite() ) {
  }
 }
 require_once __DIR__ . '/src/Storage110.php';
+require_once __DIR__ . '/src/GravatarImport.php';
 $site_essentials_cleanup_sites = is_multisite() ? get_sites( array( 'fields' => 'ids', 'number' => 100, 'offset' => 0 ) ) : array( get_current_blog_id() );
 $site_essentials_cleanup_offset = 0;
 do {
  foreach ( $site_essentials_cleanup_sites as $site_essentials_site_id ) {
   if ( is_multisite() ) { switch_to_blog( (int) $site_essentials_site_id ); }
   \Deckerweb\SiteEssentials\Storage110::clear();
+  \Deckerweb\SiteEssentials\GravatarImport::clear_temporary();
   delete_option( 'site_essentials_random_state' );
   delete_transient( 'site_essentials_conversation_index' );
   delete_metadata( 'user', 0, '_site_essentials_avatar_uploads_' . get_current_blog_id(), '', true );

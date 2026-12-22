@@ -2,9 +2,19 @@
 
 [Deutsch](Funktionen) · [User guide](User-guide) · [Home](Home)
 
-For **Site Essentials 1.3.0**. Features and boundaries, grouped by task.
+For **Site Essentials 1.4.0**. Features and boundaries, grouped by task.
 
 All features at a glance, grouped by task. You decide what to enable for your website. Three administrator checks are enabled by default; other optional modules are activated deliberately. Individual features have the limitations explained below.
+
+## New in 1.4.0
+
+- [Local avatars](Local-avatars): optional Gravatar takeover, One User Avatar assignments and local initials/patterns, with independent admin visibility.
+- [Comment conversations](Comment-conversations): compact navigation and separate post-author/team labels for admin and frontend.
+- [Multisite conveniences](Network-policies): new-site presets, shared support information and stored diagnostic overview.
+- Native page excerpts, autosave interval and trash retention; existing content is retained.
+- Three new-upload filename choices; existing files and URLs stay unchanged.
+- Quiet personal website-check reminders, section help and a website-time row.
+- On/off switches for binary settings; choice and confirmation checkboxes retain their purpose.
 
 ## Settings & presets
 

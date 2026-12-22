@@ -3,7 +3,7 @@
  * Plugin Name: Site Essentials
  * Plugin URI: https://deckerwebplugins.com/en/plugins/site-essentials/
  * Description: Configure WordPress core behavior with focused controls, reusable presets and site-specific settings.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Requires at least: 7.1
  * Requires PHP: 8.2
  * Author: David Decker – DECKERWEB
@@ -20,9 +20,9 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'SITE_ESSENTIALS_FILE', __FILE__ );
-define( 'SITE_ESSENTIALS_VERSION', '1.3.0' );
-define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.3.0-maintenance1' );
-foreach ( array( 'Conversations', 'Features130', 'ContentOverview', 'Schema', 'WriteLock', 'Settings', 'Presets', 'Collections', 'Runtime', 'Media', 'AlternativeTargets', 'MenuInterface', 'Access', 'Appearance', 'CoreExtras', 'Comfort', 'RuleStatus', 'SitePanels', 'DashboardInfo', 'DefaultAvatar', 'MediaComfort', 'Essentials110', 'Menus110', 'Storage110', 'Maintenance', 'MaintenanceLegal', 'MaintenanceAccess', 'Health120', 'Abilities120', 'Blog', 'PhpInfo', 'WebsiteChecks', 'PublicChecks', 'EditorEmbeds', 'SiteIdentity', 'CommentsOff', 'Avatars', 'Reports', 'Integrations', 'Updates', 'Admin' ) as $site_essentials_class ) {
+define( 'SITE_ESSENTIALS_VERSION', '1.4.0' );
+define( 'SITE_ESSENTIALS_ASSET_VERSION', '1.4.0' );
+foreach ( array( 'CommentPresentation', 'Features140', 'Network140', 'AvatarTakeover140', 'GravatarImport', 'GeneratedAvatar', 'Conversations', 'Features130', 'ContentOverview', 'Schema', 'WriteLock', 'Settings', 'Presets', 'Collections', 'Runtime', 'Media', 'AlternativeTargets', 'MenuInterface', 'Access', 'Appearance', 'CoreExtras', 'Comfort', 'RuleStatus', 'SitePanels', 'DashboardInfo', 'DefaultAvatar', 'MediaComfort', 'Essentials110', 'Menus110', 'Storage110', 'Maintenance', 'MaintenanceLegal', 'MaintenanceAccess', 'Health120', 'Abilities120', 'Blog', 'PhpInfo', 'WebsiteChecks', 'PublicChecks', 'EditorEmbeds', 'SiteIdentity', 'CommentsOff', 'Avatars', 'Reports', 'Integrations', 'Updates', 'Admin' ) as $site_essentials_class ) {
  require_once __DIR__ . '/src/' . $site_essentials_class . '.php';
 }
 \Deckerweb\SiteEssentials\Features130::boot();
@@ -31,6 +31,11 @@ require_once __DIR__ . '/includes/deckerweb-plugin-library/bootstrap.php';
 deckerweb_library_register_v2( __FILE__, array(), __DIR__ . '/includes/deckerweb-plugin-library' );
 register_activation_hook( __FILE__, array( '\Deckerweb\SiteEssentials\Settings', 'activate' ) );
 add_action( 'plugins_loaded', static function (): void {
+ ( new \Deckerweb\SiteEssentials\CommentPresentation() )->boot();
+ ( new \Deckerweb\SiteEssentials\Features140() )->boot();
+ ( new \Deckerweb\SiteEssentials\Network140() )->boot();
+ ( new \Deckerweb\SiteEssentials\AvatarTakeover140() )->boot();
+ ( new \Deckerweb\SiteEssentials\GravatarImport() )->boot();
  ( new \Deckerweb\SiteEssentials\Runtime() )->boot();
  ( new \Deckerweb\SiteEssentials\Media() )->boot();
  ( new \Deckerweb\SiteEssentials\AlternativeTargets() )->boot();

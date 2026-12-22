@@ -8,3 +8,19 @@
 .se-conv-brand{display:flex;align-items:center;gap:16px;margin:20px 0}.se-conv-brand img{border-radius:10px}.se-conv-brand h1{padding:0}.se-conv-brand p{max-width:80ch;line-height:1.6;margin:8px 0 0}
 
 .se-conv-footer{max-width:1500px;margin:24px 0;padding:20px 0;border-top:1px solid #c3c4c7;color:#50575e}
+
+/* Keep page controls outside the independently scrolling conversation entries. */
+.se-conv-list{display:flex;flex-direction:column;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);min-height:240px;overflow:hidden}
+.se-conv-list-scroll{min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+.se-conv-list-pages{flex:none;padding:12px;border-bottom:1px solid #c3c4c7;background:#fff}
+.se-conv-page-links{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.se-conv-page-links [aria-disabled]{color:#646970}
+.se-conv-list-pages form{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0}
+.se-conv-list-pages input[type=number]{width:64px;min-height:30px;margin:0}
+.se-conv-list-pages .button{margin:0}
+.se-conv-item{gap:4px;padding:12px;line-height:1.4}
+.se-conv-item strong,.se-conv-item .se-conv-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.se-conv-item .se-conv-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.se-conv-list-scroll>p{padding:12px}
+@media(min-width:783px){.se-conv-list{position:sticky;top:48px;overflow:hidden;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px)}.se-conv-detail{max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);min-height:240px;box-sizing:border-box}}
+@media(max-width:782px){.se-conv-list{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}

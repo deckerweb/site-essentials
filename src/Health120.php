@@ -24,6 +24,19 @@ final class Health120 {
   add_action( 'admin_footer', array( $this, 'form' ) );
   add_action( 'core_upgrade_preamble', array( $this, 'translations' ) );
  }
+ /** Show concise, initially collapsed help for the current section.
+  * @return void
+  */
+ public static function context_help(): void {
+  echo '<details class="se-context-help"><summary>' . esc_html__( 'Help for this section', 'site-essentials' ) . '</summary><dl>';
+  foreach ( array(
+   __( 'Status or report?', 'site-essentials' ) => __( 'Status lists checks and recommendations. The information report lists technical details; it is not another assessment.', 'site-essentials' ),
+   __( 'What do source labels mean?', 'site-essentials' ) => __( 'Labels identify WordPress, plugins or themes only where the source can be determined reliably. A missing label does not mean an error.', 'site-essentials' ),
+   __( 'What happens when a check is disabled?', 'site-essentials' ) => __( 'The selected check is skipped. Its underlying cause is not fixed. Omitting fields from copied reports does not disable checks.', 'site-essentials' ),
+   __( 'How current is the dashboard overview?', 'site-essentials' ) => __( 'It shows saved results and their timestamp. Open Site Health to let checks finish. Opening the dashboard does not run them again.', 'site-essentials' ),
+  ) as $question => $answer ) { echo '<dt>' . esc_html( $question ) . '</dt><dd>' . esc_html( $answer ) . '</dd>'; }
+  echo '</dl><p><a href="' . esc_url( admin_url( 'site-health.php' ) ) . '">' . esc_html__( 'Open status and recommendations', 'site-essentials' ) . '</a> · <a href="' . esc_url( admin_url( 'site-health.php?tab=debug' ) ) . '">' . esc_html__( 'Open technical information', 'site-essentials' ) . '</a> · <a href="#se-dashboard">' . esc_html__( 'Dashboard widget settings', 'site-essentials' ) . '</a></p></details>';
+ }
  /** Read bounded site-local exclusions and optional reasons. @return array */
  public static function state(): array {
   $s = get_option( self::OPTION, array() ); $s = is_array( $s ) ? $s : array();
@@ -262,10 +275,11 @@ final class Health120 {
   }
  }
  /** Show cached status in distinct, responsive dashboard sections.
-  * No checks, update requests or measurements are started while rendering.
+  * No remote checks, update requests or measurements are started while rendering.
   * @return void
   */
  public function widget(): void {
+  WebsiteChecks::widget_summary();
   $saved = get_option( self::RESULTS, array() );
   $valid = is_array( $saved ) && isset( $saved['time'], $saved['counts'], $saved['scope'] )
    && is_numeric( $saved['time'] ) && $saved['time'] > 0 && is_array( $saved['counts'] )
@@ -351,6 +365,10 @@ final class Health120 {
    if ( $known ) { echo '<p class="se-health-caption">' . esc_html__( 'Last checked:', 'site-essentials' ) . ' ' . esc_html( self::widget_date( $tasks['time'] ) ) . '</p>'; }
    echo '</section>';
   }
+  if ( in_array( 'site_time', $extras, true ) ) {
+   $now = current_datetime();
+   echo '<section class="se-health-section se-health-time"><h3>' . esc_html__( 'Website time', 'site-essentials' ) . '</h3><p><time datetime="' . esc_attr( $now->format( DATE_ATOM ) ) . '">' . esc_html( wp_date( get_option( 'date_format' ) . ', ' . get_option( 'time_format' ), $now->getTimestamp(), wp_timezone() ) ) . '</time></p><p class="se-health-caption">' . esc_html( wp_timezone_string() . ' · UTC' . $now->format( 'P' ) ) . '</p><p class="se-health-caption">' . esc_html__( 'Website time when this dashboard loaded. Used for publication times and scheduled tasks; not your device time.', 'site-essentials' ) . '</p><p class="se-health-section-link"><a href="' . esc_url( admin_url( 'options-general.php#timezone_string' ) ) . '">' . esc_html__( 'Review the WordPress time zone', 'site-essentials' ) . '</a></p></section>';
+  }
   if ( in_array( 'versions', $extras, true ) ) {
    echo '<dl class="se-health-versions"><div><dt>WordPress</dt><dd>' . esc_html( get_bloginfo( 'version' ) ) . '</dd></div><div><dt>PHP</dt><dd>' . esc_html( PHP_VERSION ) . '</dd></div></dl>';
   }
@@ -389,14 +407,14 @@ final class Health120 {
  /** Read personal extra rows, never export them.
   * @return array<string> Selected identifiers.
   */
- private static function extras(): array { $v = get_user_option( 'se_health_extras_' . get_current_blog_id() ); return is_array( $v ) ? array_values( array_intersect( $v, array( 'versions', 'storage', 'pages', 'cron' ) ) ) : array(); }
+ private static function extras(): array { $v = get_user_option( 'se_health_extras_' . get_current_blog_id() ); return is_array( $v ) ? array_values( array_intersect( $v, array( 'versions', 'storage', 'pages', 'cron', 'site_time' ) ) ) : array(); }
  /** Native widget configuration form, protected by the dashboard's nonce.
   * @return void
   */
  public function configure(): void {
   if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'view_site_health_checks' ) ) { return; }
-  if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) && isset( $_POST['se_health_extras_nonce'] ) ) { check_admin_referer( 'se_health_extras', 'se_health_extras_nonce' ); $v = isset( $_POST['se_health_extras'] ) && is_array( $_POST['se_health_extras'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['se_health_extras'] ) ) : array(); if ( is_array( $v ) && ! array_filter( $v, static fn( $id ) => ! is_string( $id ) ) ) { update_user_option( get_current_user_id(), 'se_health_extras_' . get_current_blog_id(), array_values( array_intersect( $v, array( 'versions', 'storage', 'pages', 'cron' ) ) ), true ); } }
-  wp_nonce_field( 'se_health_extras', 'se_health_extras_nonce' ); foreach ( array( 'versions' => __( 'WordPress and PHP versions', 'site-essentials' ), 'storage' => __( 'Existing upload measurement', 'site-essentials' ), 'pages' => __( 'Existing privacy and imprint results', 'site-essentials' ), 'cron' => __( 'Last scheduled-tasks result', 'site-essentials' ) ) as $key => $label ) { echo '<p><label><input type="checkbox" name="se_health_extras[]" value="' . esc_attr( $key ) . '" ' . checked( in_array( $key, self::extras(), true ), true, false ) . '> ' . esc_html( $label ) . '</label></p>'; }
+  if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) && isset( $_POST['se_health_extras_nonce'] ) ) { check_admin_referer( 'se_health_extras', 'se_health_extras_nonce' ); $v = isset( $_POST['se_health_extras'] ) && is_array( $_POST['se_health_extras'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['se_health_extras'] ) ) : array(); if ( is_array( $v ) && ! array_filter( $v, static fn( $id ) => ! is_string( $id ) ) ) { update_user_option( get_current_user_id(), 'se_health_extras_' . get_current_blog_id(), array_values( array_intersect( $v, array( 'versions', 'storage', 'pages', 'cron', 'site_time' ) ) ), true ); } }
+  wp_nonce_field( 'se_health_extras', 'se_health_extras_nonce' ); foreach ( array( 'site_time' => __( 'Website time and time zone', 'site-essentials' ), 'versions' => __( 'WordPress and PHP versions', 'site-essentials' ), 'storage' => __( 'Existing upload measurement', 'site-essentials' ), 'pages' => __( 'Existing privacy and imprint results', 'site-essentials' ), 'cron' => __( 'Last scheduled-tasks result', 'site-essentials' ) ) as $key => $label ) { echo '<p><label><input type="checkbox" name="se_health_extras[]" value="' . esc_attr( $key ) . '" ' . checked( in_array( $key, self::extras(), true ), true, false ) . '> ' . esc_html( $label ) . '</label></p>'; }
  }
  /** Load layout helpers only on their authorized native administration screens.
   * @param string $hook Native screen hook.

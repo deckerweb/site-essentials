@@ -6,6 +6,8 @@ Mit dem Filter `site_essentials_local_avatar_default_id` lässt sich das lokale 
 
 Für die normale Bildauswahl ist kein Code nötig: Unter **Site Essentials → Lokale Avatare** kann das Standardbild auch hochgeladen oder aus der Mediathek gewählt werden.
 
+Die eingebauten Initialen-/Musteroptionen und optionale Bildübernahme stehen unter [Lokale Avatare](Lokale-Avatare). Diese Snippets bleiben optional.
+
 ## Vorbereitung: Bild und ID
 
 1. Ein lokales JPEG-, PNG-, GIF-, WebP- oder AVIF-Bild in die Mediathek der betreffenden Website hochladen.

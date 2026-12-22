@@ -69,7 +69,7 @@
    const inputs = controls(key);
    if (field.type === 'bool') {
     const checkbox = inputs.find(input => input.type === 'checkbox');
-    values[key] = checkbox.disabled ? config.local[key] : checkbox.checked;
+    values[key] = checkbox.disabled && !checkbox.dataset.seLabelPaused ? config.local[key] : checkbox.checked;
    } else if (field.type === 'text' || field.type === 'int') {
     values[key] = field.type === 'int' ? Number(inputs[0].value) : inputs[0].value;
    } else if (field.type === 'list') {
@@ -168,10 +168,22 @@
  function syncDependencies() {
   const values = read();
   const conditions = {target_types:values.targets, content_widget_types:values.content_widget, content_widget_templates:values.content_widget,
-   comment_conversations:!values.comments_disabled, conversation_team:!values.comments_disabled && values.comment_conversations, comment_autolinks:!values.comments_disabled, comment_types:!values.comments_disabled, hide_comments:!values.comments_disabled && values.comment_types.length>0,
-   comment_reply:!values.comments_disabled, self_pingbacks:!values.comments_disabled};
+   comment_conversations:!values.comments_disabled, conversation_team:!values.comments_disabled, comment_autolinks:!values.comments_disabled, comment_types:!values.comments_disabled, hide_comments:!values.comments_disabled && values.comment_types.length>0,
+   conversation_author:!values.comments_disabled, comment_team_badge:!values.comments_disabled, comment_double_badges:!values.comments_disabled, comment_author_label:!values.comments_disabled, comment_team_label:!values.comments_disabled, comment_post_author_badge:!values.comments_disabled, comment_website_field:!values.comments_disabled, comment_author_link:!values.comments_disabled, comment_recipients:!values.comments_disabled, comment_reply:!values.comments_disabled, self_pingbacks:!values.comments_disabled};
   ['widgets','customizer','menus'].forEach(area => {conditions['access_'+area+'_roles'] = values['access_'+area+'_mode']===2;});
   Object.entries(conditions).forEach(([key, visible]) => {const card=form.querySelector('[data-setting="'+key+'"]'); if(card) card.hidden = card.hidden || !visible;});
+  const labelGroup=form.querySelector('.se-comment-labels');
+  if(labelGroup){
+   labelGroup.hidden=Boolean(values.comments_disabled)||!labelGroup.querySelector('[data-setting]:not([hidden])');
+   ['conversation_author','conversation_team'].forEach(key=>{
+    const input=document.getElementById('se-field-'+key), card=input.closest('[data-setting]');
+    const paused=!values.comment_conversations&&!networkLocked(key);
+    if(paused)input.dataset.seLabelPaused='1';else delete input.dataset.seLabelPaused;
+    if(form.getAttribute('aria-busy')!=='true')input.disabled=paused||networkLocked(key);
+    card.querySelector('input[type=hidden]').value=paused&&input.checked?'1':'0';
+   });
+   document.getElementById('se-label-admin-paused').hidden=Boolean(values.comment_conversations);
+  }
   const commentNote=document.getElementById('se-comments-disabled-note'); if(commentNote) commentNote.hidden=!values.comments_disabled;
   document.querySelectorAll('[data-se-maintenance-legal-only]').forEach(node=>{node.hidden=!document.getElementById('se-maintenance-legal')?.checked;});
   const pageMode=document.getElementById('se-maintenance-mode')?.value==='page';
@@ -242,7 +254,7 @@
  function write(key, value) {
   if (['local_avatars','avatar_column'].includes(key) && config.avatarProvider) return;
   const field = fields[key]; const inputs = controls(key);
-  if (field.type === 'bool') { const input = inputs.find(node => node.type === 'checkbox'); if (!input.disabled) input.checked = value; }
+  if (field.type === 'bool') { const input = inputs.find(node => node.type === 'checkbox'); if (!input.disabled || input.dataset.seLabelPaused) input.checked = value; }
   else if (field.type === 'text' || field.type === 'int') inputs[0].value = String(value);
   else {
    const fieldset = form.querySelector('[data-setting="' + key + '"] fieldset');
@@ -267,6 +279,8 @@
  }
  function validate(values) {
   if (!values || Array.isArray(values) || typeof values !== 'object') throw new Error(config.strings.invalid);
+  // Older development exports may contain the retired display preference.
+  values = {...values}; delete values.controls_style;
   Object.entries(values).forEach(([key, value]) => {
    const field = fields[key]; if (!field) throw new Error(config.strings.invalid);
    let valid = true;
@@ -450,8 +464,8 @@
    if (key==='disable_random' && !config.randomAvailable) code='random_version';
    if (['content_widget_types','content_widget_templates'].includes(key) && !values.content_widget) code='widget_off';
    if (key==='file_editors' && config.multisite) code='single';
-   if (values.comments_disabled && ['comment_conversations','conversation_team','comment_autolinks','comment_types','hide_comments','comment_reply','self_pingbacks'].includes(key)) code='comments';
-   if(key==='conversation_team' && !values.comment_conversations && !values.comments_disabled) code='conversations_off';
+   if (values.comments_disabled && ['comment_conversations','conversation_team','conversation_author','comment_team_badge','comment_double_badges','comment_author_label','comment_team_label','comment_post_author_badge','comment_website_field','comment_author_link','comment_recipients','comment_autolinks','comment_types','hide_comments','comment_reply','self_pingbacks'].includes(key)) code='comments';
+   if(['conversation_team','conversation_author'].includes(key) && !values.comment_conversations && !values.comments_disabled) code='conversations_off';
    if (key==='hide_comments' && !values.comment_types.length && !values.comments_disabled) code='comment_types';
    if (key==='footer' && values.footer_text.trim()) code='footer';
    if (['post_rename','post_plural','post_singular'].includes(key) && (!values.post_rename || !values.post_plural.trim() || !values.post_singular.trim())) code='names';

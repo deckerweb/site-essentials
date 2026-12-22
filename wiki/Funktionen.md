@@ -2,9 +2,19 @@
 
 [English](Features) · [Anleitung](Anleitung) · [Startseite](Home-de)
 
-Stand: **Site Essentials 1.3.0**. Nach Aufgaben gegliederte Funktionen und ihre Grenzen.
+Stand: **Site Essentials 1.4.0**. Nach Aufgaben gegliederte Funktionen und ihre Grenzen.
 
 Alle Funktionen im Überblick – nach Aufgaben sortiert. Du entscheidest, was für deine Website aktiv wird. Die drei Administrator-Prüfhinweise sind ab Werk eingeschaltet; andere optionale Module aktivierst du bewusst. Einzelne Funktionen haben die unten genannten Grenzen.
+
+## Neu in 1.4.0
+
+- [Lokale Avatare](Lokale-Avatare): optionale Gravatar-Übernahme, One-User-Avatar-Zuordnungen und lokale Initialen/Muster mit unabhängiger Admin-Sichtbarkeit.
+- [Gesprächsansicht](Kommentar-Gespraeche): kompakte Navigation und getrennte Beitragsautor-/Teamkennzeichnung für Admin und Frontend.
+- [Multisite-Hilfen](Netzwerkvorgaben): Startpresets, gemeinsame Supportinformationen und gespeicherter Diagnoseüberblick.
+- Native Seitenauszüge, Autosave-Intervall und Papierkorb-Aufbewahrung; bestehende Inhalte bleiben erhalten.
+- Drei Namensvarianten für neue Uploads; bestehende Dateien und URLs bleiben unverändert.
+- Zurückhaltende persönliche Prüfungshinweise, Bereichshilfe und eine Website-Zeit-Zeile.
+- On/Off-Schalter für binäre Optionen; Auswahl- und Bestätigungscheckboxen behalten ihre Bedeutung.
 
 ## Einstellungen & Vorlagen
 

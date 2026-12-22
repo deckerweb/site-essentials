@@ -58,13 +58,22 @@ final class WriteLock {
   }
   // A request may have primed options before the preceding writer finished.
   wp_cache_delete( 'alloptions', 'options' ); wp_cache_delete( 'notoptions', 'options' );
-  $keys = $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( 'site_essentials_' ) . '%' ) );
-  foreach ( $keys as $key ) { wp_cache_delete( $key, 'options' ); }
+  // Configuration has a fixed inventory. Per-guest avatar records are refreshed only by their writer.
+  foreach ( array( Settings::OPTION, Settings::PREVIOUS, Settings::RECOVERY, Settings::NETWORK,
+   Presets::OPTION, Access::OPTION, Maintenance::OPTION, MaintenanceAccess::OPTION,
+   DashboardInfo::OPTION, DefaultAvatar::OPTION, WebsiteChecks::OPTION,
+   Health120::OPTION, Health120::RESULTS, Health120::RESULTS . '_tasks', Health120::RESULTS . '_pages',
+   Storage110::OPTION, Storage110::OPTION . '_lock', GravatarImport::OPTION, GravatarImport::SEED,
+   GravatarImport::REVISION, 'site_essentials_random_state' ) as $key ) { wp_cache_delete( $key, 'options' ); }
   wp_cache_delete( get_current_user_id(), 'user_meta' );
-  if ( is_multisite() ) { wp_cache_delete( get_current_network_id() . ':site_essentials_network', 'site-options' ); }
+  if ( is_multisite() ) { foreach ( array( Settings::NETWORK, Network140::OPTION, 'notoptions' ) as $key ) { wp_cache_delete( get_current_network_id() . ':' . $key, 'site-options' ); } }
   register_shutdown_function( array( self::class, 'release' ) );
   return true;
  }
+ /** Determine whether a caller must preserve a lock already held by this request.
+  * @return bool Whether a cooperating operation already owns the request lock.
+  */
+ public static function held(): bool { return is_resource( self::$file ) || '' !== self::$name; }
  /** Release only this request's lock. No stored data or lock files are deleted. @return void */
  public static function release(): void {
   global $wpdb;

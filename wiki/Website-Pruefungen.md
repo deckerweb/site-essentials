@@ -27,3 +27,7 @@ Hosting-Beschränkungen, Loopback-Zugriff und Caches können Ergebnisse beeinflu
 ## Besucherführung testen
 
 Zwei Testaktionen öffnen eine nicht vorhandene Adresse und eine Suche ohne erwarteten Treffer. Theme oder Builder bestimmen die Gestaltung. Site Essentials ordnet keine eigene 404-Seite zu und ersetzt kein Suchtemplate.
+
+## Zurückhaltende Hinweise
+
+Ein kompakter Erst- oder Änderungshinweis erscheint nur auf Dashboard und SE-Einstellungen, nicht über täglichen Arbeitslisten. Administratoren können ihn persönlich ausblenden oder sich in sieben Tagen erinnern lassen. Vollständige Ergebnisse und die ausdrückliche Indexierungsentscheidung bleiben auf der Prüfungsseite; das vorhandene Website-Zustand-Widget bietet einen Einstieg. Die Behebung eines einzelnen Befunds kündigt verbleibende Befunde nicht ständig neu an.

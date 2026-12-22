@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "date": "2026-12-04",
+  "version": "1.4.0",
+  "date": "2026-12-22",
   "requires_wp": "7.1",
   "requires_php": "8.2",
   "help": [
@@ -10,7 +10,7 @@
     },
     {
       "title": "Bring your existing settings along.",
-      "text": "Already using Unbloater, Falcon or both? The guided one-time takeover previews matching settings and highlights conflicts before you confirm changes. Configuration recovery remains available until a later settings save replaces the previous snapshot. You deactivate and remove the old plugins yourself. Guided settings takeover is provided specifically for Falcon and Unbloater."
+      "text": "Already using Falcon, Unbloater or Disable Comments? Review recognizable stored settings, choose matching SE behavior and check conflicts before confirming. Exact versions do not gate recognized data, including retained options of inactive or removed plugins. One User Avatar image assignments have a separate review. Source plugins stay unchanged; deactivate them yourself after testing."
     },
     {
       "title": "Administration your clients can work with.",
@@ -22,7 +22,7 @@
     },
     {
       "title": "Local avatars instead of external Gravatar requests.",
-      "text": "Use your own user images from the Media Library. When enabled, the local avatar module prevents Gravatar requests for avatar output. Optionally show the images in the user table. If a supported provider already supplies local avatars, Site Essentials hides and pauses its own avatar module."
+      "text": "Use local profile images, initials or geometric replacements. Optional Gravatar takeover imports user or guest-comment images once after separate consent. Admin toolbar images and the SE user column can stay visible while frontend avatars are disabled. A supported active avatar provider pauses SE output and retains its saved choices."
     },
     {
       "title": "Keep important website settings in view.",
@@ -55,7 +55,7 @@
           ]
         ]
       },
-      "footnote": "This does not promise full feature parity. Guided settings takeover applies specifically to Falcon and Unbloater. Page Links To target copying is separate; data from other plugins is not automatically migrated."
+      "footnote": "This does not promise full feature parity. Settings from Falcon, Unbloater and Disable Comments have an explicit takeover review. One User Avatar assignments and Page Links To targets use separate selected-copy helpers. Nothing is migrated automatically."
     },
     {
       "title": "Getting started",
@@ -63,7 +63,7 @@
     },
     {
       "title": "Multisite",
-      "text": "Each site keeps its own configuration. The network can enforce each of the five login options on or off, or let each site decide. Local values remain stored."
+      "text": "Each site keeps its own configuration. Seven network policies cover login and core behavior. New-site start presets, shared support information and an overview of stored diagnostics are separate conveniences; existing sites are not reconfigured by selecting a start preset. Local support-widget settings take precedence."
     },
     {
       "title": "Stored data",
@@ -75,7 +75,7 @@
     },
     {
       "title": "Replacing Falcon and Unbloater",
-      "text": "Open Import and export to review Falcon 2.12.0 and Unbloater 1.7.0. Choose each source explicitly; current values, conflicts, differences and active functions without takeover are shown. Only confirmed local settings change. Source plugins and network policy remain untouched. The existing previous-configuration snapshot allows restoration until a later settings save replaces it."
+      "text": "Open Import and export to review recognizable settings from Falcon, Unbloater and Disable Comments independently of an exact source version. Choose each source explicitly and review conflicts. Only confirmed local settings change. Source data and network policies stay untouched. One User Avatar image assignments use a separate selected-copy helper."
     },
     {
       "title": "Testing missing pages and empty searches",
@@ -135,7 +135,7 @@
     },
     {
       "title": "Media and list conveniences.",
-      "text": "Optionally inspect generated image sizes in the attachment editor without changing files. New upload filenames can be converted to lowercase; existing files stay unchanged. Native content lists can offer a visible title-only search choice, with full search as the default. Featured-image, modified-date and administrator-only user-registration columns can be enabled separately. All four helpers start off."
+      "text": "Inspect generated image sizes without changing files. New upload filenames can retain WordPress behavior, use lowercase only or consistent hyphenated names; existing files and URLs stay unchanged. Native content lists offer optional title-only search. Featured-image, modified-date and administrator-only registration columns are separate choices; the narrow featured-image column sits before the title and links to editing."
     },
     {
       "title": "Clear status, minimal diagnostics.",
@@ -147,7 +147,7 @@
     },
     {
       "title": "A local default avatar.",
-      "text": "Enable local avatars first. The optional user-list column and a separate default-image card then appear below the master setting. The card previews the current default and offers local media selection, raster upload or return to the shipped SE image. Save the image separately. A missing, deleted, private or externally served selection falls back to the shipped image. No media files are copied, locked or deleted when resetting the selection. Personal profile images still take priority. Image IDs are local to each website and are excluded from configuration, preset and support exports."
+      "text": "Enable local avatars, then separately save a default image, initials or a geometric pattern. Personal images retain priority. Choosing a replacement style preserves the stored image selection; missing or unavailable selections use the local fallback. Image assignments stay on this website and are excluded from configuration, preset and support exports."
     },
     {
       "title": "States and shortcuts without customer data.",
@@ -171,7 +171,7 @@
     },
     {
       "title": "See pending translation updates.",
-      "text": "Enable the translation update preview under Admin interface. On Dashboard → Updates, expand the preview beside the native translation update form to see component type, name and language. The list uses the update data already provided by WordPress. There is no individual package selection, additional update service or change to automatic updates."
+      "text": "The SE translation-update preview is available through WordPress 7.1.x when enabled and pending packages exist. WordPress 7.2 supplies the detailed list itself; SE keeps the saved choice without duplicate output. Native combined updating remains unchanged; no individual selection or extra update service is added."
     },
     {
       "title": "Local avatar upload limits",
@@ -183,6 +183,60 @@
     }
   ],
   "history": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-22",
+      "new": [
+        "Independent post-author and moderation-team labels for the admin conversation view and frontend, with site defaults and administrator-controlled profile overrides.",
+        "Optional Gravatar takeover for registered users and guest comment authors, with separate authorization and local storage.",
+        "Local initials and geometric patterns as avatar replacements; personal images retain priority.",
+        "Optional native page excerpts without automatic frontend output.",
+        "Concise section help in Site Health.",
+        "Optional website time and time zone in the Site Health dashboard widget.",
+        "Start presets for newly created network sites.",
+        "Shared network support information with local overrides.",
+        "Paginated overview of stored network diagnostics and native upload quotas.",
+        "Optional automatic-save interval.",
+        "Optional trash retention period.",
+        "Prevent installation of newly bundled themes during core upgrades.",
+        "Hide only the command palette toolbar entry.",
+        "Optional controls for the native comment website field and author link.",
+        "Choose recipients for native comment notifications.",
+        "Optional contact address in account-change messages.",
+        "Consistent new upload filenames with preserved existing settings and files.",
+        "Remove only empty cron containers during native schedule writes.",
+        "Disable Comments settings takeover.",
+        "Review and copy One User Avatar assignments and default image."
+      ],
+      "improved": [
+        "On/off switches for independent binary settings; selection and confirmation checkboxes retain their purpose.",
+        "Comment labels share one responsive group with separate admin/frontend choices and paired label fields.",
+        "Website-check notices are compact and personal, with reminders; work screens stay clear and full results remain on the review page.",
+        "The narrow featured-image column appears before the title, links to the editor and preserves native mobile row actions.",
+        "Compact conversation entries with a bounded scrolling list, persistent page controls and direct page selection.",
+        "Conversations link to native spam review when Antispam Bee is active.",
+        "Settings takeover recognizes stored data independently of exact source versions.",
+        "Clearer XML-RPC integration warnings.",
+        "German translations include native PHP translation files."
+      ],
+      "fixed": [
+        "FluentComments direct comment queries, shortcode and block respect SE comment visibility rules.",
+        "Automatic conversation read marking uses the form action URL reliably.",
+        "Local avatars in the admin account toolbar and optional SE user column remain visible when frontend avatars are disabled.",
+        "Dashboard widget settings retain appropriate inner spacing.",
+        "Conversation spam and trash actions preserve native moderation hooks and restore metadata.",
+        "Legacy Antispam Bee 2 spam reasons remain readable with Antispam Bee 3.",
+        "Conversation replies report pending or spam status instead of a generic success message.",
+        "Avatar replacement settings fit narrow screens, including long translated choices.",
+        "Automatic maintenance pausing preserves concurrent administrator changes.",
+        "Failed configuration saves preserve the active settings and previous rollback state, with recovery after interrupted writes.",
+        "Update package verification uses the active WordPress filesystem adapter.",
+        "Gravatar import jobs and attempts are indexed for targeted cleanup with persistent object caches.",
+        "Administrative write locks avoid scanning guest-avatar assignments.",
+        "The RESET confirmation field uses the native WordPress input height."
+      ],
+      "misc": []
+    },
     {
       "version": "1.3.0",
       "date": "2026-12-04",

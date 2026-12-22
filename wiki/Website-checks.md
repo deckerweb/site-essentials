@@ -27,3 +27,7 @@ Hosting restrictions, loopback access and caches may change results; one respons
 ## Visitor navigation tests
 
 The two test actions open a nonexistent URL and a search with no expected match. The theme or builder determines their design. Site Essentials does not assign its own 404 page or replace the search template.
+
+## Quiet reminders
+
+A compact first or changed-results notice appears only on the Dashboard and SE settings, not above everyday work lists. Administrators can dismiss it personally or request a reminder in seven days. The full results and explicit indexing decision remain here; the existing Site Health dashboard widget links to them. Fixing one issue alone does not repeatedly announce the remaining issues.

@@ -1,21 +1,18 @@
-# Falcon und Unbloater ersetzen
+# Vorhandene Einstellungen und Avatare übernehmen
 
 [English](Takeover) · [Startseite](Home-de)
 
-![Konflikte ausdrücklich entscheiden](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/takeover-conflict-de.png)
+Prüfe gespeicherte Einstellungen von Falcon, Unbloater und Disable Comments unter **Einstellungen → Site Essentials → Import und Export**. Erkennbare Datenbankstrukturen sind nicht an exakte Pluginversionen gebunden. Aktive Plugins liefern ihre aktuelle Konfiguration; deaktivierte oder entfernte Plugins können erhaltene Einstellungen liefern.
 
-**Einstellungen → Site Essentials → Import und Export → Einstellungen von Falcon und Unbloater prüfen** öffnen. Die Hilfe liest installierte unterstützte Quellen einmalig, auch gespeicherte Einstellungen inaktiver installierter Plugins. Sie führt deren Code nicht aus und richtet keine dauerhafte Synchronisierung ein.
+1. Sichere die Website und notiere benötigte Funktionen des Quellplugins.
+2. Prüfe die vorgeschlagenen SE-Entsprechungen. Jede Auswahl beginnt mit **Aktuellen Wert beibehalten**.
+3. Wähle die Quellen ausdrücklich, prüfe Konflikte und bestätige die Auswahl.
+4. Teste das Ergebnis, bevor du ein Quellplugin selbst deaktivierst oder entfernst.
 
-1. Eine normale Sicherung bereithalten und bisher benötigte Quellfunktionen festhalten.
-2. Erkannte Quellen und vorgeschlagene Entsprechungen prüfen.
-3. Je Einstellung ausdrücklich entscheiden. Vorausgewählt ist **Aktuellen Wert beibehalten**; unterschiedliche Quellen oder bisherige Entscheidungen werden hervorgehoben.
-4. Die vollständig geprüfte Auswahl bestätigen.
-5. Site Essentials testen und die bisherigen Plugins anschließend selbst deaktivieren und entfernen.
+Unbekannte oder mehrdeutige Strukturen werden nicht importiert. Die Hilfe übersetzt einmalig in SE-Verhalten; sie ist keine vollständige Kopie oder dauerhafte Synchronisierung. Quelldaten bleiben unverändert. Die vorherige SE-Konfiguration bleibt bis zum nächsten Speichern wiederherstellbar. Multisite-Übernahmen betreffen die aktuelle Website; Netzwerkquelldaten erfordern Netzwerkrechte.
 
+## One User Avatar
 
+Bei aktiven lokalen Avataren lassen sich vorhandene Benutzerbild-Zuordnungen und das Standardbild separat prüfen. Wähle Kopien ausdrücklich; bestehende SE-Zuordnungen werden nur nach entsprechender Auswahl ersetzt. Medienberechtigungen werden geprüft. Quellzuordnungen und Dateien bleiben erhalten.
 
-Den aktuellen Wert behalten oder bewusst eine Quelle wählen. Bisherige Plugins und deren Einstellungen bleiben unangetastet.
-
-Geprüfte Quellversionen: **Falcon 2.12.0** und **Unbloater 1.7.0**. Andere Versionen werden erkannt, aber nicht ungeprüft importiert. Die Hilfe übernimmt ausgewählte passende Verhaltensweisen, nicht jede Funktion beider Plugins. Relevante Unterschiede werden erklärt, etwa jQuery Migrate für angemeldete Benutzer oder die XML-RPC-Sperre.
-
-Die vorherige Site-Essentials-Konfiguration bleibt für die Wiederherstellung verfügbar, bis ein späteres Speichern den Stand ersetzt. Quelleinstellungen und Quellplugins werden nicht gelöscht. In Multisite betrifft die Aktion die aktuelle Website; sie verteilt keine Einstellungen im Netzwerk. Für das Lesen netzwerkweiter Quelleinstellungen ist die passende Netzwerkberechtigung nötig.
+[Lokale Avatare und Gravatar-Übernahme](Lokale-Avatare) · [Fragen nach Themen](FAQ-de)

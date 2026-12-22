@@ -1,0 +1,10 @@
+/* Keep the optional SE image column narrow; leave native columns and row actions intact. */
+.wp-list-table .column-se_featured_image{width:72px;max-width:72px;box-sizing:border-box}
+.wp-list-table .column-se_featured_image abbr{text-decoration:none;border:0}
+.wp-list-table .column-se_featured_image a{display:inline-block;line-height:0;max-width:100%}
+.wp-list-table .column-se_featured_image img{display:block;width:auto;height:auto;max-width:48px;max-height:48px}
+@media screen and (max-width:782px){
+ .wp-list-table .column-se_featured_image{flex:0 0 72px}
+ .wp-list-table .column-se_featured_image::before{display:none!important}
+ .wp-list-table .column-se_featured_image+.column-title.column-primary{flex:1 1 0;min-width:0}
+}

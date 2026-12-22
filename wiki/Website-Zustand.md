@@ -44,3 +44,7 @@ Dies ist keine vollständige Anonymisierung. Den kopierten Text vor dem Weiterge
 Jede Einstellung steht an einer Stelle; andere Ansichten bieten Sprunglinks.
 
 Weiter: [Dashboard-Widget](Dashboard-de) · [Website-Prüfungen](Website-Pruefungen) · [Übersetzungsupdates](Uebersetzungsupdates).
+
+## Hilfe und Website-Zeit
+
+**Hilfe zu diesem Bereich** öffnet direkt unter der Einleitung kurze Erklärungen und passende Links. Der Aufklapper bleibt bis zum Öffnen geschlossen. Unabhängige binäre Optionen verwenden On/Off-Schalter; die jeweilige Einstellung muss weiterhin gespeichert werden. In der Konfiguration des Website-Zustand-Widgets ist **Website-Zeit und Zeitzone** eine persönliche Zusatzzeile. Sie zeigt die Website-Zeit beim Laden des Dashboards und verändert keine Zeiteinstellung.

@@ -20,6 +20,6 @@ Die Netzwerkverwaltung wird nicht als Anwendungsziel angeboten. In Multisite gil
 
 ## Was wird zusätzlich installiert?
 
-Kein MCP-Adapter und kein externer KI-Dienst. Zur Verwendung ist ein passender Client für die native Abilities API nötig. Das Anwenden von Änderungen über Abilities gehört nicht zu Version 1.2.0.
+Kein MCP-Adapter und kein externer KI-Dienst. Zur Verwendung ist ein passender Client für die native Abilities API nötig. Diese Abilities wenden keine Änderungen an.
 
 [Konfiguration bewusst wählen](Bewusste-Entscheidungen) · [Anleitung](Anleitung)

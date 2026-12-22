@@ -6,6 +6,8 @@ The `site_essentials_local_avatar_default_id` filter lets you set a local defaul
 
 No code is needed for ordinary image selection: under **Site Essentials → Local avatars**, upload a default image or choose one from the Media Library.
 
+The built-in initials/pattern choices and optional image takeover are described in [Local avatars](Local-avatars). These snippets remain optional.
+
 ## Prepare the image and ID
 
 1. Upload a local JPEG, PNG, GIF, WebP, or AVIF image to the relevant website’s Media Library.

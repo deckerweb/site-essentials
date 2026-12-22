@@ -1,10 +1,6 @@
----
-layout: default
----
-
 # Fragen nach Themen
 
-[English](FAQ.html)
+[English](FAQ.md)
 
 ## Einstieg und Konfiguration
 
@@ -23,6 +19,10 @@ Ausgewählte eigene Profile exportieren und die Sammlung auf der Zielwebsite pr�
 ### Was zeigen die Regelfilter?
 
 Die Übersicht zeigt gespeicherte lokale Werte, lokale Entwürfe, wirksame Entwurfswerte und Referenzwerte mit Status/Quelle. Aktiv umfasst eingeschaltete Standardhinweise; gespeichert, aber nicht angewendet bezeichnet eine bekannte Abhängigkeit oder Site-Einschränkung, keine automatische Konfliktdiagnose. Gespeicherte oder Entwurfswerte mit Plugin-Defaults oder eingebautem/eigenem Preset vergleichen. Suche und Statusfilter wirken gemeinsam über Bereiche; Bereichsnavigation oder Einstellungssprung setzt Suche/Statusfilter zurück. Referenzen und Filter ändern keine Einstellungen und werden nicht gespeichert. Ohne JavaScript bleiben alle Einstellungen verfügbar.
+
+### Was sollte ich vor der Weitergabe eines Exports prüfen?
+
+Konfigurations-, Preset- und Sammlungsexporte können eingestellte Kontakt- und Kommentar-Benachrichtigungsadressen enthalten. Prüfe die JSON-Datei vor der Weitergabe. Rücksetzstände und private Wiederherstellungsdaten werden nicht exportiert.
 
 ## Login, Editor und WordPress-Funktionen
 
@@ -136,7 +136,7 @@ Konfigurations-/Preset-Exporte enthalten nur Modulaktivierung und Inhaltstypen, 
 
 ### Warum erscheinen Hinweise sofort?
 
-Indexierungs-, Datenschutz- und Impressumsprüfung sind standardmäßig aktiv. Sie zeigen nur lokalen Administratoren Hinweise und veröffentlichen weder Seiten noch ändern sie die Sichtbarkeit. Jede Hinweiskategorie lässt sich unter Website-Prüfungen abschalten. Andere Core-Einstellungen behalten ihre bisherigen Defaults.
+Indexierungs-, Datenschutz- und Impressumsprüfungen sind standardmäßig aktiv. Ein kompakter, nur für Administratoren sichtbarer Erst- oder Änderungshinweis erscheint auf dem Dashboard und den SE-Einstellungen; Arbeitsseiten bleiben frei. Du kannst ihn persönlich ausblenden oder dich in sieben Tagen erinnern lassen. Vollständige Ergebnisse und Indexierungsentscheidungen bleiben unter Website-Prüfungen; das Website-Zustand-Widget bietet einen kurzen Einstieg. Es werden weder Sichtbarkeitseinstellungen geändert noch Seiten automatisch veröffentlicht.
 
 ### Wie funktionieren Indexierungsentscheidungen?
 
@@ -158,7 +158,7 @@ Nur ausgewählte sichere Werte des aktuellen Web-Aufrufs: PHP-Version, Speicherz
 
 ### Wird Multisite unterstützt?
 
-Ja. Einzel- und Netzwerkaktivierung, unabhängige Site-Einstellungen und eine Netzwerkvorgabe zur Login-Sprachauswahl werden unterstützt.
+Ja. Site Essentials kann je Website oder netzwerkweit aktiviert werden. Lokale Einstellungen bleiben unabhängig. Netzwerkadministratoren können sieben Login-/Core-Vorgaben erzwingen, IDs in der Netzwerk-Benutzerliste einschalten, ein Startpreset für neue Websites wählen und gemeinsame Supportinformationen anbieten. Die Netzwerkübersicht liest gespeicherte Diagnoseergebnisse und native Uploadquoten. Lokale Supportwidget-Einstellungen haben Vorrang. Ein Startpreset konfiguriert vorhandene Websites nicht nachträglich um.
 
 ### Wie werden sich überschneidende Einstellungen behandelt?
 
@@ -166,7 +166,7 @@ Site Essentials erhält Kommentar-Einschränkungen aus früheren Filtern und str
 
 ### Was passiert bei der Deinstallation?
 
-Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzwerkvorgabe bleiben gespeichert. Laufzeiteingriffe enden bei inaktivem Plugin.
+Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration, Bildzuordnungen und Netzwerkvorgaben bleiben gespeichert. Laufzeitänderungen enden mit der Deaktivierung. Eigene temporäre Importjobs, Versuche, Ablaufindizes und die Bereinigungsaufgabe werden ohne globale Cacheleerung entfernt; Mediendateien bleiben erhalten. Der lokale RESET ist ein davon getrennter, ausdrücklicher Vorgang mit Bestätigungsfeld.
 
 ## Wartung und Editorhilfen
 
@@ -180,11 +180,11 @@ Der Wartungsmodus zeigt den erfassten Aktivierungszeitpunkt in der Zeitzone der 
 
 Nein. Formatbeispiele sind reine Erläuterungen. Die Breitensteuerung vergrößert den vorhandenen Customizer-Editor; CSS-Daten, Live-Vorschau, Entwürfe und Veröffentlichen bleiben nativ.
 
-## Falcon und Unbloater ersetzen
+## Einstellungen und Avatare übernehmen
 
 ### Kann ich Falcon oder Unbloater durch Site Essentials ersetzen?
 
-Unter Einstellungen → Site Essentials → Import und Export → Einstellungen von Falcon und Unbloater prüfen öffnen. Installierte Versionen Falcon 2.12.0 und Unbloater 1.7.0 werden auch im inaktiven Zustand erkannt. Jede Einstellung beginnt mit Aktuellen Wert beibehalten; die gewünschte Quelle ausdrücklich auswählen. Die Vorschau zeigt aktuelle Werte, beide Vorschläge, Konflikte und Wirkungsunterschiede. Aktive Funktionen ohne sichere Entsprechung stehen separat, darunter Falcons Heartbeat-Abschaltung. Andere Quellversionen und abweichende Plugin-Verzeichnisse werden nicht importiert. Kein Quellcode wird geladen und kein Quellplugin geändert oder entfernt.
+Unter Einstellungen → Site Essentials → Import und Export die Einstellungsübernahme öffnen. Erkennbare gespeicherte Einstellungen von Falcon, Unbloater und Disable Comments lassen sich unabhängig von einer exakten Pluginversion prüfen, auch nach Deaktivierung oder Entfernung. Bei aktivem Quellplugin ist dessen aktuelle Konfiguration der Ausgangspunkt. Unbekannte oder mehrdeutige Daten werden nicht erraten. Jede Auswahl beginnt mit Aktuellen Wert beibehalten; Quelle ausdrücklich wählen und Konflikte sowie Wirkungsunterschiede prüfen. Kein Quellcode wird geladen und kein Quellplugin verändert oder entfernt. One-User-Avatar-Bildzuordnungen und das Standardbild haben eine getrennte, gezielte Übernahmehilfe.
 
 ### Wie mache ich eine Einstellungsübernahme rückgängig?
 
@@ -220,7 +220,7 @@ Nein. Die Auswahl betrifft ausschließlich das Kopieren des Diagnoseberichts. Al
 
 ### Wann erscheint die Übersetzungsvorschau?
 
-Wenn die Option unter Admin-Oberfläche aktiviert ist, WordPress anstehende Sprachpakete meldet und die Person Updates ausführen darf. Unter Dashboard → Aktualisierungen bei Übersetzungen die Liste aufklappen. Ohne anstehende Pakete erscheint sie nicht; automatische Updates können diese bereits installiert haben. Die native gemeinsame Aktualisierung bleibt erhalten, ohne Einzelauswahl.
+Die SE-Vorschau steht bis WordPress 7.1.x bereit, wenn sie unter Admin-Oberfläche eingeschaltet ist, ausstehende Sprachpakete vorliegen und das Konto Updates ausführen darf. WordPress 7.2 bringt die detaillierte Übersetzungsupdateliste selbst mit; SE erhält die gespeicherte Auswahl und zeigt keine doppelte Liste. Automatische Updates können ausstehende Pakete bereits installiert haben. Die gemeinsame native Aktualisierung bleibt unverändert; SE ergänzt keine Einzelauswahl.
 
 ## Wartungszugriff und Abilities
 
@@ -234,7 +234,7 @@ Standardmäßig nicht. Die separate Option für anonyme REST-Anfragen kann Formu
 
 ### Können Abilities Einstellungen verändern?
 
-Nein. Version 1.2.0 bietet nur Erklärungen, Konfigurationsvergleiche und Preset-Vorschauen. Erforderlich ist eine angemeldete Person mit manage_options für die aktuelle Website. Freitext, persönliche Zugriffsausnahmen, Wartungslinks und Geheimnisse fehlen. Es wird weder ein MCP-Adapter noch ein externer KI-Dienst installiert.
+Nein. Die drei Abilities bieten nur Erklärungen, Konfigurationsvergleiche und Preset-Vorschauen. Erforderlich ist eine angemeldete Person mit manage_options für die aktuelle Website. Freitext, persönliche Zugriffsausnahmen, Wartungslinks und Geheimnisse fehlen. Es wird weder ein MCP-Adapter noch ein externer KI-Dienst installiert.
 
 ### Was passiert, wenn Zurücksetzen nicht vollständig gelingt?
 
@@ -257,3 +257,47 @@ Die Anzahl gilt für den Inhaltstyp vor Exportfiltern und ohne automatische Entw
 ### Können Rechtsseiten im Wartungsmodus erreichbar bleiben?
 
 Ja, optional. Veröffentlichte Datenschutz- und Impressumsseiten ohne Passwort zuordnen und die Wartungsausnahme aktivieren. SE zeigt deren unterstützten statischen Text mit Formatierungen separat an. Dynamische Shortcodes und Theme-Layouts werden nicht ausgeführt. Dies ist keine rechtliche Bewertung.
+
+## Konfiguration und Netzwerk-Komfort
+
+Autosave-Intervall und Papierkorb-Aufbewahrung lassen sich in den jeweiligen Einstellungen wählen. Null behält die bestehende Konfiguration bei; ausdrückliche Serverkonstanten haben Vorrang. Kürzere Papierkorb-Fristen können vorhandene Einträge früher endgültig löschen. Die Installation neu mitgelieferter Standard-Themes bei Core-Upgrades und der Toolbar-Eintrag der Befehlspalette lassen sich separat unterbinden.
+
+Neue Upload-Dateinamen bieten WordPress-Standard, nur Kleinschreibung oder einheitliche Namen mit Bindestrichen. Bestehende Kleinschreib-Einstellungen behalten ihre Wirkung; vorhandene Dateien und URLs werden nicht umbenannt. Native Upload-Prüfungen und Kollisionsbehandlung bleiben erhalten.
+
+Bei Kommentaren können das native Website-Feld und der Website-Link des Kommentatornamens ausgeblendet werden. Optionale Empfängeradressen gelten für native Kommentar-/Moderationsmeldungen; eine Kontaktadresse für Kontoänderungen ersetzt nur den Kontaktplatzhalter im Meldungstext. Hier eingetragene E-Mail-Adressen stehen auch in Konfigurationsexporten: vor Weitergabe prüfen.
+
+Netzwerkadministratoren können ein Startpreset für neue Websites wählen und gemeinsame Supportinformationen nach Rollen anbieten. Ein separat gespeichertes lokales Informationswidget hat Vorrang, auch bei lokaler Abschaltung. Die seitenweise Netzwerkübersicht liest gespeicherte Diagnosen und native Upload-Kontingente; sie führt keine Dateiscans oder rechtliche Bewertung durch.
+
+Die Einstellungsübernahme prüft erkennbare Datenbankstrukturen von Falcon, Unbloater und Disable Comments unabhängig von exakten Versionsnummern. Quellplugins dürfen deaktiviert oder entfernt sein. Fehlende Werte werden nur bei bekannter Bedeutung interpretiert. Bildzuordnungen und Standardbild von One User Avatar lassen sich separat mit ausdrücklicher Ersetzungsauswahl und Objektberechtigungsprüfung übernehmen. Quelldateien und Einstellungen bleiben unverändert. Nur im Quellplugin vorhandene Funktionen vor dessen Deaktivierung prüfen.
+
+Deutsche Übersetzungen enthalten native `.l10n.php`-Dateien zusätzlich zu PO/MO-Ressourcen.
+
+
+### Neue Bedienelemente
+
+Unter **Website-Zustand** bietet „Hilfe zu diesem Bereich“ kurze Antworten und Sprunglinks. Unabhängige binäre Optionen verwenden Schalter; wirksam erst nach Speichern.  Im Website-Zustand-Dashboard-Widget lässt sich unter Konfigurieren **„Website-Zeit und Zeitzone“** persönlich einschalten. Die angezeigte Website-Zeit gilt beim Laden des Dashboards; sie verändert keine Zeiteinstellung. Unter **Editor → Kurzbeschreibungen für Seiten ermöglichen** lässt sich das native Feld ergänzen, auch als Textauszug (Excerpt) bezeichnet. Theme oder Builder bestimmen die Ausgabe. Gespeicherte Auszüge bleiben beim Ausschalten erhalten.
+
+
+### Funktioniert die Gesprächsansicht mit Antispam Bee?
+
+Die Gesprächsansicht verwendet native WordPress-Kommentare und Moderationsfunktionen. Antispam Bee bleibt für seine Spam-Erkennung zuständig. Bei aktivem Antispam Bee führt „Spam prüfen“ zur nativen WordPress-Spamliste mit vorhandenen Erkennungsgründen. Spam wird nicht in Gespräche gemischt. Antworten berechtigter Moderatoren folgen den Regeln des installierten Filters; SE erzwingt keine Spam-Ausnahme. Wird eine Antwort zurückgehalten oder als Spam gespeichert, meldet SE den tatsächlichen Status. Ein deaktivierter WordPress-Papierkorb führt hier nicht zur endgültigen Löschung.
+
+Bekannte alte Erkennungsgründe aus Antispam Bee 2 erhalten bei Antispam Bee 3 lesbare Beschriftungen über dessen Erweiterungsschnittstelle, solange die Gesprächsansicht eingeschaltet ist. Gespeicherte Metadaten und Erkennungsregeln bleiben unverändert; vorhandene Beschriftungen haben Vorrang.
+
+### Kann ich vorhandene Gravatar-Bilder übernehmen?
+
+Bei aktiven lokalen Avataren unter Site Essentials → Lokale Avatare → Gravatar-Übernahme prüfen. Importe sind zunächst ausgeschaltet. Wahlweise den Import im eigenen Benutzerprofil erlauben oder die zentrale Admin-Übernahme wählen; im zentralen Modus entfällt der Profilimport. Vorhandene lokale Zuordnungen bleiben erhalten. Der getrennte optionale Gästeimport berücksichtigt freigegebene normale Kommentare ohne registrierte E-Mail-Identität. Externe Abrufe vor dem Start bestätigen; kleine Pakete laufen bei geöffneter Seite und lassen sich pausieren und fortsetzen. Jeder Abruf übermittelt eine aus der E-Mail-Adresse abgeleitete SHA-256-Kennung und die Server-IP an Gravatar; die Kennungen sind nicht anonym. Danach werden Bilder ohne Synchronisierung lokal ausgeliefert. Benutzerbilder sind normale öffentliche Medien. Gästebilder erhalten nicht ableitbare, websitebezogene Dateinamen unter uploads/site-essentials/avatars/ im Upload-Verzeichnis dieser Website; die internen Zuordnungen enthalten die E-Mail-Adresse. Die Bereinigung entfernt nur importierte Gästebilder ohne geeignete freigegebene Kommentare. Abschalten erhält die Bilder; ein lokaler SE-Reset entfernt Zuordnungen und Berechtigungen, erhält aber Dateien. Gästebilder und Zuordnungen in Website-Backups einschließen.
+
+### Kann SE Ersatzavatare lokal erzeugen?
+
+Ja. Unter Lokale Avatare im bestehenden Ersatzbild-Bereich Initialen oder ein geometrisches Muster wählen und das Standardbild separat speichern. Vorhandene Einstellungen ändern sich erst beim Speichern. Persönliche Uploads und importierte Bilder haben Vorrang. Initialen verwenden den öffentlichen Anzeigenamen, niemals die E-Mail-Adresse; ohne geeigneten Namen erscheint das SE-Standardbild. Muster nutzen eine geheime, websitebezogene Ableitung und bleiben für dieselbe Identität gleich; neue WordPress-Sicherheitsschlüssel verändern sie. SVG-Bilder werden lokal als Daten-URLs erzeugt, ohne externe Dienste, Schriften oder weitere Mediendateien. Eine vorhandene Standardbild-Zuordnung bleibt beim Stilwechsel erhalten. Die Vorschau zeigt Site Essentials als Beispiel. Strenge Content-Security-Policies müssen Datenbilder für diese Ersatzavatare zulassen.
+
+### Kann ich lokale Avatare im Admin anzeigen und im Frontend ausgeschaltet lassen?
+
+Ja. In Site Essentials lokale Avatare und bei Bedarf die eigene Avatar-Spalte der Benutzerliste einschalten. Die Konto-Toolbar im Admin und diese SE-Spalte zeigen lokale Bilder unabhängig von WordPress → Einstellungen → Diskussion → Avatare anzeigen. Die native Einstellung regelt weiterhin die normale Avatar-Ausgabe im Frontend, einschließlich der Frontend-Toolbar. Es wird keine globale Einstellung geändert; die native Benutzernamenspalte erhält nicht ungefragt ein Avatarbild.
+
+### Welche Kommentare erhalten eine Autorenkennzeichnung?
+
+![Kommentar-Kennzeichnungen mit getrennten Einstellungen für Admin und Frontend](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/comment-labels-140-de.png)
+
+Die optionale Kennzeichnung im Frontend erkennt den Autor des jeweiligen Beitrags anhand seiner registrierten WordPress-Benutzer-ID, bei Kommentaren auf oberster Ebene und bei Antworten. Die separate Moderationsteam-Kennzeichnung erkennt Benutzer mit Moderationsrecht. Beide Kennzeichnungen sind für die Gesprächsansicht im Admin und das Frontend unabhängig wählbar. Administratoren können im Benutzerprofil Beschriftungen festlegen; diese haben Vorrang vor den SE-Vorgaben und den übersetzten Standardtexten. Treffen beide zu, hat die Autorkennzeichnung Vorrang, sofern die doppelte Anzeige nicht ausdrücklich gewählt wurde. Namen und E-Mail-Adressen dienen nicht zur Zuordnung. FluentComments übernimmt die Frontend-Kennzeichnung in die erste Ausgabe und die per AJAX geladene Kommentarliste.

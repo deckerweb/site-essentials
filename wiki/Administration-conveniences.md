@@ -59,7 +59,7 @@ Classic menu policies, duplication and visibility share one settings group. If c
 
 ### Media and list conveniences.
 
-Optionally inspect generated image sizes in the attachment editor without changing files. New upload filenames can be converted to lowercase; existing files stay unchanged. Native content lists can offer a visible title-only search choice, with full search as the default. Featured-image, modified-date and administrator-only user-registration columns can be enabled separately. All four helpers start off.
+Optionally inspect generated image sizes in the attachment editor without changing files. New upload filenames can retain WordPress behavior, use lowercase only or use consistent hyphenated names; existing files stay unchanged. Native content lists can offer a visible title-only search choice, with full search as the default. Featured-image, modified-date and administrator-only user-registration columns can be enabled separately. All four helpers start off.
 
 ### Clear status, minimal diagnostics.
 

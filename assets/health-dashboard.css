@@ -252,3 +252,12 @@
   background: LinkText;
  }
 }
+
+/* Native dashboard configuration forms have no .inside content wrapper. */
+#se_site_health .dashboard-widget-control-form{padding:16px;box-sizing:border-box}
+#se_site_health .dashboard-widget-control-form label{overflow-wrap:anywhere}
+#se_site_health .dashboard-widget-control-form .submit{margin-bottom:0}
+
+.se-health-time time{font-size:20px;font-variant-numeric:tabular-nums}
+
+#se_site_health .dashboard-widget-control-form > p:first-of-type{margin-top:0}

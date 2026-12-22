@@ -45,8 +45,8 @@ final class RuleStatus {
   }
   if ( preg_match( '/^access_(widgets|customizer|menus)_roles$/', $key ) && 2 !== $values[ str_replace( '_roles', '_mode', $key ) ] ) { return 'roles'; }
   if ( 'file_editors' === $key && is_multisite() ) { return 'single'; }
-  if ( $values['comments_disabled'] && in_array( $key, array( 'comment_conversations', 'conversation_team', 'comment_autolinks', 'comment_types', 'hide_comments', 'comment_reply', 'self_pingbacks' ), true ) ) { return 'comments'; }
-  if ( 'conversation_team' === $key && ! $values['comment_conversations'] ) { return 'conversations_off'; }
+  if ( $values['comments_disabled'] && in_array( $key, array( 'comment_conversations', 'conversation_team', 'conversation_author', 'comment_team_badge', 'comment_double_badges', 'comment_author_label', 'comment_team_label', 'comment_post_author_badge', 'comment_website_field', 'comment_author_link', 'comment_recipients', 'comment_autolinks', 'comment_types', 'hide_comments', 'comment_reply', 'self_pingbacks' ), true ) ) { return 'comments'; }
+  if ( in_array( $key, array( 'conversation_team', 'conversation_author' ), true ) && ! $values['comment_conversations'] ) { return 'conversations_off'; }
   if ( 'hide_comments' === $key && ! $values['comment_types'] ) { return 'comment_types'; }
   if ( 'footer' === $key && trim( $values['footer_text'] ) ) { return 'footer'; }
   if ( in_array( $key, array( 'post_rename', 'post_plural', 'post_singular' ), true ) && ( ! $values['post_rename'] || ! trim( $values['post_plural'] ) || ! trim( $values['post_singular'] ) ) ) { return 'names'; }

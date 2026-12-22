@@ -8,7 +8,7 @@
 
 Site Essentials makes everyday work with WordPress easier. It brings useful tools together, clearly presents important website information, and helps you focus on the essentials of site management. You choose which features to use, saving steps and shaping the WordPress interface around the way you work.
 
-**1.3.0 · WordPress 7.1+ · PHP 8.2+**
+**1.4.0 · WordPress 7.1+ · PHP 8.2+**
 
 [Plugin website](https://deckerwebplugins.com/en/plugins/site-essentials/) · [Documentation](https://deckerweb.github.io/site-essentials/) · [FAQ by topic](FAQ.md)
 
@@ -82,6 +82,7 @@ Read and moderate questions and replies together under **Comments → Conversati
 
 [![Maintenance mode: Set up and reopen](assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
 
+
 ## Installation
 
 Upload the ZIP through Plugins → Add Plugin → Upload Plugin and activate it. Open Settings → Site Essentials. Choose a preset, review the changes and save all settings. Three administrator-only reminders and the WordPress 7.2 random-redirect restriction are enabled by default.
@@ -94,7 +95,7 @@ Set up WordPress to suit your website. Clear options and prepared presets make c
 
 ### Bring your existing settings along.
 
-Already using Unbloater, Falcon or both? The guided one-time takeover previews matching settings and highlights conflicts before you confirm changes. Configuration recovery remains available until a later settings save replaces the previous snapshot. You deactivate and remove the old plugins yourself. Guided settings takeover is provided specifically for Falcon and Unbloater.
+Already using Unbloater, Falcon or both? The guided one-time takeover previews matching settings and highlights conflicts before you confirm changes. Configuration recovery remains available until a later settings save replaces the previous snapshot. You deactivate and remove the old plugins yourself. Recognizable stored settings from Disable Comments and One User Avatar are also supported; image assignments have a separate review.
 
 ### Administration your clients can work with.
 
@@ -112,7 +113,7 @@ Identify reliable sources, choose individual checks and limit copied diagnostic 
 
 ### Local avatars instead of external Gravatar requests.
 
-Use your own user images from the Media Library. When enabled, the local avatar module prevents Gravatar requests for avatar output. Optionally show the images in the user table. If a supported provider already supplies local avatars, Site Essentials hides and pauses its own avatar module.
+Use profile images from the Media Library or local initials and geometric patterns as replacements. Optional, separately authorized Gravatar takeover imports user or guest-comment images once; images are then served locally. Admin toolbar images and the SE user column can remain visible while frontend avatars are disabled. A supported active local-avatar provider pauses SE output and retains its saved choices.
 
 ### Keep important website settings in view.
 
@@ -129,7 +130,7 @@ Depending on the functions you need, Site Essentials can replace additional indi
 | Page Links To | Set alternative post destinations; selectively copy existing Page Links To targets |
 | Simple maintenance-mode plugins | Use your own WordPress page as a maintenance page |
 
-This does not promise full feature parity. Guided settings takeover applies specifically to Falcon and Unbloater. Page Links To target copying is separate; data from other plugins is not automatically migrated.
+This does not promise full feature parity. Settings from Falcon, Unbloater and Disable Comments have an explicit takeover review. One User Avatar assignments and Page Links To targets use separate selected-copy helpers. Nothing is migrated automatically.
 
 ## WordPress features
 
@@ -171,6 +172,20 @@ This does not promise full feature parity. Guided settings takeover applies spec
 - Administrator test links for missing pages and searches without results, with theme-specific guidance.
 - Read-only public robots.txt, sitemap and feed links, plus an explicit anonymous homepage-response check.
 
+## Configuration and network conveniences
+
+Choose an automatic-save interval and trash retention under the relevant settings. Zero retains the existing configuration; explicit server constants take precedence. A shorter trash period can permanently delete existing trash sooner. You can also prevent installation of newly bundled themes during core upgrades and hide only the command palette toolbar entry.
+
+New upload filenames offer WordPress standard, lowercase only or consistent hyphenated names. Existing lowercase settings keep their effect; existing files and URLs are not renamed. Native upload validation and uniqueness checks remain in place.
+
+Comment settings can hide the native website field and author-name website link. Optional recipient addresses affect native comment/moderation notifications; an optional account-change contact address changes only the contact placeholder. Email addresses entered here are included in configuration exports: review exports before sharing.
+
+Network administrators can select a start preset for newly created sites and offer shared support information by role. A separately saved local information widget takes precedence, including local disabling. The paginated network overview reads stored diagnostic information and native upload quotas; it does not scan files or establish legal compliance.
+
+The settings takeover reviews recognizable database structures from Falcon, Unbloater and Disable Comments independently of exact version numbers. Source plugins may be inactive or removed. Missing values are interpreted only when their meaning is established. One User Avatar image assignments and the default image can be reviewed and copied separately, with explicit replacement choices and object-permission checks. Source files and settings remain unchanged. Review source-only functions before deactivating a source plugin.
+
+German translations include native `.l10n.php` files alongside PO/MO resources.
+
 ## Configuration
 
 Presets and configuration-file imports modify the draft, not the site. Save all settings applies that draft. The separate Falcon/Unbloater takeover saves explicitly selected settings after confirmation. Export downloads saved local settings, not unsaved changes. WordPress defaults can be reviewed as a preset. Apart from the default WordPress 7.2 random-redirect restriction, behavior changes require an explicit selection. Manual changes have an optional read-only review before saving. Preset names and notes are explicitly entered and included in exports; no site domains or user data are gathered automatically. Diagnostics omit preset notes and custom footer text. Clearing local data removes local avatar assignments, presets and rollback history while keeping SE defaults, including the random-redirect restriction, to prevent startup presets from returning; network clearing releases only the current network policy.
@@ -210,7 +225,7 @@ Optional published privacy/imprint text pages remain accessible during maintenan
 - **Site Health:** Identify reliable origins, disable selected checks and omit selected information only from copied reports. Optional and transparent.
 - **Dashboard website overview:** Stored WordPress results, update notices, maintenance and indexing preferences, with timestamps and no live monitoring.
 - **Maintenance:** Use the built-in notice or your own page. Optionally allow staff roles and expiring private links; restrict anonymous REST requests only by explicit choice. HTTP 503 is preserved.
-- **Translation updates:** See which translations WordPress wants to update, without individual selection.
+- **Translation updates:** Inspect pending packs through WordPress 7.1.x. WordPress 7.2 supplies the detailed list itself; SE avoids duplicate output.
 - **WordPress abilities:** Explain settings, compare configurations and preview preset changes. Read-only, for authenticated administrators only.
 
 [Site Health guide](https://github.com/deckerweb/site-essentials/wiki/Site-Health) · [Maintenance mode](https://github.com/deckerweb/site-essentials/wiki/Maintenance)
@@ -227,7 +242,7 @@ Enable local avatars first. The optional user-list column and a separate default
 
 ### Media and list conveniences.
 
-Optionally inspect generated image sizes in the attachment editor without changing files. New upload filenames can be converted to lowercase; existing files stay unchanged. Native content lists can offer a visible title-only search choice, with full search as the default. Featured-image, modified-date and administrator-only user-registration columns can be enabled separately. All four helpers start off.
+Optionally inspect generated image sizes in the attachment editor without changing files. New upload filenames can retain WordPress behavior, use lowercase only or use consistent hyphenated names; existing files stay unchanged. Native content lists can offer a visible title-only search choice, with full search as the default. Featured-image, modified-date and administrator-only user-registration columns can be enabled separately. All four helpers start off.
 
 ### Clear status, minimal diagnostics.
 
@@ -283,7 +298,7 @@ Core avatar HTML and URLs use locally served profile images or a local placehold
 
 ### Does it support Multisite?
 
-Yes. Local/network activation and independent site settings are supported. The five login options have optional network-wide on/off policies; by default each site decides. Removing the policies releases the stored local choices.
+Yes. Independent site settings remain available with local or network activation. Network policies cover five login choices, random redirects and core update notices. New-site start presets, shared support information and an overview of stored network diagnostics complement these policies without changing existing sites.
 
 ### What happens when I uninstall it?
 
@@ -291,7 +306,57 @@ Own settings, named local presets, previous configuration and network policy rem
 
 [FAQ by topic](FAQ.md)
 
+### Additional controls
+
+**Site Health → Help for this section** offers short answers and relevant links. Independent binary settings use switches: On selects the named action, applied only after saving. Selection groups and confirmations remain checkboxes. Configure the Site Health dashboard widget to enable the personal **Website time and time zone** display. It shows website time when the dashboard loaded and changes no time settings. **Editor → Allow short descriptions for pages** adds native excerpts; the theme or builder controls their output. Saved excerpts remain after disabling this option.
+
 ## Changelog
+
+### 1.4.0 · 2026-12-22
+
+- **New:** Independent post-author and moderation-team labels for the admin conversation view and frontend, with site defaults and administrator-controlled profile overrides.
+- **New:** Optional Gravatar takeover for registered users and guest comment authors, with separate authorization and local storage.
+- **New:** Local initials and geometric patterns as avatar replacements; personal images retain priority.
+- **New:** Optional native page excerpts without automatic frontend output.
+- **New:** Concise section help in Site Health.
+- **New:** Optional website time and time zone in the Site Health dashboard widget.
+- **New:** Start presets for newly created network sites.
+- **New:** Shared network support information with local overrides.
+- **New:** Paginated overview of stored network diagnostics and native upload quotas.
+- **New:** Optional automatic-save interval.
+- **New:** Optional trash retention period.
+- **New:** Prevent installation of newly bundled themes during core upgrades.
+- **New:** Hide only the command palette toolbar entry.
+- **New:** Optional controls for the native comment website field and author link.
+- **New:** Choose recipients for native comment notifications.
+- **New:** Optional contact address in account-change messages.
+- **New:** Consistent new upload filenames with preserved existing settings and files.
+- **New:** Remove only empty cron containers during native schedule writes.
+- **New:** Disable Comments settings takeover.
+- **New:** Review and copy One User Avatar assignments and default image.
+- **Improved:** On/off switches for independent binary settings; selection and confirmation checkboxes retain their purpose.
+- **Improved:** Comment labels share one responsive group with separate admin/frontend choices and paired label fields.
+- **Improved:** Website-check notices are compact and personal, with reminders; work screens stay clear and full results remain on the review page.
+- **Improved:** The narrow featured-image column appears before the title, links to the editor and preserves native mobile row actions.
+- **Improved:** Compact conversation entries with a bounded scrolling list, persistent page controls and direct page selection.
+- **Improved:** Conversations link to native spam review when Antispam Bee is active.
+- **Improved:** Settings takeover recognizes stored data independently of exact source versions.
+- **Improved:** Clearer XML-RPC integration warnings.
+- **Improved:** German translations include native PHP translation files.
+- **Fixed:** FluentComments direct comment queries, shortcode and block respect SE comment visibility rules.
+- **Fixed:** Automatic conversation read marking uses the form action URL reliably.
+- **Fixed:** Local avatars in the admin account toolbar and optional SE user column remain visible when frontend avatars are disabled.
+- **Fixed:** Dashboard widget settings retain appropriate inner spacing.
+- **Fixed:** Conversation spam and trash actions preserve native moderation hooks and restore metadata.
+- **Fixed:** Legacy Antispam Bee 2 spam reasons remain readable with Antispam Bee 3.
+- **Fixed:** Conversation replies report pending or spam status instead of a generic success message.
+- **Fixed:** Avatar replacement settings fit narrow screens, including long translated choices.
+- **Fixed:** Automatic maintenance pausing preserves concurrent administrator changes.
+- **Fixed:** Failed configuration saves preserve the active settings and previous rollback state, with recovery after interrupted writes.
+- **Fixed:** Update package verification uses the active WordPress filesystem adapter.
+- **Fixed:** Gravatar import jobs and attempts are indexed for targeted cleanup with persistent object caches.
+- **Fixed:** Administrative write locks avoid scanning guest-avatar assignments.
+- **Fixed:** The RESET confirmation field uses the native WordPress input height.
 
 ### 1.3.0 · 2026-12-04
 
@@ -394,3 +459,5 @@ Report vulnerabilities privately through [GitHub private vulnerability reporting
 ## License and credits
 
 Copyright © 2026 David Decker – DECKERWEB. [GPL-2.0-or-later](LICENSE.txt). Embedded deckerweb Library and Updater: David Decker, GPL-2.0-or-later. Artwork uses DejaVu Sans; its redistribution license is included in [FONT-LICENSE-DejaVu.txt](assets/images/FONT-LICENSE-DejaVu.txt). Feature references are independently implemented; no premium plugin code is included.
+
+[Newsletter (English)](https://deckerwebplugins.com/newsletter/?source=site-essentials&platform=github&lang=en)

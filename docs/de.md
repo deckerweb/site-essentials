@@ -5,7 +5,7 @@ title: Site Essentials
 
 # Site Essentials
 
-**1.3.0 · WordPress 7.1+ · PHP 8.2+**
+**1.4.0 · WordPress 7.1+ · PHP 8.2+**
 
 Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 

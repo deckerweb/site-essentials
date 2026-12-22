@@ -10,11 +10,33 @@ final class Conversations {
  /** Register admin-only routes and invalidate the derived cache on native changes. @return void */
  public function boot(): void {
   add_action( 'admin_menu', array( $this, 'menu' ) );
+  add_filter( 'antispam_bee_additional_spam_reasons', array( self::class, 'legacy_spam_reasons' ), 20 );
   add_action( 'admin_init', array( $this, 'redirect' ) );
   add_action( 'admin_notices', array( $this, 'native_switch' ) );
   add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
   add_action( 'admin_post_se_conversation', array( $this, 'handle' ) );
   foreach ( array( 'clean_comment_cache', 'wp_insert_comment', 'deleted_comment' ) as $hook ) { add_action( $hook, array( self::class, 'invalidate' ) ); }
+ }
+ /** Label stored Antispam Bee 2 reasons through the public ASB 3 display hook.
+  * No detection rule, settings or comment metadata is changed. Existing labels
+  * and native ASB labels take precedence over these compatibility fallbacks.
+  * @param mixed $reasons Additional reason labels supplied by the provider.
+  * @return mixed Labels with known legacy names, or an unchanged invalid value.
+  */
+ public static function legacy_spam_reasons( $reasons ) {
+  if ( ! is_array( $reasons ) || ! Settings::get( 'comment_conversations' ) ) { return $reasons; }
+  return $reasons + array(
+   'css' => __( 'Honeypot (Antispam Bee 2)', 'site-essentials' ),
+   'time' => __( 'Comment time (Antispam Bee 2)', 'site-essentials' ),
+   'empty' => __( 'Empty data (Antispam Bee 2)', 'site-essentials' ),
+   'localdb' => __( 'Local spam database (Antispam Bee 2)', 'site-essentials' ),
+   'country' => __( 'Country check (Antispam Bee 2)', 'site-essentials' ),
+   'bbcode' => __( 'BBCode (Antispam Bee 2)', 'site-essentials' ),
+   'lang' => __( 'Comment language (Antispam Bee 2)', 'site-essentials' ),
+   'regexp' => __( 'Pattern match (Antispam Bee 2)', 'site-essentials' ),
+   'title_is_name' => __( 'Post title matches website name (Antispam Bee 2)', 'site-essentials' ),
+   'manually' => __( 'Marked manually (Antispam Bee 2)', 'site-essentials' ),
+  );
  }
  /** Invalidate only the derived topology, preserving native content and personal preferences. @return void */
  public static function invalidate(): void { delete_transient( self::CACHE ); }
@@ -154,17 +176,30 @@ final class Conversations {
     if ( (array) get_user_meta( $user, self::meta_key( 'seen' ), true ) !== array_slice( $seen, -100, null, true ) ) { return new \WP_Error( 'write', __( 'The change could not be saved.', 'site-essentials' ) ); } }
    return array( 'read' => true );
   }
+  $notice = 'saved';
   if ( 'reply' === $operation ) {
    if ( '1' !== $comment->comment_approved ) { return new \WP_Error( 'pending', __( 'Approve this comment before replying.', 'site-essentials' ) ); }
    $text = isset( $request['reply'] ) && is_string( $request['reply'] ) ? sanitize_textarea_field( wp_unslash( $request['reply'] ) ) : '';
    if ( '' === trim( $text ) || strlen( $text ) > 60000 ) { return new \WP_Error( 'reply', __( 'Enter a reply of at most 60,000 bytes.', 'site-essentials' ) ); }
    $account = wp_get_current_user();
    $result = wp_new_comment( wp_slash( array( 'comment_post_ID' => (int) $comment->comment_post_ID, 'comment_parent' => $id, 'comment_content' => $text, 'user_id' => $user, 'comment_author' => $account->display_name, 'comment_author_email' => $account->user_email, 'comment_author_url' => '', 'comment_type' => 'comment' ) ), true );
-  } elseif ( in_array( $operation, array( 'approve', 'hold', 'spam', 'trash' ), true ) ) { $result = wp_set_comment_status( $id, $operation, true ); }
+   if ( ! is_wp_error( $result ) && $result ) {
+    $reply = get_comment( (int) $result );
+    if ( ! $reply ) { return new \WP_Error( 'write', __( 'The change could not be saved.', 'site-essentials' ) ); }
+    if ( '0' === $reply->comment_approved ) { $notice = 'reply_pending'; }
+    elseif ( 'spam' === $reply->comment_approved ) { $notice = 'reply_spam'; }
+    elseif ( '1' !== $reply->comment_approved ) { $notice = 'reply_other'; }
+   }
+  } elseif ( 'spam' === $operation ) { $result = wp_spam_comment( $id ); }
+  elseif ( 'trash' === $operation ) {
+   // This action promises reversible trashing, never permanent deletion.
+   if ( ! EMPTY_TRASH_DAYS ) { return new \WP_Error( 'trash_disabled', __( 'The WordPress trash is disabled. This action will not permanently delete the comment.', 'site-essentials' ) ); }
+   $result = wp_trash_comment( $id );
+  } elseif ( in_array( $operation, array( 'approve', 'hold' ), true ) ) { $result = wp_set_comment_status( $id, $operation, true ); }
   else { return new \WP_Error( 'operation', __( 'Invalid request.', 'site-essentials' ) ); }
   if ( is_wp_error( $result ) ) { return $result; }
   if ( ! $result ) { return new \WP_Error( 'write', __( 'The change could not be saved.', 'site-essentials' ) ); }
-  return array( 'thread' => $root, 'notice' => 'saved' );
+  return array( 'thread' => $root, 'notice' => $notice );
  }
  /** Dispatch protected operations and redirect only to fixed native routes. @return void */
  public function handle(): void {
@@ -204,7 +239,7 @@ final class Conversations {
   $pending = '0' === $comment->comment_approved;
   $team = Settings::get( 'conversation_team' ) && $comment->user_id && user_can( (int) $comment->user_id, 'moderate_comments' );
   echo '<article id="se-comment-' . esc_attr( $id ) . '" class="se-conv-comment depth-' . esc_attr( $depth ) . ( $pending ? ' is-pending' : '' ) . ( $team ? ' is-team' : '' ) . '"><header><strong>' . esc_html( $comment->comment_author ) . '</strong>';
-  if ( $team ) { echo '<span class="se-conv-badge">' . esc_html__( 'Team', 'site-essentials' ) . '</span>'; }
+  foreach ( CommentPresentation::labels( $comment, true ) as $label ) { echo '<span class="se-conv-badge">' . esc_html( $label ) . '</span>'; }
   if ( $pending ) { echo '<span class="se-conv-badge">' . esc_html__( 'Awaiting approval', 'site-essentials' ) . '</span>'; }
   echo '<time datetime="' . esc_attr( get_comment_date( 'c', $comment ) ) . '">' . esc_html( get_comment_date( get_option( 'date_format' ) . ' · ' . get_option( 'time_format' ), $comment ) ) . '</time></header>';
   if ( isset( $positions[ $comment->comment_parent ] ) ) { echo '<p><a href="' . esc_url( self::url( array_merge( $args, array( 'part' => $positions[ $comment->comment_parent ] ) ) ) . '#se-comment-' . (int) $comment->comment_parent ) . '">' . esc_html__( 'Go to parent comment', 'site-essentials' ) . '</a></p>'; }
@@ -213,7 +248,7 @@ final class Conversations {
   else { echo '<button type="button" class="button button-primary se-conv-reply-toggle" aria-expanded="false" aria-controls="se-reply-' . esc_attr( $id ) . '">' . esc_html__( 'Reply', 'site-essentials' ) . '</button>'; }
   echo '<a href="' . esc_url( get_edit_comment_link( $comment ) ) . '">' . esc_html__( 'Edit', 'site-essentials' ) . '</a><details><summary>' . esc_html__( 'More actions', 'site-essentials' ) . '</summary>';
   if ( ! $pending ) { $this->action( $id, 'hold', __( 'Unapprove', 'site-essentials' ) ); }
-  $this->action( $id, 'spam', __( 'Mark as spam', 'site-essentials' ) ); $this->action( $id, 'trash', __( 'Move to trash', 'site-essentials' ) ); echo '</details></div>';
+  $this->action( $id, 'spam', __( 'Mark as spam', 'site-essentials' ) ); if ( EMPTY_TRASH_DAYS ) { $this->action( $id, 'trash', __( 'Move to trash', 'site-essentials' ) ); } echo '</details></div>';
   if ( ! $pending ) {
    echo '<div class="se-conv-reply" id="se-reply-' . esc_attr( $id ) . '" hidden>'; $this->form_start( $id, 'reply' );
    echo '<label for="se-answer-' . esc_attr( $id ) . '">' . esc_html__( 'Your reply', 'site-essentials' ) . '</label><textarea id="se-answer-' . esc_attr( $id ) . '" name="reply" rows="5" maxlength="60000" required></textarea><p>' . esc_html__( 'WordPress comment and notification rules apply.', 'site-essentials' ) . '</p><button type="submit" class="button button-primary">' . esc_html__( 'Submit reply', 'site-essentials' ) . '</button></form></div>';
@@ -238,18 +273,30 @@ final class Conversations {
   if ( ! isset( $roots[ $selected ] ) ) { $selected = 0; }
   $args = array( 'thread' => $selected, 'status' => $filter, 's' => $search, 'paged' => $page );
   if ( $explicit ) { echo '<div class="se-conv-open">'; }
-  if ( 'saved' === self::text( $_GET, 'notice' ) ) { echo '<div class="notice notice-success inline"><p>' . esc_html__( 'The action was saved.', 'site-essentials' ) . '</p></div>'; }
-  echo '<div class="se-conv-toolbar"><form method="get" action="' . esc_url( admin_url( 'edit-comments.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><label for="se-conv-search">' . esc_html__( 'Search conversations', 'site-essentials' ) . '</label> <input id="se-conv-search" type="search" name="s" maxlength="200" value="' . esc_attr( $search ) . '"><label class="screen-reader-text" for="se-conv-status">' . esc_html__( 'Filter conversations', 'site-essentials' ) . '</label> <select id="se-conv-status" name="status"><option value="all">' . esc_html__( 'All conversations', 'site-essentials' ) . '</option><option value="hold"' . selected( $filter, 'hold', false ) . '>' . esc_html__( 'Awaiting approval', 'site-essentials' ) . '</option></select> <button class="button">' . esc_html__( 'Search', 'site-essentials' ) . '</button></form></div><div class="se-conv-layout"><aside class="se-conv-list" tabindex="0" aria-label="' . esc_attr__( 'Conversations', 'site-essentials' ) . '">';
+  $notice = self::text( $_GET, 'notice' );
+  $messages = array( 'saved' => __( 'The action was saved.', 'site-essentials' ), 'reply_pending' => __( 'Your reply was saved and is awaiting approval.', 'site-essentials' ), 'reply_spam' => __( 'Your reply was saved as spam. Review it in the WordPress spam list.', 'site-essentials' ), 'reply_other' => __( 'Your reply was saved outside this conversation. Review it in the WordPress list.', 'site-essentials' ) );
+  if ( isset( $messages[ $notice ] ) ) {
+   echo '<div class="notice ' . ( 'saved' === $notice ? 'notice-success' : 'notice-warning' ) . ' inline"><p>' . esc_html( $messages[ $notice ] );
+   if ( in_array( $notice, array( 'reply_spam', 'reply_other' ), true ) ) { echo ' <a href="' . esc_url( admin_url( 'reply_spam' === $notice ? 'edit-comments.php?comment_status=spam' : 'edit-comments.php?comment_status=all' ) ) . '">' . esc_html__( 'WordPress list', 'site-essentials' ) . '</a>'; }
+   echo '</p></div>';
+  }
+  if ( class_exists( '\Antispam_Bee', false ) || defined( 'AntispamBee\\PLUGIN_VERSION' ) ) {
+   echo '<p class="se-conv-antispam">' . esc_html__( 'Antispam Bee is active. Spam stays outside conversations; available detection reasons are shown in the WordPress list.', 'site-essentials' ) . ' <a href="' . esc_url( admin_url( 'edit-comments.php?comment_status=spam' ) ) . '">' . esc_html__( 'Review spam', 'site-essentials' ) . '</a></p>';
+  }
+  echo '<div class="se-conv-toolbar"><form method="get" action="' . esc_url( admin_url( 'edit-comments.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '"><label for="se-conv-search">' . esc_html__( 'Search conversations', 'site-essentials' ) . '</label> <input id="se-conv-search" type="search" name="s" maxlength="200" value="' . esc_attr( $search ) . '"><label class="screen-reader-text" for="se-conv-status">' . esc_html__( 'Filter conversations', 'site-essentials' ) . '</label> <select id="se-conv-status" name="status"><option value="all">' . esc_html__( 'All conversations', 'site-essentials' ) . '</option><option value="hold"' . selected( $filter, 'hold', false ) . '>' . esc_html__( 'Awaiting approval', 'site-essentials' ) . '</option></select> <button class="button">' . esc_html__( 'Search', 'site-essentials' ) . '</button></form></div><div class="se-conv-layout"><aside class="se-conv-list" aria-label="' . esc_attr__( 'Conversations', 'site-essentials' ) . '">';
+  $this->list_pagination( $page, $pages, array( 's' => $search, 'status' => $filter ) );
+  $scroll_scope = hash( 'sha256', get_current_blog_id() . ':' . get_current_user_id() );
+  $scroll_state = hash( 'sha256', wp_json_encode( array( $page, $search, $filter ) ) );
+  echo '<div class="se-conv-list-scroll" tabindex="0" role="region" aria-label="' . esc_attr__( 'Conversations', 'site-essentials' ) . '" data-scroll-scope="' . esc_attr( $scroll_scope ) . '" data-scroll-state="' . esc_attr( $scroll_state ) . '">';
   $seen = (array) get_user_meta( get_current_user_id(), self::meta_key( 'seen' ), true ); $baseline = get_user_meta( get_current_user_id(), self::meta_key( 'baseline' ), true );
   if ( '' === $baseline ) { $baseline = max( array_merge( array( 0 ), array_keys( $index['nodes'] ) ) ); }
   $preview = get_comments( array( 'comment__in' => array_keys( $visible ) ?: array( 0 ), 'number' => 20, 'status' => 'all', 'type' => 'comment', 'update_comment_meta_cache' => false ) ); $lookup = array(); foreach ( $preview as $c ) { $lookup[ $c->comment_ID ] = $c; }
   foreach ( $visible as $id => $thread ) {
    $c = $lookup[ $id ] ?? null; if ( ! $c || ! current_user_can( 'edit_comment', $id ) ) { continue; }
-   echo '<a class="se-conv-item' . ( $id === $selected ? ' is-selected' : '' ) . '" href="' . esc_url( self::url( array_merge( $args, array( 'thread' => $id ) ) ) ) . '"' . ( $id === $selected ? ' aria-current="page"' : '' ) . '><strong>' . esc_html( get_the_title( $thread['post'] ) ) . '</strong><span>' . esc_html( $c->comment_author ) . ' · ' . esc_html( number_format_i18n( count( $thread['ids'] ) ) ) . '</span><span>' . esc_html( wp_trim_words( wp_strip_all_tags( $c->comment_content ), 19 ) ) . '</span><small>' . esc_html( get_date_from_gmt( $thread['date'], get_option( 'date_format' ) ) ) . ( $thread['pending'] ? ' · ' . esc_html( number_format_i18n( $thread['pending'] ) ) . ' ' . esc_html__( 'Awaiting approval', 'site-essentials' ) : '' ) . ( $thread['latest'] > (int) ( $seen[ $id ] ?? $baseline ) ? ' · <span class="se-conv-new">' . esc_html__( 'New', 'site-essentials' ) . '</span>' : '' ) . '</small></a>';
+   echo '<a class="se-conv-item' . ( $id === $selected ? ' is-selected' : '' ) . '" href="' . esc_url( self::url( array_merge( $args, array( 'thread' => $id ) ) ) ) . '"' . ( $id === $selected ? ' aria-current="page"' : '' ) . '><strong>' . esc_html( get_the_title( $thread['post'] ) ) . '</strong><span class="se-conv-meta">' . esc_html( $c->comment_author ) . ' · ' . esc_html( number_format_i18n( count( $thread['ids'] ) ) ) . '</span><span class="se-conv-preview">' . esc_html( wp_trim_words( wp_strip_all_tags( $c->comment_content ), 19 ) ) . '</span><small>' . esc_html( get_date_from_gmt( $thread['date'], get_option( 'date_format' ) ) ) . ( $thread['pending'] ? ' · ' . esc_html( number_format_i18n( $thread['pending'] ) ) . ' ' . esc_html__( 'Awaiting approval', 'site-essentials' ) : '' ) . ( $thread['latest'] > (int) ( $seen[ $id ] ?? $baseline ) ? ' · <span class="se-conv-new">' . esc_html__( 'New', 'site-essentials' ) . '</span>' : '' ) . '</small></a>';
   }
   if ( ! $visible ) { echo '<p>' . esc_html__( 'No matching conversations.', 'site-essentials' ) . '</p>'; }
-  $this->pagination( $page, $pages, array( 's' => $search, 'status' => $filter ), 'paged' );
-  echo '</aside><section class="se-conv-detail" tabindex="0" aria-label="' . esc_attr__( 'Selected conversation', 'site-essentials' ) . '">';
+  echo '</div></aside><section class="se-conv-detail" tabindex="0" aria-label="' . esc_attr__( 'Selected conversation', 'site-essentials' ) . '">';
   if ( $selected ) {
    echo '<header class="se-conv-detailhead"><a class="se-conv-mobile-back" href="' . esc_url( self::url( array( 's' => $search, 'status' => $filter, 'paged' => $page ) ) ) . '">' . esc_html__( 'Back to conversations', 'site-essentials' ) . '</a><h2>' . esc_html( get_the_title( $roots[ $selected ]['post'] ) ) . '</h2>';
    $permalink = get_permalink( $roots[ $selected ]['post'] ); if ( $permalink ) { echo '<a href="' . esc_url( $permalink ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View post', 'site-essentials' ) . '</a>'; } echo '</header>';
@@ -270,6 +317,22 @@ final class Conversations {
  private function footer(): void {
   $de = str_starts_with( determine_locale(), 'de' );
   echo '<footer class="se-conv-footer"><strong>Site Essentials</strong> ' . esc_html( SITE_ESSENTIALS_VERSION ) . ' · <a href="' . esc_url( 'https://github.com/deckerweb/site-essentials/wiki/' . ( $de ? 'Home-de' : 'Home' ) ) . '">' . esc_html__( 'Documentation', 'site-essentials' ) . '</a> · <a href="' . esc_url( 'https://deckerwebplugins.com/' . ( $de ? 'de' : 'en' ) . '/plugins/site-essentials/' ) . '">' . esc_html__( 'Plugin website', 'site-essentials' ) . '</a><p>© 2026 <a href="' . esc_url( 'https://deckerwebplugins.com/' . ( $de ? 'de' : 'en' ) . '/' ) . '">David Decker – DECKERWEB</a></p></footer>';
+ }
+ /** Render list navigation outside the scrolling entries. GET works without JavaScript.
+  * @param int $page Current page.
+  * @param int $pages Page count.
+  * @param array $args Search and filter state.
+  * @return void
+  */
+ private function list_pagination( int $page, int $pages, array $args ): void {
+  echo '<nav class="se-conv-list-pages" aria-label="' . esc_attr__( 'Conversation pages', 'site-essentials' ) . '"><div class="se-conv-page-links">';
+  foreach ( array( -1 => __( 'Previous', 'site-essentials' ), 1 => __( 'Next', 'site-essentials' ) ) as $step => $label ) {
+   $target = $page + $step;
+   echo $target >= 1 && $target <= $pages ? '<a href="' . esc_url( self::url( array_merge( $args, array( 'paged' => $target ) ) ) ) . '">' . esc_html( $label ) . '</a>' : '<span aria-disabled="true">' . esc_html( $label ) . '</span>';
+  }
+  echo '</div><form method="get" action="' . esc_url( admin_url( 'edit-comments.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
+  foreach ( $args as $key => $value ) { echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">'; }
+  echo '<label for="se-conv-page">' . esc_html__( 'Page', 'site-essentials' ) . '</label> <input id="se-conv-page" type="number" name="paged" min="1" max="' . esc_attr( $pages ) . '" value="' . esc_attr( $page ) . '"> <span>/ ' . esc_html( number_format_i18n( $pages ) ) . '</span> <button class="button">' . esc_html__( 'Go', 'site-essentials' ) . '</button></form></nav>';
  }
  /** Render bounded previous/next links without depending on JavaScript.
   * @param int $page Current page.

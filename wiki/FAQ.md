@@ -20,6 +20,10 @@ Export selected custom profiles, then review the collection on a target site. Ch
 
 The overview displays saved local, draft local, effective draft and reference values with state/source. Active includes enabled default reminders; stored but not applied means a known dependency or site-context restriction, not an automatic conflict diagnosis. Compare either saved or draft values with plugin defaults or a selected builtin/custom preset. Search and state filters combine across sections; section navigation or a setting shortcut clears the search/state filter. References and filters never change settings and are not persisted. All settings remain available without JavaScript.
 
+### What should I check before sharing an export?
+
+Configuration, preset and collection exports can contain configured contact and comment-notification email addresses. Review the JSON before sharing it. Rollback history and private recovery records are not exported.
+
 ## Login, editor and core behavior
 
 ### What do the login logo and favicon options change?
@@ -132,7 +136,7 @@ Configuration/preset exports contain only module activation and selected content
 
 ### Why do reminders appear immediately?
 
-Indexing, privacy and imprint checks are enabled by default. They show local administrator-only reminders, without publishing pages or changing visibility. Each reminder category can be disabled under Website checks. Other core behavior controls retain their existing defaults.
+Indexing, privacy and imprint checks are enabled by default. A compact, administrator-only first or changed-results notice appears on the Dashboard and SE settings, while work screens remain clear. Dismiss it personally or request a reminder in seven days. The full results and indexing decisions stay on Website checks; the Site Health dashboard widget keeps a short link available. No visibility setting is changed and no page is published automatically.
 
 ### How do indexing decisions work?
 
@@ -154,7 +158,7 @@ Only selected safe values for the current web request: PHP version, memory targe
 
 ### Does it support Multisite?
 
-Yes. Local activation, network activation, independent site settings and a network login-language policy are supported.
+Yes. Activate per site or network-wide. Site settings stay independent. Network administrators can enforce seven login/core choices, enable IDs in the network user list, choose a start preset for new sites and provide shared support information. The network overview reads stored diagnostic results and native upload quotas. Local support-widget settings take precedence. Existing sites are not reconfigured when you select a start preset.
 
 ### How are overlapping settings handled?
 
@@ -162,7 +166,7 @@ Site Essentials preserves comment restrictions from earlier filters and stricter
 
 ### What happens when I uninstall it?
 
-Own settings, named local presets, previous configuration and network policy remain stored. Runtime changes stop when the plugin is inactive.
+Own settings, named local presets, the previous configuration, image assignments and network policies remain stored. Runtime changes stop when the plugin is inactive. Own temporary import jobs, attempts, expiry indices and scheduled cleanup are removed without flushing unrelated cache data; media files remain. The local RESET action is a separate, explicit operation with a confirmation field.
 
 ## Maintenance and editor helpers
 
@@ -176,11 +180,11 @@ Maintenance shows its activation time when recorded, using the website time zone
 
 No. Format examples are read-only explanations. The width control resizes the existing Customizer editor; its CSS data, live preview, drafts and publishing remain native.
 
-## Replacing Falcon and Unbloater
+## Settings and avatar takeover
 
 ### Can I replace Falcon or Unbloater with Site Essentials?
 
-Open Settings → Site Essentials → Import and export → Review Falcon and Unbloater settings. Installed Falcon 2.12.0 and Unbloater 1.7.0 are detected even when inactive. Every setting starts with Keep current; choose a source explicitly. The preview shows current values, both proposals, conflicts and behavior differences. Active functions without a safe match are listed separately, including Falcon’s Heartbeat shutdown. Other source versions and nonstandard plugin directories are not imported. No source code is loaded and no source plugin is changed or removed.
+Open Settings → Site Essentials → Import and export and review the settings takeover. Recognizable stored settings from Falcon, Unbloater and Disable Comments can be reviewed independently of an exact plugin version, even after deactivation or removal. With an active source plugin, its current configuration is the starting point. Unknown or ambiguous data is not guessed. Every setting starts with Keep current; select a source explicitly and review conflicts and behavior differences. No source code is loaded and no source plugin is changed or removed. One User Avatar image assignments and its default image have a separate, selected-copy review.
 
 ### How can I undo a settings takeover?
 
@@ -216,7 +220,7 @@ No. They affect only copying the diagnostic report. All information remains visi
 
 ### When does the translation preview appear?
 
-When enabled under Admin interface, WordPress reports pending language packs and the account can perform updates. Under Dashboard → Updates, expand the list in Translations. No list appears without pending packs; automatic updates may already have installed them. Native combined updating remains unchanged, with no individual selection.
+The SE preview is available through WordPress 7.1.x when enabled under Admin interface, pending language packs exist and the account can update. WordPress 7.2 provides its own detailed translation-update list; SE keeps the saved choice without adding a duplicate. Automatic updates may already have installed pending packs. Native combined updating remains unchanged, with no individual selection added by SE.
 
 ## Maintenance access and abilities
 
@@ -230,7 +234,7 @@ Not by default. The separate anonymous REST option can interrupt forms, shops, w
 
 ### Can abilities change settings?
 
-No. Version 1.2.0 only explains settings, compares configurations and previews presets. An authenticated user needs manage_options for the current site. Free text, personal access exceptions, maintenance links and secrets are excluded. No MCP adapter or external AI service is installed.
+No. The three abilities only explain settings, compare configurations and preview presets. An authenticated user needs manage_options for the current site. Free text, personal access exceptions, maintenance links and secrets are excluded. No MCP adapter or external AI service is installed.
 
 ### What happens when resetting does not fully succeed?
 
@@ -253,3 +257,47 @@ Counts describe the content type before export filters and exclude automatic dra
 ### Can I keep legal pages accessible during maintenance?
 
 Yes, optionally. Assign published privacy and imprint pages without passwords and enable the maintenance exception. SE serves their supported static text and formatting separately. Dynamic shortcodes and theme layouts are not executed. This is not a legal compliance assessment.
+
+## Configuration and network conveniences
+
+Choose an automatic-save interval and trash retention under the relevant settings. Zero retains the existing configuration; explicit server constants take precedence. A shorter trash period can permanently delete existing trash sooner. You can also prevent installation of newly bundled themes during core upgrades and hide only the command palette toolbar entry.
+
+New upload filenames offer WordPress standard, lowercase only or consistent hyphenated names. Existing lowercase settings keep their effect; existing files and URLs are not renamed. Native upload validation and uniqueness checks remain in place.
+
+Comment settings can hide the native website field and author-name website link. Optional recipient addresses affect native comment/moderation notifications; an optional account-change contact address changes only the contact placeholder. Email addresses entered here are included in configuration exports: review exports before sharing.
+
+Network administrators can select a start preset for newly created sites and offer shared support information by role. A separately saved local information widget takes precedence, including local disabling. The paginated network overview reads stored diagnostic information and native upload quotas; it does not scan files or establish legal compliance.
+
+The settings takeover reviews recognizable database structures from Falcon, Unbloater and Disable Comments independently of exact version numbers. Source plugins may be inactive or removed. Missing values are interpreted only when their meaning is established. One User Avatar image assignments and the default image can be reviewed and copied separately, with explicit replacement choices and object-permission checks. Source files and settings remain unchanged. Review source-only functions before deactivating a source plugin.
+
+German translations include native `.l10n.php` files alongside PO/MO resources.
+
+
+### Additional controls
+
+**Site Health → Help for this section** offers short answers and relevant links. Independent binary settings use switches. Save the relevant form to apply changes.  Configure the Site Health dashboard widget to enable the personal **Website time and time zone** display. It shows website time when the dashboard loaded and changes no time settings. **Editor → Allow short descriptions for pages** adds native excerpts; the theme or builder controls their output. Saved excerpts remain after disabling this option.
+
+
+### Does the conversation view work with Antispam Bee?
+
+Conversations use native WordPress comments and moderation functions. Antispam Bee remains responsible for its spam detection. When it is active, Review spam opens the native WordPress spam list with available detection reasons. Spam stays outside conversations. Replies by authorized moderators follow the installed filter’s rules; SE does not force a spam exemption. Pending or spam replies report their actual status. A disabled WordPress trash does not cause permanent deletion through this view.
+
+Known legacy Antispam Bee 2 reasons receive readable labels through Antispam Bee 3’s extension hook while conversations are enabled. Stored metadata and detection rules stay unchanged; existing labels take precedence.
+
+### Can I take over existing Gravatar images?
+
+With local avatars enabled, open Site Essentials → Local avatars → Review Gravatar takeover. Imports are off by default. Allow an import in each user’s own profile, or choose central administrator import; central mode removes profile import. Existing local assignments are retained. The separate optional guest import considers approved ordinary comments without a registered email identity. Confirm the external requests before starting; batches run while the page is open and can be paused/resumed. Each request sends an email-derived SHA-256 identifier and the server IP to Gravatar; these identifiers are not anonymous. Images are served locally afterward, without synchronization. User images are ordinary public media. Guest images use opaque, site-specific filenames under the site’s uploads/site-essentials/avatars/ directory; internal matching records include the email address. Cleanup removes only imported guest files with no eligible approved comments. Disabling imports retains images; a local SE reset removes assignments and permissions but retains files. Guest images and assignments should be included in site backups.
+
+### Can I generate replacement avatars locally?
+
+Yes. Under local avatars, choose initials or a geometric pattern in the existing default-image panel and save the default avatar separately. Existing choices stay unchanged until saved. Personal uploads and imported images take priority. Initials use the public display name, never the email address; missing usable names receive the SE placeholder. Patterns use a secret, site-specific derivation and stay consistent for the same identity; rotating WordPress security salts changes them. SVG images are generated locally as data URIs, without external services, fonts or additional media files. An existing default-image assignment is retained when changing styles. The preview uses Site Essentials as its example. Strict Content Security Policies must permit data images for these generated avatars.
+
+### Can I show local avatars in the admin area while hiding them on the frontend?
+
+Yes. Enable local avatars in Site Essentials and optionally its separate user-list avatar column. The account toolbar in the admin area and this SE column display local images independently of WordPress → Settings → Discussion → Show Avatars. That native setting continues to govern normal frontend avatar output, including the frontend toolbar. No global setting is changed, and the native user-name column is not forced to display an avatar.
+
+### Which comments receive an author label?
+
+![Comment labels with separate admin and frontend settings](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/comment-labels-140-en.png)
+
+The optional frontend label identifies the author of the respective post by their registered WordPress user ID, for both top-level comments and replies. The separate moderation-team label identifies users with comment moderation rights. Both labels can be enabled independently for the admin conversation view and the frontend. Administrator-controlled profile text overrides the site default; empty values fall back to the translated standard. If both apply, the author label takes priority unless both labels are explicitly enabled together. Neither option matches names or email addresses. FluentComments uses the frontend label in its initial output and AJAX comment list.

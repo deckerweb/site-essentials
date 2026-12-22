@@ -93,3 +93,43 @@
 #se-maintenance-legal{margin-right:8px}
 
 .se-network-policy select{display:block;width:24rem;max-width:100%}.se-network-policy h3{margin-top:0}.se-network-root #se-confirm-network{flex:0 1 220px}
+
+.se-root .se-table-scroll{overflow:auto;max-width:100%}
+
+/* Binary controls retain native checkbox behavior and explicit form saving. */
+.se-root .se-switch-row{display:flex;align-items:center;gap:10px;margin-block:12px}
+.se-root input.se-switch{appearance:none;-webkit-appearance:none;position:relative;width:44px;height:26px;min-width:44px;margin:0;border:2px solid #646970;border-radius:20px;background:#fff;box-shadow:none;cursor:pointer}
+.se-root input.se-switch::before{content:"";display:block;position:absolute;left:3px;top:3px;width:16px;height:16px;margin:0;border-radius:50%;background:#646970;transform:none}
+.se-root input.se-switch:checked{background:#2271b1;border-color:#2271b1}
+.se-root input.se-switch:checked::before{left:21px;background:#fff}
+.se-root input.se-switch:focus-visible{outline:2px solid #2271b1;outline-offset:3px}
+.se-root input.se-switch:disabled{opacity:.55;cursor:default}
+.se-switch-state{font-weight:600;cursor:pointer}
+.se-switch-on{display:none}
+.se-switch:checked + .se-switch-state .se-switch-on{display:inline}
+.se-switch:checked + .se-switch-state .se-switch-off{display:none}
+.se-pilot-note,.se-context-help{padding:14px 16px;border:1px solid #c3c4c7;border-radius:6px;background:#f6f7f7;margin-block:16px}
+.se-context-help summary{cursor:pointer;font-weight:600}
+.se-context-help dt{font-weight:600;margin-block-start:14px}
+.se-context-help dd{margin:4px 0 0;max-width:76ch}
+.se-test-label{font-size:11px;font-weight:500;display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:3px;margin-inline-start:6px}
+@media (forced-colors:active){.se-root input.se-switch:checked{background:Highlight;border-color:Highlight}.se-root input.se-switch::before{background:ButtonText}.se-root input.se-switch:checked::before{background:HighlightText}}
+
+.se-inline-switch{display:inline-flex;align-items:center;gap:8px;margin-inline-end:8px;vertical-align:middle}.se-controls-note{color:#50575e;max-width:76ch}
+
+/* One semantic group for comment labels; retain native controls and setting IDs. */
+.se-label-matrix{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0}
+.se-label-matrix th,.se-label-matrix td{padding:12px;text-align:left;vertical-align:middle;border-bottom:1px solid #dcdcde}
+.se-label-matrix th:first-child{width:24%}
+.se-label-matrix .se-subfield{padding:0;margin:0;border:0}
+.se-label-matrix .se-subfield h4{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.se-label-matrix .description{display:none}
+.se-label-matrix .se-switch-row,.se-label-matrix .se-checkbox-row{margin:0}
+.se-label-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.se-label-names .se-subfield{margin:0;padding:0;border:0}
+.se-label-names input.regular-text{width:100%;max-width:100%;box-sizing:border-box}
+.se-label-names .description:empty{display:none}
+@media(max-width:782px){.se-label-matrix,.se-label-matrix tbody,.se-label-matrix tr{display:block}.se-label-matrix thead{display:none}.se-label-matrix th:first-child{display:block;width:auto}.se-label-matrix td{display:flex;align-items:center;justify-content:space-between;gap:12px}.se-label-matrix td::before{content:attr(data-context);font-weight:600;max-width:65%}.se-label-names{grid-template-columns:1fr}}
+
+/* Keep the avatar replacement selector inside narrow settings cards. */
+.se-root #se-default-avatar-panel fieldset{min-width:0}.se-root #se-default-avatar-style{max-width:100%;box-sizing:border-box}

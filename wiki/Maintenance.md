@@ -6,6 +6,11 @@ Explain a short interruption and selectively allow the people maintaining the we
 
 ![Maintenance display, allowed roles and temporary visitor links](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-maintenance-en.jpg)
 
+## Video walkthrough
+
+[![Maintenance mode: Set up and reopen](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
+
+
 ## 1. Choose and preview the display
 
 Under **Settings → Site Essentials → Maintenance mode**, choose the **built-in maintenance notice** or your **own WordPress page**. The built-in notice needs no page. A custom page must be published and have no password; use the Block Editor or Classic Editor to design it.

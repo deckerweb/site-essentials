@@ -44,3 +44,7 @@ This is not complete anonymization. Review the copied text before sharing it; ot
 Each setting appears in one place; other views provide shortcuts.
 
 Continue: [Dashboard widget](Dashboard) · [Website checks](Website-checks) · [Translation updates](Translation-updates).
+
+## Help and website time
+
+**Help for this section** opens short explanations and relevant links directly under the section introduction. It stays closed until you open it. Independent binary options use on/off switches; the relevant form still needs saving. In the Site Health dashboard widget configuration, **Website time and time zone** is a personal extra row. It shows website time when the dashboard loaded and changes no time setting.

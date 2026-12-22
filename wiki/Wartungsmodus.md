@@ -6,6 +6,11 @@ Eine kurze Unterbrechung verständlich anzeigen und den Zugriff für die Betreuu
 
 ![Wartungsanzeige, zugelassene Rollen und zeitlich begrenzte Besucherlinks](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/screenshots/release120-maintenance-de.jpg)
 
+## Video-Anleitung (Englisch)
+
+[![Wartungsmodus einrichten und Website wieder öffnen](https://raw.githubusercontent.com/deckerweb/site-essentials/main/assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
+
+
 ## 1. Anzeige wählen und vorab ansehen
 
 Unter **Einstellungen → Site Essentials → Wartungsmodus** den **mitgelieferten Wartungshinweis** oder eine **eigene WordPress-Seite** wählen. Für den mitgelieferten Hinweis ist keine Seite erforderlich. Eine eigene Seite muss veröffentlicht und ohne Passwort sein; sie kann mit Block Editor oder Classic Editor gestaltet werden.

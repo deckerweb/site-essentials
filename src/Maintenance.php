@@ -47,7 +47,14 @@ final class Maintenance {
   */
  public function pause_for_provider(): void {
   $state = self::state();
-  if ( $state['enabled'] && ! $state['paused'] && self::providers() ) { $state['paused'] = true; update_option( self::OPTION, $state, false ); }
+  if ( ! $state['enabled'] || $state['paused'] || ! self::providers() ) { return; }
+  $held = WriteLock::held();
+  if ( ! WriteLock::acquire() ) { return; }
+  try {
+   // Re-read after the preceding writer finished; never persist the pre-lock snapshot.
+   $state = self::state();
+   if ( $state['enabled'] && ! $state['paused'] && self::providers() ) { $state['paused'] = true; update_option( self::OPTION, $state, false ); }
+  } finally { if ( ! $held ) { WriteLock::release(); } }
  }
  /** Resolve whether this site's own maintenance response is enabled.
   * @return bool

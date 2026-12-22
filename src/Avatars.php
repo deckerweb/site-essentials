@@ -5,11 +5,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** Uses core avatar interfaces and site-scoped user metadata, never Gravatar fallbacks. */
 final class Avatars {
  private int $depth = 0;
+ private static array $email_users = array();
  /** Nested active/neutral scopes per avatar hook; balanced even if settings change. */
  private array $scopes = array();
  private int $profile_user = 0;
  /** Register neutral avatar hooks and protected profile actions. @return void */
  public function boot(): void {
+  foreach ( array( 'user_register', 'profile_update', 'deleted_user' ) as $hook ) { add_action( $hook, array( self::class, 'clear_email_cache' ), 10, 0 ); }
   foreach ( array( 'pre_get_avatar', 'get_avatar', 'pre_get_avatar_data', 'get_avatar_data' ) as $hook ) { add_filter( $hook, array( $this, 'begin' ), -PHP_INT_MAX ); }
   add_filter( 'pre_get_avatar_data', array( $this, 'data' ), PHP_INT_MAX, 2 );
   add_filter( 'get_avatar_data', array( $this, 'data' ), PHP_INT_MAX, 2 );
@@ -18,10 +20,33 @@ final class Avatars {
   add_filter( 'pre_http_request', array( $this, 'http' ), PHP_INT_MAX, 3 );
   add_filter( 'wp_prepare_attachment_for_js', array( $this, 'media_data' ), PHP_INT_MAX, 3 );
   add_filter( 'wp_resource_hints', array( $this, 'hints' ), PHP_INT_MAX, 2 );
+  add_action( 'admin_bar_menu', array( $this, 'admin_toolbar' ), 10001 );
   if ( is_admin() ) {
    add_action( 'show_user_profile', array( $this, 'profile' ) ); add_action( 'edit_user_profile', array( $this, 'profile' ) );
    add_action( 'admin_footer', array( $this, 'form' ) ); add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
    add_action( 'admin_post_site_essentials_avatar_save', array( $this, 'save' ) ); add_action( 'admin_notices', array( $this, 'notice' ) );
+  }
+ }
+ /** Add local images to the two native account nodes in administration only.
+  * Core registers the account item at 9991; run after it and preserve names,
+  * links and custom metadata. Never change the global frontend visibility rule.
+  * @param \WP_Admin_Bar $bar Native toolbar instance.
+  * @return void
+  */
+ public function admin_toolbar( \WP_Admin_Bar $bar ): void {
+  if ( ! is_admin() || ! $this->enabled() || ! is_user_logged_in() ) { return; }
+  foreach ( array( 'my-account' => 28, 'user-info' => 64 ) as $id => $size ) {
+   $node = $bar->get_node( $id );
+   if ( ! $node || str_contains( $node->title, '<img' ) ) { continue; }
+   $avatar = get_avatar( get_current_user_id(), $size, '', '', array( 'force_display' => true ) );
+   if ( ! is_string( $avatar ) || '' === $avatar ) { continue; }
+   $node->title = 'my-account' === $id ? $node->title . $avatar : $avatar . $node->title;
+   if ( 'my-account' === $id ) {
+    $node->icon = false;
+    $classes = preg_split( '/\s+/', (string) ( $node->meta['class'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+    $node->meta['class'] = implode( ' ', array_unique( array_merge( $classes, array( 'with-avatar' ) ) ) );
+   }
+   $bar->add_node( (array) $node );
   }
  }
  /** Site-scoped metadata avoids sharing attachments across multisite media libraries. @return string */
@@ -99,9 +124,23 @@ final class Avatars {
   if ( $identity instanceof \WP_Post ) { return (int) $identity->post_author; }
   if ( $identity instanceof \WP_Comment ) { return (int) $identity->user_id; }
   if ( is_int( $identity ) || ( is_string( $identity ) && ctype_digit( $identity ) ) ) { return max( 0, (int) $identity ); }
-  if ( is_string( $identity ) && is_email( $identity ) ) { $user = get_user_by( 'email', $identity ); return $user ? $user->ID : 0; }
+  if ( is_string( $identity ) && is_email( $identity ) ) { return self::email_user( $identity ); }
   return 0;
  }
+ /** Resolve registered email identities once per frontend request, including misses.
+  * Administration bypasses this tiny cache to observe changes during import batches.
+  * @param string $email Email identity to look up locally.
+  * @return int Registered account ID or zero.
+  */
+ public static function email_user( string $email ): int {
+  $email = strtolower( trim( $email ) );
+  if ( ! is_admin() && array_key_exists( $email, self::$email_users ) ) { return self::$email_users[ $email ]; }
+  $user = get_user_by( 'email', $email ); $id = $user ? $user->ID : 0;
+  if ( ! is_admin() ) { self::$email_users[ $email ] = $id; }
+  return $id;
+ }
+ /** Forget request-local email misses whenever native account data changes. @return void */
+ public static function clear_email_cache(): void { self::$email_users = array(); }
  /** Validate a locally served ordinary raster image; private parent content is not exposed as an avatar.
   * @param int $id Attachment.
   * @param int $size Display size.
@@ -129,7 +168,8 @@ final class Avatars {
   $user = $this->user_id( $identity ); $size = max( 1, min( 2048, (int) ( $args['size'] ?? 96 ) ) );
   $id = $user && empty( $args['force_default'] ) ? (int) get_user_meta( $user, self::key(), true ) : 0;
   $url = $id > 0 ? $this->image( $id, $size ) : '';
-  return array( 'url' => $url ?: $this->fallback(), 'found_avatar' => '' !== $url );
+  if ( ! $user && empty( $args['force_default'] ) && '' === $url ) { $url = GravatarImport::guest_url( $identity ); }
+  return array( 'url' => $url ?: DefaultAvatar::fallback( empty( $args['force_default'] ) ? $identity : null ), 'found_avatar' => '' !== $url );
  }
  /** Override URLs before Gravatar calculation and after third-party data filters.
   * @param array $args Avatar arguments.
@@ -176,7 +216,7 @@ final class Avatars {
   * @return mixed
   */
  public function http( $pre, array $args, string $url ) {
-  if ( ! $this->enabled() || is_wp_error( $pre ) ) { return $pre; }
+  if ( ! $this->enabled() || is_wp_error( $pre ) || GravatarImport::permits( $url ) ) { return $pre; }
   $host = wp_parse_url( $url, PHP_URL_HOST );
   return ( is_string( $host ) && $this->gravatar( $host ) ) || ( ( $this->depth > 0 || $this->picker_request() ) && ! $this->local( $url ) ) ? new \WP_Error( 'site_essentials_avatar_remote', __( 'External avatar requests are disabled.', 'site-essentials' ) ) : $pre;
  }
@@ -215,7 +255,7 @@ final class Avatars {
   */
  public function profile( $user ): void {
   if ( ! $this->enabled() || is_network_admin() || $this->profile_user || ! $this->can_edit( $user->ID ) ) { return; }
-  $this->profile_user = $user->ID; $id = (int) get_user_meta( $user->ID, self::key(), true ); $url = $this->image( $id ) ?: $this->fallback();
+  $this->profile_user = $user->ID; $id = (int) get_user_meta( $user->ID, self::key(), true ); $url = $this->image( $id ) ?: DefaultAvatar::fallback( $user );
   echo '<h2>' . esc_html__( 'Local avatar for this site', 'site-essentials' ) . '</h2><div id="se-avatar-profile"><p><img id="se-avatar-preview" src="' . ( str_starts_with( $url, 'data:image/svg+xml;base64,' ) ? esc_attr( $url ) : esc_url( $url ) ) . '" width="96" height="96" alt=""></p><input type="hidden" id="se-avatar-id" name="avatar_attachment" value="' . esc_attr( $id ) . '" form="se-avatar-form"><input type="hidden" id="se-avatar-mode" name="avatar_mode" value="select" form="se-avatar-form">';
   if ( current_user_can( 'upload_files' ) ) { echo '<p><button type="button" class="button" id="se-avatar-select">' . esc_html__( 'Choose a local image', 'site-essentials' ) . '</button></p>'; }
   if ( ! current_user_can( 'upload_files' ) ) { echo '<p class="description">' . esc_html__( 'Self-service uploads: up to three per hour and 20 retained images per account on this site. Existing images are not automatically deleted.', 'site-essentials' ) . '</p>'; }
@@ -236,7 +276,7 @@ final class Avatars {
   if ( current_user_can( 'upload_files' ) ) { wp_enqueue_media(); }
   wp_enqueue_style( 'site-essentials-avatar', plugins_url( 'assets/avatars.css', SITE_ESSENTIALS_FILE ), array(), SITE_ESSENTIALS_VERSION );
   wp_enqueue_script( 'site-essentials-avatar', plugins_url( 'assets/avatars.js', SITE_ESSENTIALS_FILE ), array( 'user-profile' ), SITE_ESSENTIALS_VERSION, true );
-  wp_localize_script( 'site-essentials-avatar', 'siteEssentialsAvatar', array( 'fallback' => $this->fallback(), 'origins' => array( home_url( '/' ), site_url( '/' ) ), 'strings' => array( 'choose' => __( 'Choose a local image', 'site-essentials' ), 'use' => __( 'Use this image', 'site-essentials' ), 'local' => __( 'Choose a locally served image; external avatar images are not used.', 'site-essentials' ), 'profileDraft' => __( 'Save or discard other profile changes before saving the avatar.', 'site-essentials' ), 'avatarDraft' => __( 'Save or discard the avatar selection before updating the profile.', 'site-essentials' ) ) ) );
+  wp_localize_script( 'site-essentials-avatar', 'siteEssentialsAvatar', array( 'fallback' => 'profile.php' === $hook ? DefaultAvatar::fallback( wp_get_current_user() ) : $this->fallback(), 'origins' => array( home_url( '/' ), site_url( '/' ) ), 'strings' => array( 'choose' => __( 'Choose a local image', 'site-essentials' ), 'use' => __( 'Use this image', 'site-essentials' ), 'local' => __( 'Choose a locally served image; external avatar images are not used.', 'site-essentials' ), 'profileDraft' => __( 'Save or discard other profile changes before saving the avatar.', 'site-essentials' ), 'avatarDraft' => __( 'Save or discard the avatar selection before updating the profile.', 'site-essentials' ) ) ) );
  }
  /** Intersect safe raster extensions with native user and network upload policy.
   * @return array<string,string> Only file types permitted by both policies.

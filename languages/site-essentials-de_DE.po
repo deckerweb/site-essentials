@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Site Essentials 1.3.0-dev.3\n"
+"Project-Id-Version: Site Essentials 1.4.0\n"
 "Language: de_DE\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -3878,7 +3878,7 @@ msgid "Number of saved post versions"
 msgstr "Anzahl gespeicherter Beitragsversionen"
 
 msgid "Off"
-msgstr "Ausgeschaltet"
+msgstr "Aus"
 
 msgid ""
 "Off by default. Can interrupt forms, shops, webhooks and headless clients. "
@@ -7163,7 +7163,7 @@ msgid "Use the local placeholder"
 msgstr "Lokalen Ersatz verwenden"
 
 msgid "Use the settings form to perform this action."
-msgstr "Verwende das Einstellungsformular für diese Aktion."
+msgstr "Für diese Aktion das Einstellungsformular verwenden."
 
 msgid "Use the site default image"
 msgstr "Standardbild dieser Website verwenden"
@@ -7943,3 +7943,1329 @@ msgid ""
 msgstr ""
 "Administrator-Wartungsvorschauen behalten beim Wechsel zwischen Datenschutz,"
 " Impressum und Rücklink die reduzierte Rechtsseitenansicht bei."
+
+msgid ""
+"0 keeps the existing configuration. Choose 1–365 days. Shorter periods can "
+"permanently delete existing trash sooner. Explicit server configuration "
+"takes precedence."
+msgstr ""
+"0 behält die bestehende Konfiguration bei. Wählbar: 1–365 Tage. Kürzere "
+"Fristen können vorhandenen Papierkorb früher endgültig löschen. "
+"Ausdrückliche Servervorgaben haben Vorrang."
+
+msgid ""
+"0 keeps the existing configuration. Choose 30–3600 seconds. Longer intervals"
+" increase the time between automatic saves. Existing explicit configuration "
+"takes precedence."
+msgstr ""
+"0 behält die bestehende Konfiguration bei. Wählbar: 30–3600 Sekunden. "
+"Längere Intervalle vergrößern den Abstand automatischer Sicherungen. "
+"Bestehende ausdrückliche Vorgaben haben Vorrang."
+
+msgid ""
+"Applies once when a new site is created. Existing sites stay unchanged; site"
+" administrators may change the start values."
+msgstr ""
+"Gilt einmalig beim Erstellen einer neuen Website. Bestehende Websites "
+"bleiben unverändert; Website-Administratoren können die Startwerte ändern."
+
+msgid "Automatic save interval (seconds)"
+msgstr "Intervall automatischer Sicherungen (Sekunden)"
+
+msgid "Back to settings takeover"
+msgstr "Zurück zur Einstellungsübernahme"
+
+msgid "Bring settings from other plugins"
+msgstr "Einstellungen anderer Plugins übernehmen"
+
+msgid "Comment notification recipients"
+msgstr "Empfänger für Kommentarbenachrichtigungen"
+
+msgid ""
+"Complete command palette shutdown is not transferred. Site Essentials can "
+"hide only its toolbar entry."
+msgstr ""
+"Die vollständige Abschaltung der Befehlspalette wird nicht übernommen. Site "
+"Essentials kann nur ihren Toolbar-Eintrag ausblenden."
+
+msgid "Consistent filenames"
+msgstr "Dateinamen vereinheitlichen"
+
+msgid "Contact address in account-change emails"
+msgstr "Kontaktadresse in E-Mails zu Kontoänderungen"
+
+msgid "Copy selected avatar assignments"
+msgstr "Ausgewählte Avatar-Zuordnungen übernehmen"
+
+msgid "Copy the source default image, replacing the current SE default image"
+msgstr ""
+"Standardbild der Quelle übernehmen und das bisherige SE-Standardbild "
+"ersetzen"
+
+msgid "Copy this assignment, replacing the current SE assignment"
+msgstr "Diese Zuordnung übernehmen und die bisherige SE-Zuordnung ersetzen"
+
+msgid "Days to keep items in the trash"
+msgstr "Aufbewahrungsdauer im Papierkorb (Tage)"
+
+msgid ""
+"Disable Comments is network active. Network site-selection rules must be "
+"reviewed before local settings can be transferred."
+msgstr ""
+"Disable Comments ist netzwerkweit aktiv. Vor einer lokalen Übernahme müssen "
+"die Netzwerkregeln für diese Website geprüft werden."
+
+msgid "Do not install bundled themes during core upgrades"
+msgstr ""
+"Mitgelieferte Standard-Themes bei WordPress-Upgrades nicht installieren"
+
+msgid "Do not link comment author names"
+msgstr "Namen der Kommentatoren nicht verlinken"
+
+msgid "Enter valid email addresses."
+msgstr "Bitte gültige E-Mail-Adressen eingeben."
+
+msgid ""
+"Existing themes and their updates remain available. Does not remove "
+"installed themes."
+msgstr ""
+"Bestehende Themes und deren Updates bleiben verfügbar. Installierte Themes "
+"werden nicht entfernt."
+
+msgid "Hide the command palette toolbar entry"
+msgstr "Toolbar-Eintrag der Befehlspalette ausblenden"
+
+msgid "Hide the comment website field"
+msgstr "Website-Feld im Kommentarformular ausblenden"
+
+msgid ""
+"Hide the website field in the native comment form. Existing URLs remain "
+"stored. Custom forms may provide their own fields."
+msgstr ""
+"Blendet das Website-Feld im nativen Kommentarformular aus. Vorhandene URLs "
+"bleiben gespeichert. Individuelle Formulare können eigene Felder "
+"bereitstellen."
+
+msgid "I reviewed the selected assignments and replacements."
+msgstr "Die ausgewählten Zuordnungen und Ersetzungen wurden geprüft."
+
+msgid ""
+"Keep the author name as text. Stored website addresses and links inside "
+"comments remain unchanged."
+msgstr ""
+"Der Name bleibt als Text sichtbar. Gespeicherte Website-Adressen und Links "
+"im Kommentartext bleiben unverändert."
+
+msgid "Lowercase only"
+msgstr "Nur Kleinschreibung"
+
+msgid ""
+"May prevent Jetpack connections, mobile apps and external publishing that "
+"rely on XML-RPC. Return HTTP 403 for XML-RPC requests. External publishing "
+"through XML-RPC will stop."
+msgstr ""
+"Kann Jetpack-Verbindungen, mobile Apps und externe Veröffentlichungsdienste "
+"mit XML-RPC-Abhängigkeit verhindern. XML-RPC-Anfragen erhalten HTTP 403; "
+"externe Veröffentlichung über XML-RPC wird gesperrt."
+
+msgid "New sites and shared support information"
+msgstr "Neue Websites und gemeinsame Supportinformationen"
+
+msgid "New upload filenames"
+msgstr "Dateinamen neuer Uploads"
+
+msgid "No recognizable source settings were found."
+msgstr "Keine eindeutig erkennbaren Quelleinstellungen gefunden."
+
+msgid "No shared start preset"
+msgstr "Kein gemeinsames Startpreset"
+
+msgid "Not installed; stored data"
+msgstr "Nicht installiert; gespeicherte Daten"
+
+msgid "Offer shared support information on site dashboards"
+msgstr "Gemeinsame Supportinformationen auf den Website-Dashboards anbieten"
+
+msgid ""
+"Only explicitly selected image assignments are copied. Source data, images "
+"and other users remain unchanged. Review this site’s members page by page. "
+"Enable local avatars separately after checking the result."
+msgstr ""
+"Nur ausdrücklich ausgewählte Bildzuordnungen werden übernommen. Quelldaten, "
+"Bilder und andere Benutzer bleiben unverändert. Die Benutzer dieser Website "
+"werden seitenweise angezeigt. Lokale Avatare nach Prüfung des Ergebnisses "
+"separat aktivieren."
+
+msgid ""
+"Optional comma-separated email addresses for native comment and moderation "
+"notifications. Leave empty to keep WordPress recipients. Does not enable "
+"disabled notifications."
+msgstr ""
+"Optionale, durch Kommas getrennte E-Mail-Adressen für native Kommentar- und "
+"Moderationsbenachrichtigungen. Leer lassen, um die WordPress-Empfänger "
+"beizubehalten. Abgeschaltete Benachrichtigungen werden nicht aktiviert."
+
+msgid ""
+"Optional contact address in native password and email-change messages. Does "
+"not change senders, recipients or password-reset links."
+msgstr ""
+"Optionale Kontaktadresse im Text nativer Meldungen zu Passwort- und E-Mail-"
+"Änderungen. Absender, Empfänger und Links zum Zurücksetzen des Passworts "
+"bleiben unverändert."
+
+msgid "Privacy / imprint page IDs"
+msgstr "Seiten-IDs für Datenschutz / Impressum"
+
+msgid ""
+"Recognizable stored settings are reviewed independently of the plugin "
+"version. Missing values are interpreted only when their meaning is known. "
+"Source plugins may be inactive or removed."
+msgstr ""
+"Eindeutig erkennbare gespeicherte Einstellungen werden unabhängig von der "
+"Plugin-Version geprüft. Fehlende Werte werden nur bei bekannter Bedeutung "
+"interpretiert. Quellplugins dürfen deaktiviert oder entfernt sein."
+
+msgid "Remove empty scheduled-task structures"
+msgstr "Leere Strukturen geplanter Aufgaben bereinigen"
+
+msgid ""
+"Remove only empty timestamp or hook containers when WordPress next saves its"
+" schedule. Real tasks and malformed non-empty data are retained."
+msgstr ""
+"Entfernt ausschließlich leere Zeitstempel- oder Hook-Strukturen beim "
+"nächsten Speichern des WordPress-Zeitplans. Echte Aufgaben und nicht leere "
+"unbekannte Daten bleiben erhalten."
+
+msgid "Review One User Avatar assignments"
+msgstr "Zuordnungen von One User Avatar prüfen"
+
+msgid ""
+"Review recognizable settings from Falcon, Unbloater, Disable Comments and "
+"One User Avatar, including data left by inactive or removed plugins. Nothing"
+" is selected automatically; source data stays unchanged."
+msgstr ""
+"Eindeutig erkennbare Einstellungen von Falcon, Unbloater, Disable Comments "
+"und One User Avatar prüfen, auch nach Deaktivierung oder Entfernung der "
+"Plugins. Keine automatische Auswahl; Quelldaten bleiben unverändert."
+
+msgid "Review settings from other plugins"
+msgstr "Einstellungen anderer Plugins prüfen"
+
+msgid ""
+"Role names are evaluated on each site. A separately saved local widget takes"
+" precedence, including a locally disabled widget. No personal user "
+"selections are copied."
+msgstr ""
+"Rollennamen werden auf jeder Website einzeln ausgewertet. Ein separat "
+"gespeichertes lokales Widget hat Vorrang, auch wenn es dort deaktiviert "
+"wurde. Persönliche Benutzerauswahlen werden nicht kopiert."
+
+msgid "Save network start values and support information"
+msgstr "Netzwerk-Startwerte und Supportinformationen speichern"
+
+msgid "Selected avatar assignments saved."
+msgstr "Ausgewählte Avatar-Zuordnungen gespeichert."
+
+msgid "Settings changed elsewhere. Reload before saving."
+msgstr ""
+"Die Einstellungen wurden an anderer Stelle geändert. Vor dem Speichern neu "
+"laden."
+
+msgid ""
+"Site Essentials provides maintenance mode, but this source configuration is "
+"not transferred automatically."
+msgstr ""
+"Site Essentials bietet einen Wartungsmodus. Die Konfiguration dieses "
+"Quellplugins wird jedoch nicht automatisch übernommen."
+
+msgid ""
+"Site Essentials uses local images without Gravatar. Source upload "
+"permissions, shortcodes and resizing are not copied. Review image "
+"assignments separately."
+msgstr ""
+"Site Essentials nutzt lokale Bilder ohne Gravatar. Upload-Berechtigungen, "
+"Shortcodes und Größenänderungen des Quellplugins werden nicht übernommen. "
+"Bildzuordnungen separat prüfen."
+
+msgid "Source image ID / current SE image ID"
+msgstr "Bild-ID der Quelle / bisherige SE-Bild-ID"
+
+msgid "Source or target changed. Review the assignments again."
+msgstr "Quelle oder Ziel wurde geändert. Die Zuordnungen erneut prüfen."
+
+msgid "Start preset for newly created sites"
+msgstr "Startpreset für neu erstellte Websites"
+
+msgid ""
+"Stored information only. Page assignments do not establish legal compliance."
+" Upload values are measured results, not hosting quotas."
+msgstr ""
+"Ausschließlich gespeicherte Informationen. Seitenzuordnungen bestätigen "
+"keine Rechtskonformität. Upload-Werte sind Messergebnisse und keine Hosting-"
+"Kontingente."
+
+msgid "Stored site diagnostics"
+msgstr "Gespeicherte Website-Diagnosen"
+
+msgid "The keyboard shortcut and Site Essentials commands remain available."
+msgstr "Tastaturkürzel und Site-Essentials-Befehle bleiben verfügbar."
+
+msgid "The save result could not be confirmed."
+msgstr "Das Speicherergebnis konnte nicht bestätigt werden."
+
+msgid ""
+"The save result could not be confirmed. Reload to review the retained "
+"assignments."
+msgstr ""
+"Das Speicherergebnis konnte nicht bestätigt werden. Neu laden und die "
+"erhaltenen Zuordnungen prüfen."
+
+msgid ""
+"The site icon, site name and logo link always come from the respective "
+"website. Other settings remain local. The separate start preset applies only"
+" to newly created sites."
+msgstr ""
+"Website-Icon, Websitetitel und Logo-Link stammen immer von der jeweiligen "
+"Website. Andere Einstellungen bleiben lokal. Das separate Startpreset gilt "
+"nur für neu erstellte Websites."
+
+msgid "Unavailable image or insufficient object permissions; not offered."
+msgstr ""
+"Bild nicht verfügbar oder erforderliche Berechtigung fehlt; keine Übernahme "
+"angeboten."
+
+msgid "Upload measurement"
+msgstr "Upload-Messung"
+
+msgid "Upload quota"
+msgstr "Upload-Kontingent"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "WordPress standard"
+msgstr "WordPress-Standard"
+
+msgid ""
+"WordPress standard, lowercase only, or consistent hyphenated filenames. "
+"Existing files and URLs remain unchanged."
+msgstr ""
+"WordPress-Standard, nur Kleinschreibung oder einheitliche Dateinamen mit "
+"Bindestrichen. Vorhandene Dateien und URLs bleiben unverändert."
+
+msgid "View details"
+msgstr "Details anzeigen"
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "GitHub repository"
+msgstr "GitHub-Repository"
+
+msgid "Allow short descriptions for pages"
+msgstr "Kurzbeschreibungen für Seiten ermöglichen"
+
+msgid ""
+"Add a field for a custom short description, also called an excerpt. Whether "
+"it appears on the website depends on the theme or builder. Existing support "
+"and saved excerpts are preserved."
+msgstr ""
+"Ergänzt ein Feld für eine eigene Kurzbeschreibung, auch als Textauszug "
+"(Excerpt) bezeichnet. Ob sie auf der Website angezeigt wird, hängt vom Theme"
+" oder Builder ab. Bereits vorhandene Unterstützung und gespeicherte "
+"Textauszüge bleiben erhalten."
+
+msgid "Test: On/off controls"
+msgstr "Test: Ein-/Aus-Schalter"
+
+msgid ""
+"On selects the action named above the switch. Changes take effect only after"
+" Save all settings. Content-type selections remain checkboxes."
+msgstr ""
+"„Ein“ wählt die über dem Schalter genannte Aktion aus. Änderungen wirken "
+"erst nach „Alle Einstellungen speichern“. Inhaltstypen bleiben als "
+"Checkboxen auswählbar."
+
+msgid "Help for this section"
+msgstr "Hilfe zu diesem Bereich"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Status or report?"
+msgstr "Status oder Bericht?"
+
+msgid ""
+"Status lists checks and recommendations. The information report lists "
+"technical details; it is not another assessment."
+msgstr ""
+"Der Status zeigt Prüfungen und Empfehlungen. Der Bericht enthält technische "
+"Informationen, keine weitere Bewertung."
+
+msgid "What do source labels mean?"
+msgstr "Was bedeuten die Herkunftskennzeichnungen?"
+
+msgid ""
+"Labels identify WordPress, plugins or themes only where the source can be "
+"determined reliably. A missing label does not mean an error."
+msgstr ""
+"Kennzeichnungen benennen WordPress, Plugins oder Themes nur bei verlässlich "
+"erkennbarer Herkunft. Eine fehlende Kennzeichnung bedeutet keinen Fehler."
+
+msgid "What happens when a check is disabled?"
+msgstr "Was bewirkt eine deaktivierte Prüfung?"
+
+msgid ""
+"The selected check is skipped. Its underlying cause is not fixed. Omitting "
+"fields from copied reports does not disable checks."
+msgstr ""
+"Die gewählte Prüfung wird übersprungen; ihre Ursache wird nicht behoben. Aus"
+" kopierten Berichten ausgelassene Felder deaktivieren keine Prüfungen."
+
+msgid "How current is the dashboard overview?"
+msgstr "Wie aktuell ist der Dashboard-Überblick?"
+
+msgid ""
+"It shows saved results and their timestamp. Open Site Health to let checks "
+"finish. Opening the dashboard does not run them again."
+msgstr ""
+"Er zeigt gespeicherte Ergebnisse mit Zeitstempel. Unter „Website-Zustand“ "
+"lassen sich die Prüfungen abschließen. Beim Öffnen des Dashboards werden sie"
+" nicht erneut ausgeführt."
+
+msgid "Open status and recommendations"
+msgstr "Status und Empfehlungen öffnen"
+
+msgid "Open technical information"
+msgstr "Technische Informationen öffnen"
+
+msgid "Dashboard widget settings"
+msgstr "Einstellungen des Dashboard-Widgets"
+
+msgid "Test: website time and time zone"
+msgstr "Test: Website-Zeit und Zeitzone"
+
+msgid "Website time · Test"
+msgstr "Website-Zeit · Test"
+
+msgid ""
+"Website time when this dashboard loaded. Used for publication times and "
+"scheduled tasks; not your device time."
+msgstr ""
+"Website-Zeit beim Laden dieses Dashboards. Sie ist die Zeitbasis für "
+"Veröffentlichungen und geplante Aufgaben, unabhängig von der Gerätezeit."
+
+msgid "Review the WordPress time zone"
+msgstr "WordPress-Zeitzone prüfen"
+
+msgid "Settings controls"
+msgstr "Darstellung der Einstellungen"
+
+msgid ""
+"Controls select the action named in their heading. Changes take effect only "
+"after saving the relevant form."
+msgstr ""
+"Die Bedienelemente wählen die in der Überschrift genannte Aktion aus. "
+"Änderungen wirken erst nach dem Speichern des jeweiligen Formulars."
+
+msgid "Website time"
+msgstr "Website-Zeit"
+
+msgid "Website time and time zone"
+msgstr "Website-Zeit und Zeitzone"
+
+msgid ""
+"The WordPress trash is disabled. This action will not permanently delete the"
+" comment."
+msgstr ""
+"Der WordPress-Papierkorb ist deaktiviert. Diese Aktion löscht den Kommentar "
+"nicht endgültig."
+
+msgid "Your reply was saved and is awaiting approval."
+msgstr "Die Antwort wurde gespeichert und wartet auf Freigabe."
+
+msgid "Your reply was saved as spam. Review it in the WordPress spam list."
+msgstr ""
+"Die Antwort wurde als Spam gespeichert. Sie kann in der WordPress-Spamliste "
+"geprüft werden."
+
+msgid ""
+"Your reply was saved outside this conversation. Review it in the WordPress "
+"list."
+msgstr ""
+"Die Antwort wurde außerhalb dieses Gesprächs gespeichert. Sie kann in der "
+"WordPress-Liste geprüft werden."
+
+msgid ""
+"Antispam Bee is active. Spam stays outside conversations; available "
+"detection reasons are shown in the WordPress list."
+msgstr ""
+"Antispam Bee ist aktiv. Spam bleibt außerhalb der Gesprächsansicht; "
+"vorhandene Erkennungsgründe stehen in der WordPress-Liste."
+
+msgid "Review spam"
+msgstr "Spam prüfen"
+
+msgid "Honeypot (Antispam Bee 2)"
+msgstr "Honeypot (Antispam Bee 2)"
+
+msgid "Comment time (Antispam Bee 2)"
+msgstr "Kommentarzeit (Antispam Bee 2)"
+
+msgid "Empty data (Antispam Bee 2)"
+msgstr "Leere Daten (Antispam Bee 2)"
+
+msgid "Local spam database (Antispam Bee 2)"
+msgstr "Lokale Spam-Datenbank (Antispam Bee 2)"
+
+msgid "Country check (Antispam Bee 2)"
+msgstr "Länderprüfung (Antispam Bee 2)"
+
+msgid "BBCode (Antispam Bee 2)"
+msgstr "BBCode (Antispam Bee 2)"
+
+msgid "Comment language (Antispam Bee 2)"
+msgstr "Kommentarsprache (Antispam Bee 2)"
+
+msgid "Pattern match (Antispam Bee 2)"
+msgstr "Mustererkennung (Antispam Bee 2)"
+
+msgid "Post title matches website name (Antispam Bee 2)"
+msgstr "Beitragstitel entspricht Website-Namen (Antispam Bee 2)"
+
+msgid "Marked manually (Antispam Bee 2)"
+msgstr "Manuell markiert (Antispam Bee 2)"
+
+msgid "Gravatar takeover"
+msgstr "Gravatar-Übernahme"
+
+msgid ""
+"Copy existing Gravatar images once, then serve them locally. User and guest "
+"imports are configured separately for this site."
+msgstr ""
+"Vorhandene Gravatar-Bilder einmalig übernehmen und anschließend lokal "
+"ausliefern. Benutzer- und Gästeimport werden für diese Website getrennt "
+"eingestellt."
+
+msgid "Review Gravatar takeover"
+msgstr "Gravatar-Übernahme prüfen"
+
+msgid ""
+"Import paused. Reload to review or resume it; already imported images are "
+"retained."
+msgstr ""
+"Import pausiert. Die Seite neu laden, um den Stand zu prüfen oder "
+"fortzufahren. Bereits importierte Bilder bleiben erhalten."
+
+msgid ""
+"Enable local avatars and use an administrator account to manage imports."
+msgstr ""
+"Für die Importverwaltung sind aktive lokale Avatare und ein "
+"Administratorkonto erforderlich."
+
+msgid "Back to local avatars"
+msgstr "Zurück zu lokalen Avataren"
+
+msgid "Import permissions saved for this site."
+msgstr "Importberechtigungen für diese Website gespeichert."
+
+msgid ""
+"Nothing is fetched during this preview. Starting an import sends email-"
+"derived SHA-256 identifiers and this server’s IP address to Gravatar. These "
+"identifiers are not anonymous. Imported images become publicly accessible "
+"local files. Missing images are skipped; existing local assignments are "
+"never replaced. There is no automatic synchronization."
+msgstr ""
+"Diese Vorschau ruft nichts extern ab. Erst der Import übermittelt aus "
+"E-Mail-Adressen abgeleitete SHA-256-Kennungen und die IP-Adresse dieses "
+"Servers an Gravatar. Die Kennungen sind nicht anonym. Importierte Bilder "
+"werden öffentlich erreichbare lokale Dateien. Fehlende Bilder werden "
+"übersprungen; vorhandene lokale Zuordnungen bleiben erhalten. Es gibt keine "
+"automatische Synchronisierung."
+
+msgid "Registered users"
+msgstr "Registrierte Benutzer"
+
+msgid "Who may import Gravatar images?"
+msgstr "Wer darf Gravatar-Bilder importieren?"
+
+msgid "No Gravatar import"
+msgstr "Kein Gravatar-Import"
+
+msgid "Allow users to import their own image"
+msgstr "Benutzer dürfen ihr eigenes Bild importieren"
+
+msgid "Administrators import centrally; no profile import"
+msgstr "Admins importieren zentral; kein Import im Profil"
+
+msgid ""
+"The central mode disables Gravatar import in user profiles. Ordinary local "
+"image selection and uploads remain available. In multisite, only members of "
+"this site are included."
+msgstr ""
+"Im zentralen Modus entfällt der Gravatar-Import im Benutzerprofil. Die "
+"normale lokale Bildauswahl und Uploads bleiben verfügbar. In Multisite "
+"werden nur Mitglieder dieser Website berücksichtigt."
+
+msgid "Comment authors without an account"
+msgstr "Kommentarautoren ohne Benutzerkonto"
+
+msgid "Allow a separate administrator import for guest authors"
+msgstr "Separaten Admin-Import für Kommentarautoren ohne Konto erlauben"
+
+msgid ""
+"Only approved ordinary comments with a valid email address are considered. "
+"Registered email addresses, spam and trash are excluded. Guest images use an"
+" opaque filename in uploads/site-essentials/avatars/ within this site’s "
+"upload directory. The private assignment stores the email address for "
+"matching and cleanup."
+msgstr ""
+"Berücksichtigt werden nur freigegebene normale Kommentare mit gültiger "
+"E-Mail-Adresse. Registrierte E-Mail-Adressen, Spam und Papierkorb bleiben "
+"außen vor. Gästebilder erhalten nicht ableitbare Dateinamen unter "
+"uploads/site-essentials/avatars/ im Upload-Verzeichnis dieser Website. Die "
+"interne Zuordnung speichert die E-Mail-Adresse für Abgleich und Bereinigung."
+
+msgid "Save import permissions"
+msgstr "Importberechtigungen speichern"
+
+msgid "Local preview"
+msgstr "Lokale Vorschau"
+
+msgid ""
+"Registered users on this site: %d. Showing up to ten; the central import "
+"processes all eligible members."
+msgstr ""
+"Registrierte Benutzer dieser Website: %d. Angezeigt werden bis zu zehn; der "
+"zentrale Import berücksichtigt alle berechtigten Mitglieder."
+
+msgid "Local assignment retained"
+msgstr "Lokale Zuordnung bleibt erhalten"
+
+msgid "No local assignment"
+msgstr "Keine lokale Zuordnung"
+
+msgid ""
+"Guest import processes approved comments in small batches and reuses one "
+"image for each email identity. Availability at Gravatar is checked only "
+"after confirmation."
+msgstr ""
+"Der Gästeimport verarbeitet freigegebene Kommentare in kleinen Paketen und "
+"verwendet je E-Mail-Identität ein gemeinsames Bild. Ob Gravatar ein Bild "
+"liefert, wird erst nach Bestätigung geprüft."
+
+msgid "Run a takeover"
+msgstr "Übernahme durchführen"
+
+msgid ""
+"I authorize the described Gravatar requests and local storage for this "
+"import."
+msgstr ""
+"Die beschriebenen Gravatar-Abfragen und die lokale Speicherung sind für "
+"diesen Import erlaubt."
+
+msgid "Import missing user images"
+msgstr "Fehlende Benutzerbilder importieren"
+
+msgid "Import guest author images"
+msgstr "Bilder der Kommentarautoren importieren"
+
+msgid "Remove unused imported guest images"
+msgstr "Ungenutzte importierte Gästebilder entfernen"
+
+msgid ""
+"Cleanup removes only SE-imported guest files that no longer belong to an "
+"approved guest comment. User media and other files are retained. Turning "
+"imports off retains existing images."
+msgstr ""
+"Die Bereinigung entfernt nur von SE importierte Gästebilder ohne zugehörigen"
+" freigegebenen Gastkommentar. Benutzermedien und andere Dateien bleiben "
+"erhalten. Das Abschalten der Importe erhält vorhandene Bilder."
+
+msgid "Resume last batch"
+msgstr "Letzten Import fortsetzen"
+
+msgid "Pause after this batch"
+msgstr "Nach diesem Paket pausieren"
+
+msgid "Import permissions changed. Reload before continuing."
+msgstr ""
+"Die Importberechtigungen wurden geändert. Vor dem Fortfahren die Seite neu "
+"laden."
+
+msgid "Import permissions could not be saved."
+msgstr "Die Importberechtigungen konnten nicht gespeichert werden."
+
+msgid "Import my Gravatar image"
+msgstr "Eigenes Gravatar-Bild importieren"
+
+msgid ""
+"This one-time request sends an email-derived identifier and the server IP "
+"address to Gravatar. The identifier is not anonymous. A real image is saved "
+"as public local media; no image means no change."
+msgstr ""
+"Dieser einmalige Abruf übermittelt eine aus der E-Mail-Adresse abgeleitete "
+"Kennung und die Server-IP-Adresse an Gravatar. Die Kennung ist nicht anonym."
+" Ein vorhandenes Bild wird als öffentlich erreichbare lokale Mediendatei "
+"gespeichert. Ohne Bild bleibt alles unverändert."
+
+msgid "I authorize this Gravatar request and local storage."
+msgstr "Dieser Gravatar-Abruf und die lokale Speicherung sind erlaubt."
+
+msgid "Profile import is not available."
+msgstr "Der Import im Benutzerprofil ist nicht verfügbar."
+
+msgid "Gravatar image saved locally."
+msgstr "Gravatar-Bild lokal gespeichert."
+
+msgid "No eligible Gravatar image was found. Your avatar is unchanged."
+msgstr ""
+"Kein geeignetes Gravatar-Bild gefunden. Der bisherige Avatar bleibt "
+"erhalten."
+
+msgid "Your existing local avatar was retained."
+msgstr "Der vorhandene lokale Avatar bleibt erhalten."
+
+msgid "The import failed. Your avatar is unchanged; try again later."
+msgstr ""
+"Der Import ist fehlgeschlagen. Der Avatar bleibt unverändert. Ein erneuter "
+"Versuch ist später möglich."
+
+msgid "Imported local avatar"
+msgstr "Importierter lokaler Avatar"
+
+msgid "Local avatars are no longer active."
+msgstr "Lokale Avatare sind nicht mehr aktiv."
+
+msgid "Confirm this import first."
+msgstr "Diesen Import zuerst bestätigen."
+
+msgid "This import is not enabled."
+msgstr "Dieser Import ist nicht freigegeben."
+
+msgid "Confirmed. Processing small batches; keep this page open."
+msgstr ""
+"Bestätigt. Kleine Pakete werden verarbeitet; diese Seite geöffnet lassen."
+
+msgid ""
+"No resumable batch exists, or import permissions changed. Review and start "
+"again."
+msgstr ""
+"Kein fortsetzbarer Import vorhanden oder die Berechtigungen wurden geändert."
+" Den Stand prüfen und erneut starten."
+
+msgid ""
+"Images saved or cleaned: %1$d · Retained/skipped records: %2$d · No image: "
+"%3$d · Failed: %4$d"
+msgstr ""
+"Bilder gespeichert oder bereinigt: %1$d · Erhalten/übersprungen: %2$d · Kein"
+" Bild: %3$d · Fehlgeschlagen: %4$d"
+
+msgid "Finished. No further requests will run."
+msgstr "Abgeschlossen. Es erfolgen keine weiteren Abrufe."
+
+msgid "Replacement when no personal image exists"
+msgstr "Ersatzbild ohne persönliches Bild"
+
+msgid "Selected image or SE default"
+msgstr "Gewähltes Bild oder SE-Standard"
+
+msgid "Initials from the public display name"
+msgstr "Initialen aus dem öffentlichen Anzeigenamen"
+
+msgid "Geometric pattern"
+msgstr "Geometrisches Muster"
+
+msgid ""
+"Personal images always come first. Initials use the public display name, "
+"never the email address. Without a usable name, the SE default is shown. "
+"Patterns are stable per identity and site; changing WordPress security salts"
+" changes their appearance. No external requests or image files are needed. "
+"The preview uses Site Essentials as an example. A saved image stays "
+"available when switching styles."
+msgstr ""
+"Persönliche Bilder haben immer Vorrang. Initialen stammen aus dem "
+"öffentlichen Anzeigenamen, niemals aus der E-Mail-Adresse. Ohne geeigneten "
+"Namen erscheint das SE-Standardbild. Muster bleiben je Identität und Website"
+" gleich; geänderte WordPress-Sicherheitsschlüssel verändern ihr Aussehen. Es"
+" sind keine externen Abrufe oder Bilddateien nötig. Die Vorschau verwendet "
+"Site Essentials als Beispiel. Ein gespeichertes Bild bleibt beim Stilwechsel"
+" erhalten."
+
+msgid ""
+"Personal images take priority. Initials use the public display name, never "
+"the email address. Without a usable name, the SE default appears. Patterns "
+"stay consistent per identity and site. Generated images need no external "
+"requests or files. Preview: Site Essentials. Your selected image is "
+"retained."
+msgstr ""
+"Persönliche Bilder haben Vorrang. Initialen stammen aus dem öffentlichen "
+"Anzeigenamen, niemals aus der E-Mail-Adresse. Ohne geeigneten Namen "
+"erscheint das SE-Standardbild. Muster bleiben je Identität und Website "
+"gleich. Erzeugte Bilder benötigen keine externen Abrufe oder Dateien. "
+"Vorschau: Site Essentials. Das gewählte Bild bleibt gespeichert."
+
+msgid "Add a local avatar column to the user list"
+msgstr "Spalte für lokale Avatare zur Benutzerliste hinzufügen"
+
+msgid ""
+"For administrators, independently of frontend avatar visibility. Requires "
+"local avatars; your saved choice is retained while the module pauses."
+msgstr ""
+"Für Administratoren, unabhängig von der Avatar-Anzeige im Frontend. "
+"Erfordert lokale Avatare; die gespeicherte Auswahl bleibt bei pausiertem "
+"Modul erhalten."
+
+msgid ""
+"Use local profile images instead of Gravatar. The admin toolbar and the "
+"optional SE user column show them even when frontend avatars are disabled. "
+"Frontend visibility stays controlled by Settings → Discussion → Show "
+"Avatars. Without a personal image, the selected local replacement is used."
+msgstr ""
+"Lokale Profilbilder statt Gravatar verwenden. Die Admin-Toolbar und die "
+"optionale SE-Benutzerspalte zeigen sie auch bei abgeschalteten Frontend-"
+"Avataren. Die Anzeige im Frontend bleibt unter Einstellungen → Diskussion → "
+"Avatare anzeigen geregelt. Ohne persönliches Bild erscheint das gewählte "
+"lokale Ersatzbild."
+
+msgid "Frontend avatar visibility (WordPress discussion settings)"
+msgstr "Avatar-Anzeige im Frontend (WordPress-Diskussionseinstellungen)"
+
+msgid "Conversation pages"
+msgstr "Gesprächsseiten"
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Go"
+msgstr "Los"
+
+msgid "Mark team comments in the admin conversation view"
+msgstr "Team-Kommentare in der Gesprächsansicht im Admin kennzeichnen"
+
+msgid ""
+"In the admin conversation view only: mark comments from registered users "
+"with comment moderation rights, including top-level comments. This does not "
+"identify the post author or affect the frontend."
+msgstr ""
+"Nur in der Gesprächsansicht im Admin: Kennzeichnet Kommentare registrierter "
+"Benutzer mit Moderationsrecht, auch auf oberster Ebene. Kennzeichnet nicht "
+"die Beitragsautorschaft und hat keine Wirkung im Frontend."
+
+msgid "Mark post author comments on the frontend"
+msgstr "Kommentare des Beitragsautors im Frontend kennzeichnen"
+
+msgid ""
+"Label comments by the author of the respective post, including top-level "
+"comments. Matches the registered WordPress user account, not names or email "
+"addresses. Works independently of the admin conversation view."
+msgstr ""
+"Kennzeichnet Kommentare des jeweiligen Beitragsautors, auch auf oberster "
+"Ebene. Maßgeblich ist das registrierte WordPress-Benutzerkonto, nicht Name "
+"oder E-Mail-Adresse. Unabhängig von der Gesprächsansicht im Admin."
+
+msgid "Post author"
+msgstr "Beitragsautor"
+
+msgid "Edit: %s"
+msgstr "Bearbeiten: %s"
+
+msgid "Mark post authors in the admin conversation view"
+msgstr "Beitragsautoren in der Gesprächsansicht im Admin kennzeichnen"
+
+msgid ""
+"Identify the author of the respective post, including top-level comments. "
+"Independent of the moderation team and frontend display."
+msgstr ""
+"Kennzeichnet den Autor des jeweiligen Beitrags, auch auf oberster "
+"Kommentarebene. Unabhängig vom Moderationsteam und der Anzeige im Frontend."
+
+msgid "Mark moderation team comments on the frontend"
+msgstr "Kommentare des Moderationsteams im Frontend kennzeichnen"
+
+msgid ""
+"Identify registered users with comment moderation rights, including top-"
+"level comments. Independent of post authorship and the admin conversation "
+"view."
+msgstr ""
+"Kennzeichnet registrierte Benutzer mit Moderationsrecht, auch auf oberster "
+"Kommentarebene. Unabhängig von der Beitragsautorschaft und der "
+"Gesprächsansicht im Admin."
+
+msgid "Show both labels when both apply"
+msgstr "Beide Kennzeichnungen anzeigen, wenn beide zutreffen"
+
+msgid ""
+"Otherwise the post author label takes priority. Each label must be enabled "
+"for the respective admin or frontend context."
+msgstr ""
+"Sonst hat die Kennzeichnung als Beitragsautor Vorrang. Jede Kennzeichnung "
+"muss für den jeweiligen Bereich im Admin oder Frontend eingeschaltet sein."
+
+msgid "Default post author label"
+msgstr "SE-Vorgabe für die Beitragsautor-Kennzeichnung"
+
+msgid "Default moderation team label"
+msgstr "SE-Vorgabe für die Moderationsteam-Kennzeichnung"
+
+msgid ""
+"Plain text, up to 40 characters. A profile override takes priority; empty "
+"uses the translated standard label."
+msgstr ""
+"Klartext, maximal 40 Zeichen. Eine abweichende Beschriftung im "
+"Benutzerprofil hat Vorrang. Leer verwendet die übersetzte "
+"Standardbeschriftung."
+
+msgid "Moderation team"
+msgstr "Moderationsteam"
+
+msgid "Comment labels (Site Essentials)"
+msgstr "Kommentar-Kennzeichnungen (Site Essentials)"
+
+msgid ""
+"Overrides for this website only. Empty fields inherit the SE default. Labels"
+" never grant authorship or moderation rights."
+msgstr ""
+"Gilt nur für diese Website. Leere Felder übernehmen die SE-Vorgabe. "
+"Beschriftungen verleihen keine Autorschaft und keine Moderationsrechte."
+
+msgid "Post author label"
+msgstr "Beschriftung als Beitragsautor"
+
+msgid "Moderation team label"
+msgstr "Beschriftung als Moderationsteam"
+
+msgid "Website checks: %s open notices."
+msgstr "Website-Prüfungen: %s Hinweise offen."
+
+msgid "Remind me in 7 days"
+msgstr "In 7 Tagen erinnern"
+
+msgid "Dismiss for me"
+msgstr "Für mich ausblenden"
+
+msgid "Review %s website notices"
+msgstr "%s Website-Hinweise prüfen"
+
+msgid "Website checks: %s open notice."
+msgid_plural "Website checks: %s open notices."
+msgstr[0] "Website-Prüfungen: %s Hinweis offen."
+msgstr[1] "Website-Prüfungen: %s Hinweise offen."
+
+msgid "Review %s website notice"
+msgid_plural "Review %s website notices"
+msgstr[0] "%s Website-Hinweis prüfen"
+msgstr[1] "%s Website-Hinweise prüfen"
+
+msgid "Comment labels"
+msgstr "Kommentar-Kennzeichnungen"
+
+msgid "Comment label"
+msgstr "Kennzeichnung"
+
+msgid "Admin conversation view"
+msgstr "Gesprächsansicht im Admin"
+
+msgid "Frontend"
+msgstr "Frontend"
+
+msgid ""
+"Post author: author of the respective post. Moderation team: registered "
+"users with comment moderation rights. Includes top-level comments and "
+"replies."
+msgstr ""
+"Beitragsautor: Autor des jeweiligen Beitrags. Moderationsteam: registrierte "
+"Benutzer mit Moderationsrecht. Gilt für Kommentare auf oberster Ebene und "
+"Antworten."
+
+msgid ""
+"Enable the conversation view to change its admin labels. Frontend labels "
+"remain independent."
+msgstr ""
+"Zum Ändern der Admin-Kennzeichnungen die Gesprächsansicht einschalten. Die "
+"Frontend-Kennzeichnungen sind unabhängig davon bedienbar."
+
+msgid ""
+"Profile overrides take priority. Empty fields use the standard label. Plain "
+"text, up to 40 characters."
+msgstr ""
+"Benutzerprofil hat Vorrang. Leer übernimmt den Standardtext. Klartext, "
+"maximal 40 Zeichen."
+
+msgid "Show both labels"
+msgstr "Beide Kennzeichnungen anzeigen"
+
+msgid "Otherwise the post author label takes priority."
+msgstr "Sonst hat die Kennzeichnung als Beitragsautor Vorrang."
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "No featured image"
+msgstr "Kein Beitragsbild"
+
+msgid ""
+"Independent post-author and moderation-team labels for the admin "
+"conversation view and frontend, with site defaults and administrator-"
+"controlled profile overrides."
+msgstr ""
+"Getrennte Kennzeichnungen für Beitragsautor und Moderationsteam in der "
+"Gesprächsansicht im Admin und im Frontend, mit Website-Vorgaben und Vorrang "
+"für administratorverwaltete Profilangaben."
+
+msgid ""
+"Optional Gravatar takeover for registered users and guest comment authors, "
+"with separate authorization and local storage."
+msgstr ""
+"Optionale Gravatar-Übernahme für registrierte Benutzer und Kommentarautoren "
+"ohne Konto, mit getrennter Zustimmung und lokaler Speicherung."
+
+msgid ""
+"Local initials and geometric patterns as avatar replacements; personal "
+"images retain priority."
+msgstr ""
+"Lokale Initialen und geometrische Muster als Ersatzavatare; persönliche "
+"Bilder haben Vorrang."
+
+msgid "Optional native page excerpts without automatic frontend output."
+msgstr ""
+"Optionale native Textauszüge für Seiten ohne automatische Frontend-Ausgabe."
+
+msgid "Concise section help in Site Health."
+msgstr "Kompakte Bereichshilfe unter Website-Zustand."
+
+msgid ""
+"Optional website time and time zone in the Site Health dashboard widget."
+msgstr ""
+"Optionale Website-Zeit und Zeitzone im Website-Zustand-Dashboard-Widget."
+
+msgid "Start presets for newly created network sites."
+msgstr "Start-Presets für neu angelegte Websites im Netzwerk."
+
+msgid "Shared network support information with local overrides."
+msgstr "Gemeinsame Supportinformationen im Netzwerk mit lokalen Abweichungen."
+
+msgid ""
+"Paginated overview of stored network diagnostics and native upload quotas."
+msgstr ""
+"Seitenweise Übersicht gespeicherter Netzwerkdiagnosen und nativer Upload-"
+"Quoten."
+
+msgid "Optional automatic-save interval."
+msgstr "Optional einstellbares Intervall für automatische Sicherungen."
+
+msgid "Optional trash retention period."
+msgstr "Optional einstellbare Papierkorb-Aufbewahrungsdauer."
+
+msgid "Prevent installation of newly bundled themes during core upgrades."
+msgstr ""
+"Installation neu mitgelieferter Standard-Themes bei Core-Upgrades "
+"verhindern."
+
+msgid "Hide only the command palette toolbar entry."
+msgstr "Nur den Toolbar-Eintrag der Befehlspalette ausblenden."
+
+msgid ""
+"Optional controls for the native comment website field and author link."
+msgstr ""
+"Optionale Steuerung von Website-Feld und Autorenlink bei nativen "
+"Kommentaren."
+
+msgid "Choose recipients for native comment notifications."
+msgstr "Empfänger für native Kommentarbenachrichtigungen auswählen."
+
+msgid "Optional contact address in account-change messages."
+msgstr "Optionale Kontaktadresse in Benachrichtigungen zu Kontoänderungen."
+
+msgid ""
+"Consistent new upload filenames with preserved existing settings and files."
+msgstr ""
+"Neue Upload-Dateinamen vereinheitlichen; bestehende Einstellungen und "
+"Dateien bleiben erhalten."
+
+msgid "Remove only empty cron containers during native schedule writes."
+msgstr ""
+"Nur leere Cron-Strukturen beim nativen Speichern geplanter Aufgaben "
+"entfernen."
+
+msgid "Disable Comments settings takeover."
+msgstr "Übernahmehilfe für Einstellungen von Disable Comments."
+
+msgid "Review and copy One User Avatar assignments and default image."
+msgstr ""
+"Bildzuordnungen und Standardbild von One User Avatar prüfen und übernehmen."
+
+msgid ""
+"On/off switches for independent binary settings; selection and confirmation "
+"checkboxes retain their purpose."
+msgstr ""
+"Ein-/Aus-Schalter für unabhängige binäre Einstellungen; Auswahl- und "
+"Bestätigungsfelder behalten ihre Checkboxen."
+
+msgid ""
+"Comment labels share one responsive group with separate admin/frontend "
+"choices and paired label fields."
+msgstr ""
+"Kommentar-Kennzeichnungen in einer responsiven Gruppe mit getrennten "
+"Admin-/Frontend-Einstellungen und gemeinsamen Beschriftungsfeldern."
+
+msgid ""
+"Website-check notices are compact and personal, with reminders; work screens"
+" stay clear and full results remain on the review page."
+msgstr ""
+"Kompakte persönliche Website-Prüfungshinweise mit Erinnerungen; "
+"Arbeitsseiten bleiben frei, vollständige Ergebnisse stehen auf der "
+"Prüfungsseite."
+
+msgid ""
+"The narrow featured-image column appears before the title, links to the "
+"editor and preserves native mobile row actions."
+msgstr ""
+"Die schmale Beitragsbildspalte steht vor dem Titel, verlinkt zur Bearbeitung"
+" und erhält native mobile Zeilenaktionen."
+
+msgid ""
+"Compact conversation entries with a bounded scrolling list, persistent page "
+"controls and direct page selection."
+msgstr ""
+"Kompakte Gesprächseinträge mit begrenzt hoher Scrollliste, fester "
+"Seitennavigation und direkter Seitenwahl."
+
+msgid "Conversations link to native spam review when Antispam Bee is active."
+msgstr ""
+"Die Gesprächsansicht verlinkt bei aktivem Antispam Bee zur nativen Spam-"
+"Prüfung."
+
+msgid ""
+"Settings takeover recognizes stored data independently of exact source "
+"versions."
+msgstr ""
+"Die Übernahmehilfe erkennt gespeicherte Daten unabhängig von exakten "
+"Quellversionen."
+
+msgid "Clearer XML-RPC integration warnings."
+msgstr "Verständlichere Hinweise zum Zusammenspiel mit XML-RPC."
+
+msgid "German translations include native PHP translation files."
+msgstr "Deutsche Übersetzungen enthalten native PHP-Übersetzungsdateien."
+
+msgid ""
+"FluentComments direct comment queries, shortcode and block respect SE "
+"comment visibility rules."
+msgstr ""
+"Direkte Kommentarabfragen, Shortcode und Block von FluentComments beachten "
+"die SE-Sichtbarkeitsregeln für Kommentare."
+
+msgid "Automatic conversation read marking uses the form action URL reliably."
+msgstr ""
+"Die automatische Gelesen-Markierung verwendet zuverlässig die Formular-"
+"Zieladresse."
+
+msgid ""
+"Local avatars in the admin account toolbar and optional SE user column "
+"remain visible when frontend avatars are disabled."
+msgstr ""
+"Lokale Avatare bleiben in Admin-Toolbar und optionaler SE-Benutzerspalte "
+"sichtbar, wenn Frontend-Avatare ausgeschaltet sind."
+
+msgid "Dashboard widget settings retain appropriate inner spacing."
+msgstr ""
+"Die Widget-Einstellungen im Dashboard behalten angemessene Innenabstände."
+
+msgid ""
+"Conversation spam and trash actions preserve native moderation hooks and "
+"restore metadata."
+msgstr ""
+"Spam- und Papierkorbaktionen in der Gesprächsansicht erhalten native "
+"Moderations-Hooks und Wiederherstellungsdaten."
+
+msgid ""
+"Legacy Antispam Bee 2 spam reasons remain readable with Antispam Bee 3."
+msgstr ""
+"Bisherige Spam-Gründe von Antispam Bee 2 bleiben mit Antispam Bee 3 lesbar."
+
+msgid ""
+"Conversation replies report pending or spam status instead of a generic "
+"success message."
+msgstr ""
+"Antworten in der Gesprächsansicht melden ihren tatsächlichen Freigabe- oder "
+"Spam-Status."
+
+msgid ""
+"Avatar replacement settings fit narrow screens, including long translated "
+"choices."
+msgstr ""
+"Ersatzavatar-Einstellungen passen auch bei langen übersetzten Auswahltexten "
+"auf schmale Bildschirme."
+
+#: src/Admin.php:348
+msgid ""
+"Exports can contain configured email addresses. Review the JSON before "
+"sharing it."
+msgstr ""
+"Exporte können eingestellte E-Mail-Adressen enthalten. Prüfe die JSON-Datei "
+"vor der Weitergabe."
+
+#: content.json:1
+msgid ""
+"Automatic maintenance pausing preserves concurrent administrator changes."
+msgstr ""
+"Die automatische Wartungspause erhält parallele Änderungen von "
+"Administratoren."
+
+#: content.json:1
+msgid ""
+"Failed configuration saves preserve the active settings and previous "
+"rollback state, with recovery after interrupted writes."
+msgstr ""
+"Fehlgeschlagene Einstellungsspeicherungen erhalten aktive Werte und den "
+"bisherigen Rücksetzstand; unterbrochene Schreibvorgänge sind "
+"wiederherstellbar."
+
+#: content.json:1
+msgid ""
+"Update package verification uses the active WordPress filesystem adapter."
+msgstr ""
+"Die Prüfung von Updatepaketen verwendet den aktiven WordPress-"
+"Dateisystemadapter."
+
+#: content.json:1
+msgid ""
+"Gravatar import jobs and attempts are indexed for targeted cleanup with "
+"persistent object caches."
+msgstr ""
+"Gravatar-Importjobs und Versuche werden für eine gezielte Bereinigung bei "
+"persistenten Objektcaches erfasst."
+
+#: content.json:1
+msgid "Administrative write locks avoid scanning guest-avatar assignments."
+msgstr ""
+"Administrative Schreibsperren durchsuchen keine Gästeavatar-Zuordnungen."
+
+#: content.json:1
+msgid "The RESET confirmation field uses the native WordPress input height."
+msgstr ""
+"Das RESET-Bestätigungsfeld verwendet die native WordPress-Eingabefeldhöhe."
+
+#: content.json:1
+msgid ""
+"Already using Falcon, Unbloater or Disable Comments? Review recognizable "
+"stored settings, choose matching SE behavior and check conflicts before "
+"confirming. Exact versions do not gate recognized data, including retained "
+"options of inactive or removed plugins. One User Avatar image assignments "
+"have a separate review. Source plugins stay unchanged; deactivate them "
+"yourself after testing."
+msgstr ""
+"Bereits Falcon, Unbloater oder Disable Comments im Einsatz? Erkennbare "
+"gespeicherte Einstellungen prüfen, passendes SE-Verhalten wählen und "
+"Konflikte vor Bestätigung kontrollieren. Exakte Versionen begrenzen "
+"erkennbare Daten nicht, auch bei erhaltenen Optionen deaktivierter oder "
+"entfernter Plugins. One-User-Avatar-Bildzuordnungen haben eine separate "
+"Prüfung. Quellplugins bleiben unverändert und werden erst nach eigenen Tests"
+" selbst deaktiviert."
+
+#: content.json:1
+msgid ""
+"Use local profile images, initials or geometric replacements. Optional "
+"Gravatar takeover imports user or guest-comment images once after separate "
+"consent. Admin toolbar images and the SE user column can stay visible while "
+"frontend avatars are disabled. A supported active avatar provider pauses SE "
+"output and retains its saved choices."
+msgstr ""
+"Lokale Profilbilder, Initialen oder geometrische Ersatzbilder verwenden. Die"
+" optionale Gravatar-Übernahme importiert Benutzer- oder Gastkommentarbilder "
+"einmalig nach getrennter Zustimmung. Im Admin können Toolbar und SE-"
+"Benutzerspalte Bilder zeigen, während Frontend-Avatare ausgeschaltet "
+"bleiben. Ein unterstützter aktiver Avataranbieter pausiert die SE-Ausgabe; "
+"gespeicherte Einstellungen bleiben erhalten."
+
+#: content.json:1
+msgid ""
+"This does not promise full feature parity. Settings from Falcon, Unbloater "
+"and Disable Comments have an explicit takeover review. One User Avatar "
+"assignments and Page Links To targets use separate selected-copy helpers. "
+"Nothing is migrated automatically."
+msgstr ""
+"Das verspricht keine vollständige Funktionsgleichheit. Einstellungen von "
+"Falcon, Unbloater und Disable Comments haben eine ausdrückliche "
+"Übernahmeprüfung. One-User-Avatar-Zuordnungen und Page-Links-To-Ziele nutzen"
+" getrennte Hilfen für ausgewählte Datensätze. Es wird nichts automatisch "
+"migriert."
+
+#: content.json:1
+msgid ""
+"Each site keeps its own configuration. Seven network policies cover login "
+"and core behavior. New-site start presets, shared support information and an"
+" overview of stored diagnostics are separate conveniences; existing sites "
+"are not reconfigured by selecting a start preset. Local support-widget "
+"settings take precedence."
+msgstr ""
+"Jede Website behält ihre eigene Konfiguration. Sieben Netzwerkvorgaben "
+"betreffen Login- und Core-Verhalten. Startpresets für neue Websites, "
+"gemeinsame Supportinformationen und ein Überblick gespeicherter Diagnosen "
+"sind getrennte Hilfen; ein Startpreset konfiguriert vorhandene Websites "
+"nicht um. Lokale Supportwidget-Einstellungen haben Vorrang."
+
+#: content.json:1
+msgid ""
+"Open Import and export to review recognizable settings from Falcon, "
+"Unbloater and Disable Comments independently of an exact source version. "
+"Choose each source explicitly and review conflicts. Only confirmed local "
+"settings change. Source data and network policies stay untouched. One User "
+"Avatar image assignments use a separate selected-copy helper."
+msgstr ""
+"Unter Import und Export erkennbare Einstellungen von Falcon, Unbloater und "
+"Disable Comments unabhängig von exakten Quellversionen prüfen. Jede Quelle "
+"ausdrücklich wählen und Konflikte kontrollieren. Nur bestätigte lokale "
+"Einstellungen ändern sich. Quelldaten und Netzwerkvorgaben bleiben "
+"unverändert. One-User-Avatar-Bildzuordnungen haben eine separate Hilfe für "
+"ausgewählte Kopien."
+
+#: content.json:1
+msgid ""
+"Inspect generated image sizes without changing files. New upload filenames "
+"can retain WordPress behavior, use lowercase only or consistent hyphenated "
+"names; existing files and URLs stay unchanged. Native content lists offer "
+"optional title-only search. Featured-image, modified-date and administrator-"
+"only registration columns are separate choices; the narrow featured-image "
+"column sits before the title and links to editing."
+msgstr ""
+"Erzeugte Bildgrößen prüfen, ohne Dateien zu verändern. Neue Upload-"
+"Dateinamen können WordPress-Verhalten, nur Kleinschreibung oder einheitliche"
+" Bindestrichnamen verwenden; bestehende Dateien und URLs bleiben "
+"unverändert. Native Inhaltslisten bieten eine optionale Titelsuche. "
+"Beitragsbild-, Änderungsdatum- und administratorenbeschränkte "
+"Registrierungsspalten sind getrennte Auswahlen; die schmale Bildspalte steht"
+" vor dem Titel und verlinkt zur Bearbeitung."
+
+#: content.json:1
+msgid ""
+"Enable local avatars, then separately save a default image, initials or a "
+"geometric pattern. Personal images retain priority. Choosing a replacement "
+"style preserves the stored image selection; missing or unavailable "
+"selections use the local fallback. Image assignments stay on this website "
+"and are excluded from configuration, preset and support exports."
+msgstr ""
+"Lokale Avatare einschalten und ein Standardbild, Initialen oder ein "
+"geometrisches Muster separat speichern. Persönliche Bilder behalten Vorrang."
+" Ein Stilwechsel erhält die gespeicherte Bildauswahl; fehlende oder nicht "
+"verfügbare Auswahlen nutzen den lokalen Ersatz. Bildzuordnungen bleiben auf "
+"dieser Website und sind von Konfigurations-, Preset- und Supportexporten "
+"ausgeschlossen."
+
+#: content.json:1
+msgid ""
+"The SE translation-update preview is available through WordPress 7.1.x when "
+"enabled and pending packages exist. WordPress 7.2 supplies the detailed list"
+" itself; SE keeps the saved choice without duplicate output. Native combined"
+" updating remains unchanged; no individual selection or extra update service"
+" is added."
+msgstr ""
+"Die SE-Übersetzungsupdate-Vorschau steht bis WordPress 7.1.x bereit, wenn "
+"sie eingeschaltet ist und Pakete ausstehen. WordPress 7.2 liefert die "
+"detaillierte Liste selbst; SE erhält die Auswahl ohne doppelte Ausgabe. Die "
+"gemeinsame native Aktualisierung bleibt unverändert; es gibt keine "
+"zusätzliche Einzelauswahl oder weiteren Updatedienst."

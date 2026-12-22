@@ -8,7 +8,7 @@
 
 Site Essentials macht die tägliche Arbeit mit WordPress einfacher. Das Plugin bündelt nützliche Werkzeuge, macht wichtige Website-Informationen übersichtlich sichtbar und hilft dir, die Verwaltung auf das Wesentliche zu reduzieren. Du entscheidest, welche Funktionen du nutzt – für weniger Umwege und eine WordPress-Oberfläche, die zu deiner Arbeit passt.
 
-**1.3.0 · WordPress 7.1+ · PHP 8.2+**
+**1.4.0 · WordPress 7.1+ · PHP 8.2+**
 
 [Plugin-Website](https://deckerwebplugins.com/de/plugins/site-essentials/) · [Dokumentation](https://deckerweb.github.io/site-essentials/de.html) · [Fragen nach Themen](FAQ-de.md)
 
@@ -82,6 +82,7 @@ Fragen und Antworten unter **Kommentare → Gespräche** zusammenhängend lesen 
 
 [![Wartungsmodus einrichten und Website wieder öffnen](assets-github/video-preview-maintenance-en.svg)](https://www.youtube.com/watch?v=SKJvTB9bM8E)
 
+
 ## Installation
 
 ZIP unter Plugins → Installieren → Plugin hochladen installieren und aktivieren. Einstellungen → Site Essentials öffnen. Preset wählen, Änderungen prüfen und alle Einstellungen speichern. Drei Hinweise nur für Administratoren und die Random-Abschaltung ab WordPress 7.2 sind standardmäßig aktiviert.
@@ -94,7 +95,7 @@ Richte WordPress so ein, wie du es für deine Website brauchst. Verständliche O
 
 ### Bewährte Einstellungen mitnehmen.
 
-Du nutzt bereits Unbloater, Falcon oder beide zusammen? Die einmalige geführte Übernahme zeigt passende Einstellungen und macht Konflikte sichtbar, bevor du Änderungen bestätigst. Die Konfigurationswiederherstellung bleibt verfügbar, bis ein späteres Speichern die vorherige Sicherung ersetzt. Die bisherigen Plugins deaktivierst und entfernst du selbst. Die geführte Einstellungsübernahme gilt ausdrücklich für Falcon und Unbloater.
+Du nutzt bereits Unbloater, Falcon oder beide zusammen? Die einmalige geführte Übernahme zeigt passende Einstellungen und macht Konflikte sichtbar, bevor du Änderungen bestätigst. Die Konfigurationswiederherstellung bleibt verfügbar, bis ein späteres Speichern die vorherige Sicherung ersetzt. Die bisherigen Plugins deaktivierst und entfernst du selbst. Erkennbare gespeicherte Einstellungen von Disable Comments werden ebenfalls geprüft; Bildzuordnungen aus One User Avatar haben eine separate Übernahmehilfe.
 
 ### Eine Verwaltung, mit der Kunden arbeiten können.
 
@@ -112,7 +113,7 @@ Erkenne eindeutig zuordenbare Quellen, wähle einzelne Prüfungen und begrenze d
 
 ### Lokale Avatare statt externer Gravatar-Aufrufe.
 
-Verwende eigene Benutzerbilder aus der Mediathek. Das aktivierte lokale Avatar-Modul unterbindet Gravatar-Aufrufe für die Avatar-Ausgabe. Optional erscheinen die Bilder in der Benutzerübersicht. Stellt ein unterstützter Anbieter bereits lokale Avatare bereit, blendet Site Essentials sein eigenes Avatar-Modul aus und pausiert es.
+Verwende Profilbilder aus der Mediathek oder lokal erzeugte Initialen und geometrische Muster als Ersatz. Die optionale, getrennt freizugebende Gravatar-Übernahme importiert Benutzer- oder Gastkommentarbilder einmalig; danach werden sie lokal ausgeliefert. Im Admin können Toolbar und SE-Benutzerspalte Bilder zeigen, während Frontend-Avatare ausgeschaltet bleiben. Ein unterstützter aktiver Avataranbieter pausiert die SE-Ausgabe; gespeicherte Einstellungen bleiben erhalten.
 
 ### Wichtige Website-Einstellungen im Blick behalten.
 
@@ -129,7 +130,7 @@ Site Essentials kann – abhängig von den benötigten Funktionen – zusätzlic
 | Page Links To | Alternative Beitragsziele festlegen; vorhandene Page-Links-To-Ziele kontrolliert übernehmen |
 | Einfache Maintenance-Mode-Plugins | Mitgelieferten Hinweis oder eine eigene WordPress-Seite verwenden |
 
-Das verspricht keine vollständige Funktionsgleichheit. Die geführte Einstellungsübernahme gilt ausdrücklich für Falcon und Unbloater. Die Übernahme von Page-Links-To-Zielen ist davon getrennt; Daten anderer Plugins werden nicht automatisch migriert.
+Das verspricht keine vollständige Funktionsgleichheit. Einstellungen von Falcon, Unbloater und Disable Comments haben eine ausdrückliche Übernahmeprüfung. One-User-Avatar-Zuordnungen und Page-Links-To-Ziele nutzen getrennte Hilfen für ausgewählte Datensätze. Es wird nichts automatisch migriert.
 
 ## WordPress-Funktionen
 
@@ -171,6 +172,20 @@ Das verspricht keine vollständige Funktionsgleichheit. Die geführte Einstellun
 - Testlinks für Administratoren zu fehlenden Seiten und Suchen ohne Treffer, mit Hinweisen zum jeweiligen Theme.
 - Öffentliche Links zu robots.txt, Sitemap und Feeds sowie eine ausdrücklich gestartete anonyme Prüfung der Startseitenantwort.
 
+## Konfiguration und Netzwerk-Komfort
+
+Autosave-Intervall und Papierkorb-Aufbewahrung lassen sich in den jeweiligen Einstellungen wählen. Null behält die bestehende Konfiguration bei; ausdrückliche Serverkonstanten haben Vorrang. Kürzere Papierkorb-Fristen können vorhandene Einträge früher endgültig löschen. Die Installation neu mitgelieferter Standard-Themes bei Core-Upgrades und der Toolbar-Eintrag der Befehlspalette lassen sich separat unterbinden.
+
+Neue Upload-Dateinamen bieten WordPress-Standard, nur Kleinschreibung oder einheitliche Namen mit Bindestrichen. Bestehende Kleinschreib-Einstellungen behalten ihre Wirkung; vorhandene Dateien und URLs werden nicht umbenannt. Native Upload-Prüfungen und Kollisionsbehandlung bleiben erhalten.
+
+Bei Kommentaren können das native Website-Feld und der Website-Link des Kommentatornamens ausgeblendet werden. Optionale Empfängeradressen gelten für native Kommentar-/Moderationsmeldungen; eine Kontaktadresse für Kontoänderungen ersetzt nur den Kontaktplatzhalter im Meldungstext. Hier eingetragene E-Mail-Adressen stehen auch in Konfigurationsexporten: vor Weitergabe prüfen.
+
+Netzwerkadministratoren können ein Startpreset für neue Websites wählen und gemeinsame Supportinformationen nach Rollen anbieten. Ein separat gespeichertes lokales Informationswidget hat Vorrang, auch bei lokaler Abschaltung. Die seitenweise Netzwerkübersicht liest gespeicherte Diagnosen und native Upload-Kontingente; sie führt keine Dateiscans oder rechtliche Bewertung durch.
+
+Die Einstellungsübernahme prüft erkennbare Datenbankstrukturen von Falcon, Unbloater und Disable Comments unabhängig von exakten Versionsnummern. Quellplugins dürfen deaktiviert oder entfernt sein. Fehlende Werte werden nur bei bekannter Bedeutung interpretiert. Bildzuordnungen und Standardbild von One User Avatar lassen sich separat mit ausdrücklicher Ersetzungsauswahl und Objektberechtigungsprüfung übernehmen. Quelldateien und Einstellungen bleiben unverändert. Nur im Quellplugin vorhandene Funktionen vor dessen Deaktivierung prüfen.
+
+Deutsche Übersetzungen enthalten native `.l10n.php`-Dateien zusätzlich zu PO/MO-Ressourcen.
+
 ## Konfiguration
 
 Presets und Konfigurationsdatei-Importe verändern den Entwurf, nicht die Website. Erst Alle Einstellungen speichern wendet die Konfiguration an. Export lädt gespeicherte lokale Einstellungen herunter, keine ungespeicherten Änderungen. Der WordPress-Standard steht als Preset zur Prüfung bereit. Abgesehen von der standardmäßigen Random-Abschaltung ab WordPress 7.2 erfordern Verhaltensänderungen eine ausdrückliche Auswahl. Die gesonderte Falcon-/Unbloater-Übernahme speichert ausdrücklich ausgewählte Einstellungen nach Bestätigung.
@@ -210,7 +225,7 @@ Optional bleiben veröffentlichte Datenschutz-/Impressumsseiten als Textansicht 
 - **Website-Zustand:** Eindeutige Herkunft kennzeichnen, Prüfungen gezielt deaktivieren und ausgewählte Informationen nur im kopierten Bericht auslassen. Alles optional und transparent.
 - **Website-Überblick im Dashboard:** Gespeicherte WordPress-Ergebnisse, Update-Hinweise, Wartungszustand und Indexierungseinstellung sehen – mit Zeitstempel, ohne Live-Überwachung.
 - **Wartung:** Mitgelieferten Hinweis oder eigene Seite verwenden. Rollen und zeitlich begrenzte Privatlinks optional freigeben; anonyme REST-Anfragen nur nach ausdrücklicher Auswahl einschränken. HTTP 503 bleibt erhalten.
-- **Übersetzungsupdates:** Vorher sehen, welche Übersetzungen WordPress aktualisieren möchte; keine Einzelauswahl.
+- **Übersetzungsupdates:** Ausstehende Pakete bis WordPress 7.1.x vorab prüfen. Ab WordPress 7.2 liefert Core die detaillierte Liste selbst; SE vermeidet doppelte Ausgabe.
 - **WordPress-Abilities:** Einstellungen erklären, Konfigurationen vergleichen und Preset-Änderungen vorab prüfen. Rein lesend, nur für angemeldete Administratoren.
 
 [Website-Zustand erklärt](https://github.com/deckerweb/site-essentials/wiki/Website-Zustand) · [Wartungsmodus](https://github.com/deckerweb/site-essentials/wiki/Wartungsmodus)
@@ -283,7 +298,7 @@ Core-Avatar-HTML und -Adressen verwenden lokal ausgelieferte Profilbilder oder e
 
 ### Wird Multisite unterstützt?
 
-Ja. Einzel-/Netzwerkaktivierung und unabhängige Website-Einstellungen werden unterstützt. Für die fünf Login-Optionen sind optionale netzwerkweite Ein-/Aus-Vorgaben verfügbar; standardmäßig entscheidet jede Website selbst. Nach Aufheben der Vorgaben gelten wieder die gespeicherten lokalen Auswahlen.
+Ja. Lokale Einstellungen bleiben bei Einzel- und Netzwerkaktivierung unabhängig. Netzwerkvorgaben betreffen fünf Login-Optionen, Random-Weiterleitungen und Core-Updatehinweise. Startpresets für neue Websites, gemeinsame Supportinformationen und eine Übersicht gespeicherter Netzwerkdiagnosen ergänzen diese Vorgaben, ohne vorhandene Websites umzukonfigurieren.
 
 ### Was passiert bei der Deinstallation?
 
@@ -291,7 +306,57 @@ Eigene Einstellungen, benannte lokale Presets, vorherige Konfiguration und Netzw
 
 [Fragen nach Themen](FAQ-de.md)
 
+### Neue Bedienelemente
+
+Unter **Website-Zustand** bietet „Hilfe zu diesem Bereich“ kurze Antworten und Sprunglinks. Unabhängige binäre Optionen verwenden Schalter; „Ein“ wählt die genannte Aktion, wirksam erst nach Speichern. Auswahlgruppen und Bestätigungen bleiben Checkboxen. Im Website-Zustand-Dashboard-Widget lässt sich unter Konfigurieren **„Website-Zeit und Zeitzone“** persönlich einschalten. Die angezeigte Website-Zeit gilt beim Laden des Dashboards; sie verändert keine Zeiteinstellung. Unter **Editor → Kurzbeschreibungen für Seiten ermöglichen** lässt sich das native Feld ergänzen, auch als Textauszug (Excerpt) bezeichnet. Theme oder Builder bestimmen die Ausgabe. Gespeicherte Auszüge bleiben beim Ausschalten erhalten.
+
 ## Änderungsverlauf
+
+### 1.4.0 · 2026-12-22
+
+- **Neu:** Getrennte Kennzeichnungen für Beitragsautor und Moderationsteam in der Gesprächsansicht im Admin und im Frontend, mit Website-Vorgaben und Vorrang für administratorverwaltete Profilangaben.
+- **Neu:** Optionale Gravatar-Übernahme für registrierte Benutzer und Kommentarautoren ohne Konto, mit getrennter Zustimmung und lokaler Speicherung.
+- **Neu:** Lokale Initialen und geometrische Muster als Ersatzavatare; persönliche Bilder haben Vorrang.
+- **Neu:** Optionale native Textauszüge für Seiten ohne automatische Frontend-Ausgabe.
+- **Neu:** Kompakte Bereichshilfe unter Website-Zustand.
+- **Neu:** Optionale Website-Zeit und Zeitzone im Website-Zustand-Dashboard-Widget.
+- **Neu:** Start-Presets für neu angelegte Websites im Netzwerk.
+- **Neu:** Gemeinsame Supportinformationen im Netzwerk mit lokalen Abweichungen.
+- **Neu:** Seitenweise Übersicht gespeicherter Netzwerkdiagnosen und nativer Upload-Quoten.
+- **Neu:** Optional einstellbares Intervall für automatische Sicherungen.
+- **Neu:** Optional einstellbare Papierkorb-Aufbewahrungsdauer.
+- **Neu:** Installation neu mitgelieferter Standard-Themes bei Core-Upgrades verhindern.
+- **Neu:** Nur den Toolbar-Eintrag der Befehlspalette ausblenden.
+- **Neu:** Optionale Steuerung von Website-Feld und Autorenlink bei nativen Kommentaren.
+- **Neu:** Empfänger für native Kommentarbenachrichtigungen auswählen.
+- **Neu:** Optionale Kontaktadresse in Benachrichtigungen zu Kontoänderungen.
+- **Neu:** Neue Upload-Dateinamen vereinheitlichen; bestehende Einstellungen und Dateien bleiben erhalten.
+- **Neu:** Nur leere Cron-Strukturen beim nativen Speichern geplanter Aufgaben entfernen.
+- **Neu:** Übernahmehilfe für Einstellungen von Disable Comments.
+- **Neu:** Bildzuordnungen und Standardbild von One User Avatar prüfen und übernehmen.
+- **Verbessert:** Ein-/Aus-Schalter für unabhängige binäre Einstellungen; Auswahl- und Bestätigungsfelder behalten ihre Checkboxen.
+- **Verbessert:** Kommentar-Kennzeichnungen in einer responsiven Gruppe mit getrennten Admin-/Frontend-Einstellungen und gemeinsamen Beschriftungsfeldern.
+- **Verbessert:** Kompakte persönliche Website-Prüfungshinweise mit Erinnerungen; Arbeitsseiten bleiben frei, vollständige Ergebnisse stehen auf der Prüfungsseite.
+- **Verbessert:** Die schmale Beitragsbildspalte steht vor dem Titel, verlinkt zur Bearbeitung und erhält native mobile Zeilenaktionen.
+- **Verbessert:** Kompakte Gesprächseinträge mit begrenzt hoher Scrollliste, fester Seitennavigation und direkter Seitenwahl.
+- **Verbessert:** Die Gesprächsansicht verlinkt bei aktivem Antispam Bee zur nativen Spam-Prüfung.
+- **Verbessert:** Die Übernahmehilfe erkennt gespeicherte Daten unabhängig von exakten Quellversionen.
+- **Verbessert:** Verständlichere Hinweise zum Zusammenspiel mit XML-RPC.
+- **Verbessert:** Deutsche Übersetzungen enthalten native PHP-Übersetzungsdateien.
+- **Behoben:** Direkte Kommentarabfragen, Shortcode und Block von FluentComments beachten die SE-Sichtbarkeitsregeln für Kommentare.
+- **Behoben:** Die automatische Gelesen-Markierung verwendet zuverlässig die Formular-Zieladresse.
+- **Behoben:** Lokale Avatare bleiben in Admin-Toolbar und optionaler SE-Benutzerspalte sichtbar, wenn Frontend-Avatare ausgeschaltet sind.
+- **Behoben:** Die Widget-Einstellungen im Dashboard behalten angemessene Innenabstände.
+- **Behoben:** Spam- und Papierkorbaktionen in der Gesprächsansicht erhalten native Moderations-Hooks und Wiederherstellungsdaten.
+- **Behoben:** Bisherige Spam-Gründe von Antispam Bee 2 bleiben mit Antispam Bee 3 lesbar.
+- **Behoben:** Antworten in der Gesprächsansicht melden ihren tatsächlichen Freigabe- oder Spam-Status.
+- **Behoben:** Ersatzavatar-Einstellungen passen auch bei langen übersetzten Auswahltexten auf schmale Bildschirme.
+- **Behoben:** Die automatische Wartungspause erhält parallele Änderungen von Administratoren.
+- **Behoben:** Fehlgeschlagene Einstellungsspeicherungen erhalten aktive Werte und den bisherigen Rücksetzstand; unterbrochene Schreibvorgänge sind wiederherstellbar.
+- **Behoben:** Die Prüfung von Updatepaketen verwendet den aktiven WordPress-Dateisystemadapter.
+- **Behoben:** Gravatar-Importjobs und Versuche werden für eine gezielte Bereinigung bei persistenten Objektcaches erfasst.
+- **Behoben:** Administrative Schreibsperren durchsuchen keine Gästeavatar-Zuordnungen.
+- **Behoben:** Das RESET-Bestätigungsfeld verwendet die native WordPress-Eingabefeldhöhe.
 
 ### 1.3.0 · 2026-12-04
 
@@ -394,3 +459,5 @@ Sicherheitslücken vertraulich über [GitHubs private Sicherheitsmeldungen](http
 ## Lizenz und Herkunft
 
 Copyright © 2026 David Decker – DECKERWEB. [GPL-2.0-or-later](LICENSE.txt). Eingebettete deckerweb Library und Updater: David Decker, GPL-2.0-or-later. Die Grafiken verwenden DejaVu Sans; die Distributionslizenz liegt als [FONT-LICENSE-DejaVu.txt](assets/images/FONT-LICENSE-DejaVu.txt) bei. Referenzfunktionen sind eigenständig umgesetzt; kein Premium-Plugin-Code enthalten.
+
+[Newsletter (Deutsch)](https://deckerwebplugins.com/newsletter/?source=site-essentials&platform=github&lang=de)

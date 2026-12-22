@@ -56,10 +56,29 @@ final class Updates {
   }
   $invalid = new \WP_Error( 'site_essentials_update_invalid', __( 'The Site Essentials update package could not be verified. The installed plugin has not been replaced.', 'site-essentials' ) );
   if ( ! is_string( $source ) ) { return $invalid; }
-  $directory = realpath( $source );
-  $file = realpath( rtrim( $source, '/\\' ) . '/site-essentials.php' );
-  if ( false === $directory || false === $file || dirname( $file ) !== $directory || ! is_readable( $file ) ) { return $invalid; }
-  $header = get_file_data( $file, array( 'name' => 'Plugin Name', 'version' => 'Version', 'uri' => 'Update URI', 'wp' => 'Requires at least', 'php' => 'Requires PHP', 'domain' => 'Text Domain' ), 'plugin' );
+  global $wp_filesystem;
+  if ( ! is_object( $wp_filesystem ) || ! is_callable( array( $wp_filesystem, 'get_contents' ) ) ) { return $invalid; }
+  $directory = untrailingslashit( wp_normalize_path( $source ) );
+  if ( '' === $directory || preg_match( '~(?:^|/)\.\.(?:/|$)|[\x00-\x1F]~', $directory ) ) { return $invalid; }
+  $file = $directory . '/site-essentials.php';
+  if ( ! $wp_filesystem->is_dir( $directory ) || ! $wp_filesystem->is_file( $file ) || ! $wp_filesystem->is_readable( $file ) ) { return $invalid; }
+  if ( 'direct' === ( $wp_filesystem->method ?? '' ) ) {
+   $local_directory = realpath( $directory ); $local_file = realpath( $file );
+   if ( false === $local_directory || false === $local_file || dirname( $local_file ) !== $local_directory ) { return $invalid; }
+  } else {
+   $listing = $wp_filesystem->dirlist( $directory, false, false );
+   if ( ! is_array( $listing ) || 'f' !== ( $listing['site-essentials.php']['type'] ?? '' ) ) { return $invalid; }
+  }
+  $size = $wp_filesystem->size( $file );
+  if ( ! is_int( $size ) || $size < 1 || $size > 1048576 ) { return $invalid; }
+  $contents = $wp_filesystem->get_contents( $file );
+  if ( ! is_string( $contents ) || strlen( $contents ) !== $size ) { return $invalid; }
+  // Native get_file_data header grammar and 8 KiB boundary, without local path assumptions.
+  $header = array(); $contents = str_replace( "\r", "\n", substr( $contents, 0, 8192 ) );
+  foreach ( array( 'name' => 'Plugin Name', 'version' => 'Version', 'uri' => 'Update URI', 'wp' => 'Requires at least', 'php' => 'Requires PHP', 'domain' => 'Text Domain' ) as $key => $label ) {
+   $header[ $key ] = preg_match( '/^(?:[ \t]*<\?php)?[ \t\/*#@]*' . preg_quote( $label, '/' ) . ':(.*)$/mi', $contents, $match )
+    ? trim( preg_replace( '/\s*(?:\*\/|\?>).*/', '', $match[1] ) ) : '';
+  }
   $offers = get_site_transient( 'update_plugins' );
   $offer = is_object( $offers ) && isset( $offers->response[ $basename ] ) ? $offers->response[ $basename ] : null;
   $version = is_object( $offer ) ? ( $offer->new_version ?? null ) : null;

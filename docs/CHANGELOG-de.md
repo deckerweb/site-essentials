@@ -1,10 +1,52 @@
----
-layout: default
----
-
 # Änderungsverlauf
 
 [English](CHANGELOG.md)
+
+### 1.4.0 · 2026-12-22
+
+- **Neu:** Getrennte Kennzeichnungen für Beitragsautor und Moderationsteam in der Gesprächsansicht im Admin und im Frontend, mit Website-Vorgaben und Vorrang für administratorverwaltete Profilangaben.
+- **Neu:** Optionale Gravatar-Übernahme für registrierte Benutzer und Kommentarautoren ohne Konto, mit getrennter Zustimmung und lokaler Speicherung.
+- **Neu:** Lokale Initialen und geometrische Muster als Ersatzavatare; persönliche Bilder haben Vorrang.
+- **Neu:** Optionale native Textauszüge für Seiten ohne automatische Frontend-Ausgabe.
+- **Neu:** Kompakte Bereichshilfe unter Website-Zustand.
+- **Neu:** Optionale Website-Zeit und Zeitzone im Website-Zustand-Dashboard-Widget.
+- **Neu:** Start-Presets für neu angelegte Websites im Netzwerk.
+- **Neu:** Gemeinsame Supportinformationen im Netzwerk mit lokalen Abweichungen.
+- **Neu:** Seitenweise Übersicht gespeicherter Netzwerkdiagnosen und nativer Upload-Quoten.
+- **Neu:** Optional einstellbares Intervall für automatische Sicherungen.
+- **Neu:** Optional einstellbare Papierkorb-Aufbewahrungsdauer.
+- **Neu:** Installation neu mitgelieferter Standard-Themes bei Core-Upgrades verhindern.
+- **Neu:** Nur den Toolbar-Eintrag der Befehlspalette ausblenden.
+- **Neu:** Optionale Steuerung von Website-Feld und Autorenlink bei nativen Kommentaren.
+- **Neu:** Empfänger für native Kommentarbenachrichtigungen auswählen.
+- **Neu:** Optionale Kontaktadresse in Benachrichtigungen zu Kontoänderungen.
+- **Neu:** Neue Upload-Dateinamen vereinheitlichen; bestehende Einstellungen und Dateien bleiben erhalten.
+- **Neu:** Nur leere Cron-Strukturen beim nativen Speichern geplanter Aufgaben entfernen.
+- **Neu:** Übernahmehilfe für Einstellungen von Disable Comments.
+- **Neu:** Bildzuordnungen und Standardbild von One User Avatar prüfen und übernehmen.
+- **Verbessert:** Ein-/Aus-Schalter für unabhängige binäre Einstellungen; Auswahl- und Bestätigungsfelder behalten ihre Checkboxen.
+- **Verbessert:** Kommentar-Kennzeichnungen in einer responsiven Gruppe mit getrennten Admin-/Frontend-Einstellungen und gemeinsamen Beschriftungsfeldern.
+- **Verbessert:** Kompakte persönliche Website-Prüfungshinweise mit Erinnerungen; Arbeitsseiten bleiben frei, vollständige Ergebnisse stehen auf der Prüfungsseite.
+- **Verbessert:** Die schmale Beitragsbildspalte steht vor dem Titel, verlinkt zur Bearbeitung und erhält native mobile Zeilenaktionen.
+- **Verbessert:** Kompakte Gesprächseinträge mit begrenzt hoher Scrollliste, fester Seitennavigation und direkter Seitenwahl.
+- **Verbessert:** Die Gesprächsansicht verlinkt bei aktivem Antispam Bee zur nativen Spam-Prüfung.
+- **Verbessert:** Die Übernahmehilfe erkennt gespeicherte Daten unabhängig von exakten Quellversionen.
+- **Verbessert:** Verständlichere Hinweise zum Zusammenspiel mit XML-RPC.
+- **Verbessert:** Deutsche Übersetzungen enthalten native PHP-Übersetzungsdateien.
+- **Behoben:** Direkte Kommentarabfragen, Shortcode und Block von FluentComments beachten die SE-Sichtbarkeitsregeln für Kommentare.
+- **Behoben:** Die automatische Gelesen-Markierung verwendet zuverlässig die Formular-Zieladresse.
+- **Behoben:** Lokale Avatare bleiben in Admin-Toolbar und optionaler SE-Benutzerspalte sichtbar, wenn Frontend-Avatare ausgeschaltet sind.
+- **Behoben:** Die Widget-Einstellungen im Dashboard behalten angemessene Innenabstände.
+- **Behoben:** Spam- und Papierkorbaktionen in der Gesprächsansicht erhalten native Moderations-Hooks und Wiederherstellungsdaten.
+- **Behoben:** Bisherige Spam-Gründe von Antispam Bee 2 bleiben mit Antispam Bee 3 lesbar.
+- **Behoben:** Antworten in der Gesprächsansicht melden ihren tatsächlichen Freigabe- oder Spam-Status.
+- **Behoben:** Ersatzavatar-Einstellungen passen auch bei langen übersetzten Auswahltexten auf schmale Bildschirme.
+- **Behoben:** Die automatische Wartungspause erhält parallele Änderungen von Administratoren.
+- **Behoben:** Fehlgeschlagene Einstellungsspeicherungen erhalten aktive Werte und den bisherigen Rücksetzstand; unterbrochene Schreibvorgänge sind wiederherstellbar.
+- **Behoben:** Die Prüfung von Updatepaketen verwendet den aktiven WordPress-Dateisystemadapter.
+- **Behoben:** Gravatar-Importjobs und Versuche werden für eine gezielte Bereinigung bei persistenten Objektcaches erfasst.
+- **Behoben:** Administrative Schreibsperren durchsuchen keine Gästeavatar-Zuordnungen.
+- **Behoben:** Das RESET-Bestätigungsfeld verwendet die native WordPress-Eingabefeldhöhe.
 
 ### 1.3.0 · 2026-12-04
 

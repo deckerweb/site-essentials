@@ -38,7 +38,7 @@ final class Comfort {
   if ( is_network_admin() ) { return 'se_user_id' === $column && current_user_can( 'manage_network_users' ) && Settings::network_user_ids() ? Essentials110::id_html( $user_id ) : $value; }
   if ( ! $this->allowed() ) { return $value; }
   if ( 'se_user_id' === $column && Settings::get( 'user_ids' ) ) { return esc_html( (string) $user_id ); }
-  if ( 'se_avatar' === $column && Settings::get( 'avatar_column' ) && Settings::get( 'local_avatars' ) && ! Avatars::external_provider() ) { return get_avatar( $user_id, 40 ); }
+  if ( 'se_avatar' === $column && Settings::get( 'avatar_column' ) && Settings::get( 'local_avatars' ) && ! Avatars::external_provider() ) { return get_avatar( $user_id, 40, '', '', array( 'force_display' => true ) ); }
   return $value;
  }
  /** Enqueue explanatory text only on General settings.
